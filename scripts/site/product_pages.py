@@ -241,7 +241,7 @@ out in <a href="/donut-alternative/">Donut for Slack alternatives</a>.</p>
   nobody has. Implying otherwise would be worse than offering nothing.</li>
 </ul>
 <p><a href="/blog/random-coffee-chat-pairing/">The post on random coffee chat pairing</a> helps you
-set the pairing rules and pick how often rounds go out before the first one.</p>
+decide who gets matched and how often, before the first round goes out.</p>
 
 <h2 id="working-hours-matching-and-when-to-leave-it-off">Working hours matching, and when to leave it off</h2>
 <p>There is a switch for requiring an hour of overlap between two people's working days. It is off
