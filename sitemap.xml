@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://morgenruf.dev/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-27</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/</loc>
@@ -14,15 +14,15 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/automated-slack-standup-summaries/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/cross-team-employee-introductions/</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/free-slack-standup-bot/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/geekbot-vs-morgenruf/</loc>
@@ -30,19 +30,19 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/google-chat-standups/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/granular-admin-permissions/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/how-to-replace-daily-standups/</loc>
-    <lastmod>2026-11-12</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/random-coffee-chat-pairing/</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/standup-questions/</loc>
@@ -50,7 +50,7 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/time-zone-friendly-team-check-ins/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/why-i-built-morgenruf/</loc>
@@ -58,7 +58,7 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/zoom-coffee-chat-scheduling/</loc>
-    <lastmod>2026-11-19</lastmod>
+    <lastmod>2026-11-25</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/celebrations/</loc>
@@ -86,15 +86,15 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/donut-alternative/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/geekbot-alternative/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/heytaco-alternative/</loc>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/insights/</loc>

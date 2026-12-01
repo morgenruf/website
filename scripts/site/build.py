@@ -170,8 +170,13 @@ def write_sitemap():
             if newest and newest.group(1) > day:
                 day = newest.group(1)
         entries.append((path, day))
-    # Soro posts carry the day their text last changed, kept in the snapshot.
-    entries += [("/blog/" + p["slug"] + "/", p["modified"]) for p in soro_posts.load()]
+    # Soro posts carry the day their text last changed on Soro, kept in the
+    # snapshot. The page here can change later (the move to this site, a call
+    # to action), so the newer of that day and the page's own date counts.
+    for p in soro_posts.load():
+        rel = "blog/" + p["slug"] + "/index.html"
+        day = max(p["modified"], _lastmod(rel)) if (ROOT / rel).exists() else p["modified"]
+        entries.append(("/blog/" + p["slug"] + "/", day))
     entries.sort(key=lambda e: (e[0] != "/", e[0]))
     urls = "".join(f"  <url>\n    <loc>{shell.SITE}{p}</loc>\n    <lastmod>{d}</lastmod>\n  </url>\n"
                    for p, d in entries)
