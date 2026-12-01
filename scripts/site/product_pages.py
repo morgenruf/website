@@ -142,6 +142,8 @@ a hosted tool in the <a href="/geekbot-alternative/">Geekbot alternative</a> com
   <li><strong>Knowing it is working.</strong> Fourteen days of completion on the card, with a badge
   when it starts slipping, so you find out before the habit dies.</li>
 </ul>
+<p>Teams that still meet every morning can read <a href="/blog/how-to-replace-daily-standups/">how
+to replace daily standups without more meetings</a>, which covers a short switch-over and then cancelling the recurring call.</p>
 
 <h2 id="what-you-can-do-with-the-answers">What you can do with the answers</h2>
 <ul>
@@ -238,6 +240,8 @@ out in <a href="/donut-alternative/">Donut for Slack alternatives</a>.</p>
   <li><strong>Honest wording.</strong> The message says nobody has checked your calendars, because
   nobody has. Implying otherwise would be worse than offering nothing.</li>
 </ul>
+<p><a href="/blog/random-coffee-chat-pairing/">The post on random coffee chat pairing</a> helps you
+decide who gets matched and how often, before the first round goes out.</p>
 
 <h2 id="working-hours-matching-and-when-to-leave-it-off">Working hours matching, and when to leave it off</h2>
 <p>There is a switch for requiring an hour of overlap between two people's working days. It is off

@@ -572,6 +572,8 @@ hosting, which have pages of their own:
   buttons for vacation and pausing coffee chats.</li>
   <li><strong>Group introductions</strong> for coffee chats, with the time vote in the message.</li>
 </ul>
+<p><a href="/blog/automated-slack-standup-summaries/">The post on automated Slack standup summaries</a>
+covers how to lay out the daily channel post for a fast read and what should happen once someone reports a blocker.</p>
 
 {diagrams.standup_flow("Everything a teammate sees happens in Slack: the DM, the nudge if they are late, and the summary.")}
 

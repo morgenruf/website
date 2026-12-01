@@ -93,7 +93,9 @@ instead. The <a href="/celebrations/">Slack birthday and work anniversary bot</a
 <h3>The introduction carries a meeting</h3>
 <p>Two people being told to meet is the easy part. This proposes hours that fall inside both working
 days, each of them presses one, and a matching pair becomes a Zoom meeting at that hour, hosted on
-the account of whoever connected theirs.</p>
+the account of whoever connected theirs. For teams spread across continents,
+<a href="/blog/zoom-coffee-chat-scheduling/">the guide to scheduling Zoom coffee chats</a> covers time zone
+planning and whether one shared room or a fresh link per pair suits you.</p>
 
 <h3>Your data stays yours</h3>
 <p>Self-hosted, who met whom and who quietly opted out lives in Postgres you control. The install
