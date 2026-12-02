@@ -45,7 +45,6 @@ PAGES = {
     "changelog/index.html": changelog_page.changelog,
     "privacy/index.html": legal_pages.privacy,
     "terms/index.html": legal_pages.terms,
-    "blog/index.html": legal_pages.blog_index,
     "404.html": legal_pages.not_found,
 }
 
@@ -160,7 +159,8 @@ def write_sitemap():
     Hand-kept, this carried one date for every URL and would have gone stale
     on the first single-page edit. The changelog also counts the date of its
     newest release, since that page changes when the app repository does."""
-    rels = ["index.html"] + [r for r in PAGES if r != "404.html"] + HAND_WRITTEN
+    rels = (["index.html"] + [r for r in PAGES if r != "404.html"] + list(legal_pages.blog_pages())
+            + HAND_WRITTEN)
     entries = []
     for rel in rels:
         path = "/" if rel == "index.html" else "/" + rel[: -len("index.html")]
@@ -227,7 +227,7 @@ def refresh_llms():
 def main():
     refresh_webp()
     soro_posts.refresh()
-    for rel, render in {**PAGES, **soro_posts.pages()}.items():
+    for rel, render in {**PAGES, **legal_pages.blog_pages(), **soro_posts.pages()}.items():
         out = ROOT / rel
         out.parent.mkdir(parents=True, exist_ok=True)
         html = render()

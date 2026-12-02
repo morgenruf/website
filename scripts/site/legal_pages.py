@@ -5,6 +5,7 @@ Their content was fine. Their stylesheet was a different website.
 
 from __future__ import annotations
 
+import datetime
 import html as html_lib
 import json
 import pathlib
@@ -127,15 +128,20 @@ POSTS = [
 ]
 
 
+def _posting(href):
+    """The BlogPosting JSON-LD a hand-written post carries."""
+    html = (ROOT / href.strip("/") / "index.html").read_text()
+    found = re.search(r'<script type="application/ld\+json">(\{"@context":"https://schema.org",'
+                      r'"@type":"BlogPosting".*?)</script>', html, re.S)
+    return json.loads(found.group(1))
+
+
 def _blog_schema():
     """Blog with each post as a BlogPosting, read from the posts' own JSON-LD so
     a headline or date changed on a post reaches the listing on the next build."""
     posts = []
     for href, _title, _blurb in POSTS:
-        html = (ROOT / href.strip("/") / "index.html").read_text()
-        found = re.search(r'<script type="application/ld\+json">(\{"@context":"https://schema.org",'
-                          r'"@type":"BlogPosting".*?)</script>', html, re.S)
-        post = json.loads(found.group(1))
+        post = _posting(href)
         posts.append({"@type": "BlogPosting", "headline": post["headline"],
                       "url": SITE + href, "datePublished": post["datePublished"],
                       "dateModified": post["dateModified"],
@@ -151,25 +157,79 @@ def _blog_schema():
     }, separators=(",", ":"), ensure_ascii=False)
 
 
-def blog_index():
-    cards = "".join(
-        f'<a class="tile" href="{href}"><h3>{title}</h3><p>{blurb}</p>'
-        f'<span class="go">Read the post →</span></a>' for href, title, blurb in POSTS)
-    latest = "".join(
-        f'<a class="tile" href="/blog/{p["slug"]}/"><h3>{html_lib.escape(p["title"])}</h3>'
-        f'<p>{html_lib.escape(p["excerpt"])}</p><span class="go">Read the post →</span></a>'
-        for p in soro_posts.load())
-    prose = f'''<p>Two kinds of posts live here. Short ones go out most days, on the questions people
-ask when they are picking a standup tool. The long reads below them get written when something is
-concrete enough to be worth a stranger's time: a decision with a number behind it, a cost that
-turned out to be real, or a comparison that is easier to make in long form than in a table.</p>
+PER_PAGE = 9  # three rows of three (Enis, 2026-12-02)
 
-<h2 id="latest">Latest</h2>
-<div class="tiles tiles-list" style="margin:24px 0 8px">{latest}</div>
 
-<h2 id="the-posts">Long reads</h2>
-<div class="tiles tiles-list" style="margin:24px 0 8px">{cards}</div>
+def _all_posts():
+    """Every post, newest first: the hand-written long reads and the Soro posts."""
+    posts = []
+    for href, title, _blurb in POSTS:
+        post = _posting(href)
+        # The meta description, not the long blurb: the grid cards should be about the same height.
+        page = (ROOT / href.strip("/") / "index.html").read_text()
+        blurb = html_lib.unescape(re.search(r'<meta name="description" content="([^"]*)"', page)[1])
+        posts.append({"href": href, "title": title, "blurb": blurb,
+                      "date": post["datePublished"][:10], "author": post["author"]["name"]})
+    author = soro_posts._people()[0]["name"]
+    for p in soro_posts.load():
+        posts.append({"href": f"/blog/{p['slug']}/", "title": p["title"], "blurb": p["excerpt"],
+                      "date": p["published"], "author": author})
+    # Stable sort: posts sharing a day keep the order they are listed in.
+    return sorted(posts, key=lambda p: p["date"], reverse=True)
 
+
+def _page_path(n):
+    return "/blog/" if n == 1 else f"/blog/page/{n}/"
+
+
+def _tile(p):
+    day = datetime.date.fromisoformat(p["date"])
+    return (f'<a class="tile" href="{p["href"]}"><p class="tile-meta"><time datetime="{p["date"]}">'
+            f'{day:%B} {day.day}, {day.year}</time> · By {html_lib.escape(p["author"])}</p>'
+            f'<h3>{html_lib.escape(p["title"])}</h3><p>{html_lib.escape(p["blurb"])}</p>'
+            f'<span class="go">Read the post →</span></a>')
+
+
+def _pager(n, last):
+    if last == 1:
+        return ""
+    parts = []
+    if n > 1:
+        parts.append(f'<a href="{_page_path(n - 1)}" rel="prev">← Newer posts</a>')
+    for i in range(1, last + 1):
+        parts.append(f'<span aria-current="page">{i}</span>' if i == n
+                     else f'<a href="{_page_path(i)}">{i}</a>')
+    if n < last:
+        parts.append(f'<a href="{_page_path(n + 1)}" rel="next">Older posts →</a>')
+    return f'<nav class="pager" aria-label="Blog pages">{"".join(parts)}</nav>'
+
+
+def blog_pages():
+    """{output path: renderer} for /blog/ and each /blog/page/N/."""
+    count = max(1, -(-len(_all_posts()) // PER_PAGE))
+    return {_page_path(n).strip("/") + "/index.html": (lambda n=n: blog_index(n))
+            for n in range(1, count + 1)}
+
+
+def blog_index(n=1):
+    posts = _all_posts()
+    last = max(1, -(-len(posts) // PER_PAGE))
+    tiles = "".join(_tile(p) for p in posts[(n - 1) * PER_PAGE:n * PER_PAGE])
+    # The grid is wider than the prose column, so the prose div closes around it.
+    grid = (f'</div><div class="tiles" style="margin:24px 0 8px">{tiles}</div>'
+            f'{_pager(n, last)}<div class="prose">')
+    if n > 1:
+        return _page(path=_page_path(n), title=f"Blog, page {n}: async standups and self-hosting",
+                     description=f"Older Morgenruf posts, page {n} of {last}: async standups, "
+                                 "self-hosting Slack tools and team rituals.",
+                     h1="Writing about async standups and self-hosting",
+                     lede=f"Page {n} of {last}, newest first.",
+                     prose=grid, trail=[("Home", "/"), ("Blog", "/blog/"), (f"Page {n}", None)])
+    prose = f'''<p>Short posts go out most days, on the questions people ask when they are picking a
+standup tool. Long reads get written when something is concrete enough to be worth a stranger's
+time: a decision with a number behind it, a cost that turned out to be real, or a comparison that
+is easier to make in long form than in a table. Newest first.</p>
+{grid}
 <h2 id="what-gets-written">What gets written here, and what does not</h2>
 <p>The subjects are the ones this project keeps running into: async standups and whether they
 actually replace the meeting, what self-hosting a small Slack app costs in money and in evenings,
