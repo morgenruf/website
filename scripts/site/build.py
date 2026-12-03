@@ -173,7 +173,7 @@ def write_sitemap():
     # Soro posts carry the day their text last changed on Soro, kept in the
     # snapshot. The page here can change later (the move to this site, a call
     # to action), so the newer of that day and the page's own date counts.
-    for p in soro_posts.load():
+    for p in map(soro_posts.edited, soro_posts.load()):
         rel = "blog/" + p["slug"] + "/index.html"
         day = max(p["modified"], _lastmod(rel)) if (ROOT / rel).exists() else p["modified"]
         entries.append(("/blog/" + p["slug"] + "/", day))
