@@ -205,6 +205,8 @@ EDITS = {
          "There is also a scale problem. Take two example companies. In a 20-person company,"),
         ("permission to spend 20 or 30 minutes learning",
          "permission to spend, for example, 20 or 30 minutes learning"),
+        ("Teams can schedule through Zoom or paste another meeting link, while administrators control the feature separately from other workflows.",
+         "Each pairing can come with an optional Zoom link."),
     ]),
 }
 
