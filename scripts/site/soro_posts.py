@@ -201,6 +201,10 @@ EDITS = {
          "If several pairings expose the same unclear ownership boundary, fix the process that left it unclear. More introductions will not solve it."),
         ("Watch for participation patterns, not individual compliance.",
          "Look at participation by office and function, and do not chase each person who skips a round."),
+        ("There is also a scale problem. In a 20-person company,",
+         "There is also a scale problem. Take two example companies. In a 20-person company,"),
+        ("permission to spend 20 or 30 minutes learning",
+         "permission to spend, for example, 20 or 30 minutes learning"),
     ]),
 }
 
