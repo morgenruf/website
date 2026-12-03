@@ -186,6 +186,45 @@ CTA = {
 }
 
 
+# Wording edits to Soro post bodies (refreshes, sites/_shared/refresh.md in
+# the agency repo). Kept here for the same reason as CTA: each build re-fetches
+# the body from Soro. Each edit is (date, [(old, new), ...]); the date becomes
+# the post's modified date. An old string that Soro no longer has is skipped
+# with a warning, so a later edit in Soro wins.
+EDITS = {
+    "cross-team-employee-introductions": ("2026-12-03", [
+        ("The goal is not to make coworkers become friends on command. It is to make the organization easier to navigate.",
+         "Nobody can make coworkers friends on command, and an introduction program should not try. Its job is to help people find their way around the organization."),
+        ("Most introduction programs fail because they optimize for the event, not the relationship.",
+         "Most introduction programs fail because they are built around one event, and nothing in the design keeps a relationship going after it."),
+        ("If several pairings expose the same unclear ownership boundary, that is not an introduction problem. It is a process problem worth fixing.",
+         "If several pairings expose the same unclear ownership boundary, fix the process that left it unclear. More introductions will not solve it."),
+        ("Watch for participation patterns, not individual compliance.",
+         "Look at participation by office and function, and do not chase each person who skips a round."),
+        ("There is also a scale problem. In a 20-person company,",
+         "There is also a scale problem. Take two example companies. In a 20-person company,"),
+        ("permission to spend 20 or 30 minutes learning",
+         "permission to spend, for example, 20 or 30 minutes learning"),
+        ("Teams can schedule through Zoom or paste another meeting link, while administrators control the feature separately from other workflows.",
+         "Each pairing can come with an optional Zoom link."),
+    ]),
+}
+
+
+def edited(post):
+    """The post with its wording edits applied and its modified date moved
+    to the edit date."""
+    date, pairs = EDITS.get(post["slug"], (None, []))
+    body = post["body"]
+    for old, new in pairs:
+        if old in body:
+            body = body.replace(old, new, 1)
+        else:
+            print(f"{'soro edit skipped':38s} {post['slug']}: {old[:40]}")
+    modified = max(post["modified"], date) if date else post["modified"]
+    return {**post, "body": body, "modified": modified}
+
+
 def cta(slug):
     if slug not in CTA:
         return ""
@@ -208,6 +247,8 @@ def _people():
 def render(post):
     from legal_pages import _page  # imported late: legal_pages imports this module
 
+    post = edited(post)
+
     path = f"/blog/{post['slug']}/"
     title = html_lib.escape(short_title(post["title"]))
     description = html_lib.escape(describe(post["excerpt"]))
@@ -220,13 +261,18 @@ def render(post):
     if post["image"]:
         schema["image"] = post["image"]
     day = datetime.date.fromisoformat(post["published"])
+    updated = ""
+    if post["modified"] > post["published"]:
+        mod = datetime.date.fromisoformat(post["modified"])
+        updated = (f' &middot; Updated <time datetime="{post["modified"]}">'
+                   f'{mod:%B} {mod.day}, {mod.year}</time>')
     img = ""
     if post["image"]:
         w, h = post["image_size"]
         img = (f'<p><img src="{html_lib.escape(post["image"])}" alt="" width="{w}" height="{h}" '
                f'style="width:100%;height:auto;border-radius:12px"/></p>\n')
     prose = (f'<p class="byline">By <strong>Anmol Nagpal</strong>, creator of Morgenruf &middot; '
-             f'<time datetime="{post["published"]}">{day:%B} {day.day}, {day.year}</time></p>\n'
+             f'<time datetime="{post["published"]}">{day:%B} {day.day}, {day.year}</time>{updated}</p>\n'
              f'{img}{post["body"]}\n'
              f'{cta(post["slug"])}'
              f'<p><a href="/blog/">More posts on the Morgenruf blog</a></p>')
