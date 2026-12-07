@@ -69,7 +69,7 @@
   <div class="wrap hero-in">
     <div>
       <span class="badge-os">Morgenruf · open source, MIT, free</span>
-      <h1>Standups, kudos and coffee chats.<br/><span class="rise">One bot. No seat fees.</span></h1>
+      <h1>Standups, kudos and coffee chats<br/><span class="rise">in one bot with no seat fees</span></h1>
       <p class="lede">Morgenruf asks your team the questions each morning, collects the answers in
       Slack and posts one summary. It also runs peer recognition and introduces the people who
       never talk. Free on the hosted instance in about two minutes, or self-host it and keep every
@@ -89,7 +89,7 @@
   <div class="proof">
     <div class="wrap proof-in">
       <div><div class="proof-n">50k+</div><div class="proof-l"><a href="https://hub.docker.com/r/morgenruf/morgenruf" style="color:inherit">Docker pulls</a></div></div>
-      <div><div class="proof-n">1,131</div><div class="proof-l">tests on every commit</div></div>
+      <div><div class="proof-n">2,900+</div><div class="proof-l">tests run on every pull request</div></div>
       <div><div class="proof-n">MIT</div><div class="proof-l">licence on the whole repository</div></div>
       <div><div class="proof-n">$0</div><div class="proof-l">per person, at any size</div></div>
     </div>
@@ -108,7 +108,7 @@
         as one formatted summary in your channel, so nobody sits through a call to hear what they
         could have read in a minute.</p>
         <ul>
-          <li>Your own questions, not a fixed template</li>
+          <li>Questions you write and change yourself</li>
           <li>Per-person timezones, so nobody is asked at midnight</li>
           <li>Blockers highlighted, people on leave skipped rather than nagged</li>
           <li>A private nudge for whoever has not filed by report time</li>
@@ -155,7 +155,7 @@
         <ul>
           <li>Pick your own token and daily amount</li>
           <li>Resets at midnight in each person's own timezone</li>
-          <li>Leaderboards for giving, not only for receiving</li>
+          <li>Leaderboards for kudos given as well as kudos received</li>
         </ul>
         <p>More on the <a href="/kudos/">Slack kudos bot</a>.</p>
       </div>
@@ -169,7 +169,7 @@
     <div class="mod" id="people">
       <div class="mod-copy">
         <span class="tag tag-people">Who runs what</span>
-        <h2>One person per feature, not one admin for everything</h2>
+        <h2>Give each feature its own owner</h2>
         <p class="lede">Most tools give you admin or nothing, so the person who should own the
         standups ends up holding the API keys as well. Here a grant is per feature.</p>
         <ul>
@@ -290,7 +290,7 @@
     </div>
     <div class="step">
       <div class="step-n">2</div>
-      <div><h3>Or put it somewhere of your own</h3><p>The same MIT code runs with Helm on a cluster
+      <div><h3>Or put it somewhere of your own</h3><p>The open-source code runs with Helm on a cluster
       you already have, or Docker Compose on a small VPS or a spare Mac. It needs Postgres and an
       HTTPS URL Slack can reach (a Cloudflare tunnel is enough), and a Slack app created from the
       manifest in the repo.</p></div>
@@ -347,7 +347,7 @@
 order follows what people ask for, and asking moves it.</p>
 <ol class="rm-spine rm-past">
 <li class="rm-stage"><span class="rm-tag">Yesterday</span><small>Shipped and running</small></li>
-<li class="rm-row rm-left"><span class="rm-node"><svg class="rm-ic" aria-hidden="true"><use href="#rm-vote"/></svg></span><div class="rm-card"><picture><source srcset="/screenshots/poll-slack.webp?v=b2f7572de4" type="image/webp"><img class="rm-shot" src="/screenshots/poll-slack.jpg?v=bbec4331bc" alt="A poll in Slack with vote buttons, result bars and the names of who voted" width="560" height="228" loading="lazy"></picture><h3>Polls <span class="rm-ver">1.9.14</span></h3><p>Ask the channel with <code>/morgenruf poll</code>. Vote with buttons, watch the bars move, or keep results hidden until close. Anonymous votes cannot be tied to anyone once the poll closes, not even by us.</p></div></li>
+<li class="rm-row rm-left"><span class="rm-node"><svg class="rm-ic" aria-hidden="true"><use href="#rm-vote"/></svg></span><div class="rm-card"><picture><source srcset="/screenshots/poll-slack.webp?v=b2f7572de4" type="image/webp"><img class="rm-shot" src="/screenshots/poll-slack.jpg?v=bbec4331bc" alt="A poll in Slack with vote buttons, result bars and the names of who voted" width="560" height="228" loading="lazy"></picture><h3>Polls <span class="rm-ver">1.9.14</span></h3><p>Ask the channel with <code>/morgenruf poll</code>. Vote with buttons, watch the bars move, or keep results hidden until close. Once the poll closes, anonymous votes cannot be tied to anyone, and that includes us.</p></div></li>
 <li class="rm-row rm-right"><span class="rm-node"><svg class="rm-ic" aria-hidden="true"><use href="#rm-heart-pulse"/></svg></span><div class="rm-card"><h3>Anonymous pulse and eNPS <span class="rm-ver">1.9.14</span></h3><p>A two-tap weekly check-in by DM, with eNPS every fourth week. Only counts are kept, who answered is deleted when it closes, and results show as team figures from 5 answers. Admins included, nobody sees what one person said.</p></div></li>
 <li class="rm-row rm-left"><span class="rm-node"><svg class="rm-ic" aria-hidden="true"><use href="#rm-cake"/></svg></span><div class="rm-card"><h3>Celebrations <span class="rm-ver">1.9.0</span></h3><p>Birthdays and work anniversaries in a channel, moved to the last working day before a weekend or company holiday. <a href="/celebrations/">How it works</a></p></div></li>
 <li class="rm-row rm-right"><span class="rm-node"><svg class="rm-ic" aria-hidden="true"><use href="#rm-id-card"/></svg></span><div class="rm-card"><h3>Member profile <span class="rm-ver">1.9.0</span></h3><p>Birthday (day and month, never the year), start date, role and location, filled in from Slack or the dashboard.</p></div></li>
@@ -365,7 +365,7 @@ order follows what people ask for, and asking moves it.</p>
 </div></div>
 <div class="wrap">
 <ol class="rm-spine rm-future">
-<li class="rm-stage rm-open"><span class="rm-tag">Tomorrow</span><small>Designed, not started</small></li>
+<li class="rm-stage rm-open"><span class="rm-tag">Tomorrow</span><small>Designed, build has not started</small></li>
 <li class="rm-row rm-left rm-plan"><span class="rm-node"><svg class="rm-ic" aria-hidden="true"><use href="#rm-users"/></svg></span><div class="rm-card"><h3>Microsoft Teams</h3><p>Standups and commands in Teams, beside Slack, with Adaptive Cards.</p></div></li>
 <li class="rm-row rm-right rm-plan"><span class="rm-node"><svg class="rm-ic" aria-hidden="true"><use href="#rm-calendar-check"/></svg></span><div class="rm-card"><h3>Calendar holds</h3><p>The hour a coffee chat pair agreed lands on both calendars. Google Calendar first.</p></div></li>
 <li class="rm-row rm-left rm-plan"><span class="rm-node"><svg class="rm-ic" aria-hidden="true"><use href="#rm-door-open"/></svg></span><div class="rm-card"><h3>Meet and Teams rooms</h3><p>A meeting room made for each pairing, the way Zoom works today.</p></div></li>
@@ -407,9 +407,8 @@ order follows what people ask for, and asking moves it.</p>
   <div class="wrap">
     <div class="band">
       <h2>Free for every seat, and that is the whole pricing page</h2>
-      <p class="lede">Add to Slack puts Morgenruf on the free hosted instance CloudDrove runs, in
-      about two minutes. Or self-host the same MIT code with Docker Compose or Helm and pay only for
-      the server.</p>
+      <p class="lede">Adding it to Slack puts you on CloudDrove's free hosted instance, and setup
+      takes about two minutes. Or run it yourself with Docker Compose or Helm and pay only for the server.</p>
       <div class="band-cta">
         <a class="btn btn-sun" href="https://app.morgenruf.dev/install"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:0 0 17px"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>Add to Slack</a>
         <a class="btn btn-ghost" href="https://github.com/morgenruf/morgenruf">Read the source</a>
@@ -428,13 +427,12 @@ order follows what people ask for, and asking moves it.</p>
     <span class="eyebrow">Questions</span>
     <h2>The ones people actually ask</h2>
     <div style="margin-top:26px">
-      <details open><summary>Is it really free?</summary><p>Yes, for any number of people. Add to
-      Slack installs it on the free hosted instance CloudDrove runs, in about two minutes. Or
-      self-host the same MIT code with Docker Compose or Helm and pay only for the server and the
-      database.</p></details>
+      <details open><summary>Is it really free?</summary><p>Yes, for any number of people. The hosted
+      version is free and installs from Slack in about two minutes. If you self-host the MIT
+      licensed code with Docker Compose or Helm, you pay only for the server and the database.</p></details>
       <details><summary>Can I run it without Kubernetes?</summary><p>Yes. Docker Compose is a copy
       of the env file and one command, and it runs happily on a small VPS or a spare Mac mini. The
-      Helm chart is for people who already have a cluster, not the only route.</p></details>
+      Helm chart is for people who already have a cluster.</p></details>
       <details><summary>Where does my standup data live?</summary><p>On the free hosted instance,
       in the database CloudDrove runs for it; <a href="/privacy/">the privacy page</a> says where
       and for how long. Self-hosted, in your own Postgres. A self-hosted install talks to Slack only,
@@ -446,7 +444,7 @@ order follows what people ask for, and asking moves it.</p>
       any of them, and if something you rely on is missing, open an issue and say so.</p></details>
       <details><summary>Does it work with Microsoft Teams or Google Chat?</summary><p>Google Chat is
       in beta: standups collected and posted, with the same commands. Teams as a platform is
-      planned, not started. A Teams meeting link can already be used as a coffee chat room, which is a different
+      planned, and work on it has not started. A Teams meeting link can already be used as a coffee chat room, which is a different
       thing.</p></details>
       <details><summary>Can somebody run standups without being a workspace admin?</summary><p>Yes.
       Grants are per feature, so the team lead can own the standups while somebody else owns coffee
@@ -521,11 +519,11 @@ order follows what people ask for, and asking moves it.</p>
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is Morgenruf really free?","acceptedAnswer":{"@type":"Answer","text":"Yes, for any number of people. Add to Slack installs it on the free hosted instance CloudDrove runs, in about two minutes. Or self-host the same MIT code with Docker Compose or Helm and pay only for the server and the database."}},
+{"@type":"Question","name":"Is Morgenruf really free?","acceptedAnswer":{"@type":"Answer","text":"Yes, for any number of people. The hosted version is free and installs from Slack in about two minutes. If you self-host the MIT licensed code with Docker Compose or Helm, you pay only for the server and the database."}},
 {"@type":"Question","name":"Can I run it without Kubernetes?","acceptedAnswer":{"@type":"Answer","text":"Yes. Docker Compose works on a small VPS or a spare Mac mini. The Helm chart is for teams who already have a cluster."}},
 {"@type":"Question","name":"Where does my standup data live?","acceptedAnswer":{"@type":"Answer","text":"On the free hosted instance, in the database CloudDrove runs for it. Self-hosted, in your own Postgres. A self-hosted install talks to Slack only, plus Zoom, email (Resend), an AI provider or PostHog analytics if the operator turns those on."}},
 {"@type":"Question","name":"Is this a Geekbot, Donut or HeyTaco alternative?","acceptedAnswer":{"@type":"Answer","text":"It covers async standups, random coffee chats and peer recognition in one self-hosted app rather than three subscriptions."}},
-{"@type":"Question","name":"Does it work with Microsoft Teams or Google Chat?","acceptedAnswer":{"@type":"Answer","text":"Google Chat is in beta. Microsoft Teams as a platform is planned, not started. Slack is the first-class platform."}}]}
+{"@type":"Question","name":"Does it work with Microsoft Teams or Google Chat?","acceptedAnswer":{"@type":"Answer","text":"Google Chat is in beta. Microsoft Teams as a platform is planned, and work on it has not started. Slack is the first-class platform."}}]}
 </script>
 </body>
 </html>
