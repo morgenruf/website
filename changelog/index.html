@@ -37,6 +37,7 @@
   var mrOk = false; try { mrOk = localStorage.getItem('mr-consent') === 'accept'; } catch (e) {}
   clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: mrOk ? 'granted' : 'denied' });
 </script>
+<script src="/assets/signup-click.js?v=0ef32bcdc2" defer></script>
 <script src="/assets/nav.js?v=ce849de985" defer></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How often are there releases?", "acceptedAnswer": {"@type": "Answer", "text": "Whenever something is ready. Some months see several in a week and others none; the dates above are the record. Fixes have gone out within an hour of being reported."}}, {"@type": "Question", "name": "How do I upgrade?", "acceptedAnswer": {"@type": "Answer", "text": "Pull the new image and restart, or helm upgrade. Migrations run themselves before the app starts."}}, {"@type": "Question", "name": "Do you follow semantic versioning?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Breaking changes would move the major, and there have not been any since 1.0."}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://morgenruf.dev/"},{"@type":"ListItem","position":2,"name":"Changelog"}]}</script>
