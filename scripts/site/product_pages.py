@@ -16,9 +16,9 @@ from shell import (CTA_NOTE, INSTALL, REPO, SLACK_MARK, breadcrumbs, cta_band, d
 
 
 def page(*, path, title, description, h1, lede, body, hero="", schema=(), trail=(), current="",
-         define=""):
+         define="", reviewed=None):
     crumb_html, crumb_schema = breadcrumbs(trail)
-    schemas = list(schema) + ([crumb_schema] if crumb_schema else []) + [webpage_schema(path, title)]
+    schemas = list(schema) + ([crumb_schema] if crumb_schema else []) + [webpage_schema(path, title, reviewed)]
     return (head(title=title, description=description, path=path, schema=schemas)
             + nav(current) + crumb_html
             + f'''<main>
@@ -34,7 +34,7 @@ def page(*, path, title, description, h1, lede, body, hero="", schema=(), trail=
   </div>
   <div>{hero}</div>
 </div></div></header>
-{definition(define) if define else ""}{body}
+{definition(define, reviewed) if define else ""}{body}
 </main>''' + cta_band() + footer())
 
 
@@ -256,6 +256,8 @@ fortnight, ask for a different match, connect or disconnect Zoom. It is the same
 sets leave for <a href="/standups/">a standup</a> or checks what is left of their
 <a href="/kudos/">kudos allowance</a>. An admin can see who is in the pool and why somebody is not,
 which is the question the attendance table exists to answer.</p>
+<p>Birthdays and work anniversaries come from the same app: the
+<a href="/celebrations/">Slack birthday bot</a> posts them in a channel you pick.</p>
 </div></div></section>
 '''
     faq_html, faq_schema = faq(CONNECT_FAQ)
@@ -494,13 +496,23 @@ ASK = [
 
 CELEBRATIONS_FAQ = [
     ("How do I get a birthday bot in Slack?",
-     "Add Morgenruf to Slack, open the Celebrations page in the dashboard, pick a channel and a "
-     "timezone, save, invite @Morgenruf to that channel, and turn Celebrations on. Birthdays and "
-     "work anniversaries then post there at 09:00, or whatever time you set."),
+     "Follow the five steps under \"Set up a Slack birthday bot\" above. Once Celebrations is on, "
+     "birthdays and work anniversaries post in your channel at 09:00, or whatever time you set."),
     ("Does Slack show birthdays?",
-     "Not on its own. Slack has no birthday field, and a start date only on some Enterprise Grid "
-     "plans. Morgenruf keeps a short member profile with the birthday (day and month) and start "
-     "date, and posts both in a channel on the day."),
+     "No. Slack has no birthday field. Its profile celebrations, available on all plans once the "
+     "Start date profile field is filled in, show hire dates and work anniversaries in a member's "
+     "profile for a few days around the date, and post nothing in a channel. Morgenruf keeps the "
+     "birthday (day and month) and start date in its own member profile and posts both in a "
+     "channel."),
+    ("Is there a free Slack birthday bot?",
+     "Yes. Morgenruf is free on the hosted instance at any team size, with no paid tier, and MIT "
+     "licensed if you want to run it on your own servers."),
+    ("Does it work on the free Slack plan?",
+     "Yes. Morgenruf works on the free Slack plan."),
+    ("Can it send a reminder before a birthday?",
+     "No. It posts in the channel on the day, or the working day before when the date is a day "
+     "off, and sends nobody a private heads-up first. The Celebrations page in the dashboard lists "
+     "the next 30 days and the day each one will be posted."),
     ("Does it do work anniversaries as well as birthdays?",
      "Yes. Anniversaries are counted from each person's start date, so the post says how many "
      "years it has been. A start date less than a year ago is skipped. Either kind can be switched "
@@ -574,9 +586,31 @@ so:</p>
 people who run standups and the people who run celebrations are often different, and a company
 celebrates on one clock even when its standup teams span several.</p>
 
+<h2 id="work-anniversaries">Work anniversaries in Slack</h2>
+<p>A work anniversary counts the years from each person's start date, and the post says the number:
+"Today is @Tom's 3-year work anniversary!" A start date less than a year ago is skipped, so nobody
+gets a post six months in. The first year has a line of its own: "Today is @Tom's first work
+anniversary! 🥳 One year already. Thanks for everything, Tom."</p>
+<p>Start dates come from the same places as birthdays: the profile form each person fills in, or the
+HR import, a CSV with <code>email,birthday,start_date</code>, so one export from the HR tool covers
+both. Birthdays and anniversaries switch on and off separately. If what you want is a work
+anniversary Slack app and nothing else, turn birthdays off and keep the anniversary posts.</p>
+
+<h2 id="set-up">Set up a Slack birthday bot in five steps</h2>
+<ol>
+  <li>Add Morgenruf to Slack. On the hosted instance this takes about two minutes.</li>
+  <li>Open Celebrations in the Morgenruf dashboard.</li>
+  <li>Pick a channel, a timezone and a post time. The time is 09:00 unless you change it.</li>
+  <li>Invite @Morgenruf to that channel with <code>/invite @Morgenruf</code>.</li>
+  <li>Turn Celebrations on, then send "Ask for dates" or import the HR CSV.</li>
+</ol>
+<p>To keep the data on your own servers instead, you can <a href="/setup/">self-host it in about
+twenty minutes</a> with Docker Compose or Helm. The five steps after the install are the same.</p>
+
 <h2 id="where-the-dates-come-from">Where the dates come from: the member profile</h2>
-<p>Slack has no birthday field, and a start date only on some Enterprise Grid plans. So Morgenruf
-keeps a short member profile of its own: birthday, start date, role, location and "ask me about".
+<p>Slack has no birthday field. Its Start date field feeds profile celebrations, which show in a
+member's profile and post nothing in a channel (<a href="#does-slack-show-birthdays">more on that
+below</a>). So Morgenruf keeps a short member profile of its own: birthday, start date, role, location and "ask me about".
 It is part of the core rather than a Celebrations setting, so the features planned next, intros
 and onboarding buddies, can read it too.</p>
 <ul>
@@ -632,12 +666,58 @@ from Members, the same way <a href="/coffee-chats/">coffee chats</a> or <a href=
 can have their own owner. That person looks after the channel, the timezone, the working days, the
 holiday list and asking for dates, without getting the rest of the workspace.</p>
 
+<h2 id="does-slack-show-birthdays">Does Slack show birthdays on its own?</h2>
+<p>No. Slack has no birthday field, so it has no birthdays to show. What it has is
+<a href="https://slack.com/help/articles/11200347239827">profile celebrations</a>: hire dates and
+work anniversaries shown in a member's profile for a few days before and after the date. They are
+available on all Slack plans and need the Start date profile field filled in. They appear when
+someone opens that profile, and Slack's help article describes no channel post and no reminder
+(checked December 7, 2026).</p>
+<p>Morgenruf adds what profile celebrations leave out: birthdays, a post in a channel the whole team
+reads, and dates moved off weekends and company holidays.</p>
+
+<h2 id="compare">Morgenruf compared with other Slack birthday bots</h2>
+<div class="scroll-x"><table><thead><tr><th></th><th class="us">Morgenruf</th><th>BirthdayBot</th><th>Confetti Bot</th><th>Donut</th><th>A script from GitHub</th></tr></thead><tbody>
+<tr><td>Birthdays</td><td class="us yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td>PostHog's bot: yes</td></tr>
+<tr><td>Work anniversaries</td><td class="us yes">Yes, years from the start date</td><td class="yes">Yes</td><td class="yes">Yes, cards at 1, 5, 10, 15 and 20 years</td><td class="yes">Yes</td><td>nversary: yes</td></tr>
+<tr><td>Where dates come from</td><td class="us">Profile form, one DM asking for them, HR CSV</td><td>Bulk import, asking in Slack, manual entry</td><td>CSV, manual entry, a DM, HR sync</td><td>HRIS import</td><td>A slash command, a webhook or a file you keep</td></tr>
+<tr><td>Live HR system sync</td><td class="us no">No, a CSV export</td><td>Not stated</td><td class="yes">60+ HR systems</td><td>HRIS import</td><td>Whatever you wire up</td></tr>
+<tr><td>Weekends and holidays</td><td class="us yes">Last working day before a weekend or your company holidays</td><td>Not stated</td><td>Weekends: Friday before, Monday after or on the day</td><td>Not stated</td><td>nversary: working days only</td></tr>
+<tr><td>Birth year stored</td><td class="us yes">No, day and month only</td><td>Not stated</td><td class="no">Date of birth</td><td>Not stated</td><td>Depends on the script</td></tr>
+<tr><td>Custom message text</td><td class="us no">No, fixed text</td><td class="yes">Yes: tone, language, content packs</td><td class="yes">Yes</td><td class="yes">Yes</td><td>You edit the code</td></tr>
+<tr><td>Gifts or GIFs</td><td class="us">Neither; banner images on posts</td><td class="yes">Gift cards and rewards</td><td>Celebration cards</td><td>Not stated</td><td>Not stated</td></tr>
+<tr><td>Open source, self-hostable</td><td class="us yes">Yes, MIT; Docker Compose or Helm</td><td>Not stated</td><td>Not stated</td><td>Not stated</td><td class="yes">Yes, you host it</td></tr>
+<tr><td>Price model</td><td class="us yes">Free at any team size, no paid tier</td><td>Free plan for small teams; billed by celebration channels</td><td>Free for teams of up to 40 members; paid plans above</td><td>Free plan; paid from about $74 a month (checked 2026-09-26; see the <a href="/donut-alternative/">Donut alternative</a> page)</td><td>Free; you pay for hosting</td></tr>
+</tbody></table></div>
+<p class="shot-cap">Each competitor column comes from that vendor's own page, checked December 7,
+2026: <a href="https://birthdaybot.io/">BirthdayBot</a>,
+<a href="https://slack.com/marketplace/A09SXNAS91C-confetti-bot">Confetti Bot in the Slack
+Marketplace</a>, <a href="https://www.donut.com/platform/channels/">Donut Channels</a>, and the
+READMEs of <a href="https://github.com/PostHog/birthday-bot">PostHog's birthday bot</a> and
+<a href="https://github.com/NitorCreations/nversary">nversary</a>. "Not stated" means their page
+does not say.</p>
+<p>Confetti Bot syncs dates from more than 60 HR systems and makes
+milestone cards. BirthdayBot adds gift cards and lets you set the tone and language. Both let you
+write your own messages, and Confetti Bot sends DM reminders before the day. Morgenruf keeps the day
+and month only, moves a post off company holidays as well as weekends, costs nothing at any team
+size, and its source is yours to read and run. The same app runs async standups, coffee chats and
+<a href="/kudos/">peer kudos with a daily allowance</a>.</p>
+
+<h3 id="open-source-vs-diy">An open-source bot vs a DIY script</h3>
+<p>A script from GitHub or a Google Sheets automation costs nothing either, and someone still has to
+host it, schedule it and keep the date list current. nversary's README, for example, starts with AWS
+credentials, an S3 file of employee data and a Terraform deploy, and PostHog's bot takes birthdays
+one slash command at a time. Morgenruf is MIT code as well, run for you on the free hosted instance
+or self-hosted with Docker Compose or Helm. The bot asks people for their own dates, HR can import
+the rest, and opting out is one checkbox.</p>
+
 <h2 id="what-it-does-not-do">What it does not do</h2>
 <p>Donut has done celebrations for longer, and <a href="/donut-alternative/">the Donut
-comparison</a> says where it still wins. This first version leaves out:</p>
+comparison</a> says where it still wins, and <a href="#compare">the table above</a> shows the
+rest. This first version leaves out:</p>
 <ul>
   <li>Weekly or monthly roundups</li>
-  <li>GIFs and images</li>
+  <li>GIFs: posts carry one of the stock banner images instead</li>
   <li>Custom message text</li>
   <li>Mentioning the person's manager</li>
   <li>A live sync with an HR system: dates come from the profile form or a CSV export</li>
@@ -656,10 +736,10 @@ still gets every post, and gets the reaction once an admin re-authorises Slack.
         title="Slack birthday and anniversary bot: free, no birth year",
         description="A free Slack birthday bot and work anniversary app: posts in a channel around "
                     "your working days and holidays. Day and month only, no birth year. Open source.",
-        h1="Birthdays and work anniversaries, without the spreadsheet",
+        h1="A Slack birthday and work anniversary bot, without the spreadsheet",
         lede="Morgenruf posts them in a channel on the day, or on the last working day before it, "
              "from dates people add themselves or HR imports once.",
         body=body, schema=[faq_schema],
         hero=slack_window("#celebrations, on a Friday", FRIDAY),
-        trail=[("Home", "/"), ("Celebrations", None)], current="/celebrations/",
+        trail=[("Home", "/"), ("Celebrations", None)], current="/celebrations/", reviewed="2026-12-07",
         define='Morgenruf Celebrations is a free, open-source (MIT) Slack birthday and work anniversary bot. It posts birthdays and work anniversaries in a channel you choose, on the last working day before any weekend or company holiday, from a member profile that stores day and month only. It runs on a free hosted instance or on your own servers, alongside async standups, coffee chats and kudos.')
