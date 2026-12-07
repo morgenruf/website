@@ -707,7 +707,7 @@ size, and its source is yours to read and run. The same app runs async standups,
 <p>A script from GitHub or a Google Sheets automation costs nothing either, and someone still has to
 host it, schedule it and keep the date list current. nversary's README, for example, starts with AWS
 credentials, an S3 file of employee data and a Terraform deploy, and PostHog's bot takes birthdays
-one slash command at a time. Morgenruf is MIT code as well, run for you on the free hosted instance
+by slash command or from a webhook you wire to your HR tool. Morgenruf is MIT code as well, run for you on the free hosted instance
 or self-hosted with Docker Compose or Helm. The bot asks people for their own dates, HR can import
 the rest, and opting out is one checkbox.</p>
 
@@ -717,7 +717,7 @@ comparison</a> says where it still wins, and <a href="#compare">the table above<
 rest. This first version leaves out:</p>
 <ul>
   <li>Weekly or monthly roundups</li>
-  <li>GIFs: posts carry one of the stock banner images instead</li>
+  <li>GIFs: posts carry a banner image instead</li>
   <li>Custom message text</li>
   <li>Mentioning the person's manager</li>
   <li>A live sync with an HR system: dates come from the profile form or a CSV export</li>
