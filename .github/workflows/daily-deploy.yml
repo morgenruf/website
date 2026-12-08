@@ -1,0 +1,55 @@
+name: Daily build and deploy
+
+# Soro posts become static pages at build time (scripts/site/soro_posts.py),
+# so a new post reaches the site only when the site is built and deployed.
+# This runs once a day, after Soro's usual posting hours, commits the rebuilt
+# pages back to main and deploys main to Netlify. It also means anything merged
+# to main goes live within a day without a manual deploy.
+
+on:
+  schedule:
+    - cron: "0 17 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: daily-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Build
+        run: |
+          uv run --with pillow python scripts/site/build.py | tee build.log
+          # The build keeps the last snapshot when Soro cannot be read; fail
+          # loudly so a changed Soro API is noticed instead of going quiet.
+          if grep -q "fetch failed" build.log; then echo "::error::Soro fetch failed"; exit 1; fi
+          rm build.log
+
+      - name: Commit rebuilt pages
+        run: |
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git commit -m "chore(blog): daily rebuild with the latest Soro posts"
+            git push origin HEAD:main
+          fi
+
+      - name: Deploy to Netlify
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: a5b5a6ad-f21a-4909-8841-f564c5e50d9a
+        run: npx -y netlify-cli@27.23.1 deploy --prod --dir . --message "daily deploy $(git rev-parse --short HEAD)"
