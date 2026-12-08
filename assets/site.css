@@ -282,6 +282,7 @@ footer a:hover{color:var(--sun)}
 .tiles-list{grid-template-columns:1fr}
 .prose .tile h3{margin-top:0}
 .tile .tile-meta{font-size:14px; color:var(--dim); margin:0 0 8px}
+.tile .tile-img{display:block; width:calc(100% + 48px); max-width:none; height:auto; aspect-ratio:1200/630; object-fit:cover; margin:-24px -24px 18px; border-radius:var(--radius) var(--radius) 0 0; background:var(--line)}
 .pager{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; align-items:center; margin:28px 0 8px}
 .pager a,.pager span{padding:6px 12px; border:1px solid var(--line); border-radius:var(--radius-s); text-decoration:none; font-size:15.5px}
 .pager span[aria-current]{background:var(--ink); color:#fff; border-color:var(--ink)}
