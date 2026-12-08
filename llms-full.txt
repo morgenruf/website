@@ -33,6 +33,7 @@ Leave. Somebody on holiday should not receive a message, and should not drag the
 Edits. People send too early and remember something a minute later.
 Silence. A private reminder works. A public callout breeds resentment.
 Knowing it is working. Fourteen days of completion on the card, with a badge when it starts slipping, so you find out before the habit dies.
+Teams that still meet every morning can read how to replace daily standups without more meetings, which covers a short switch-over and then cancelling the recurring call.
 What you can do with the answers
 A digest email per standup, to a lead who does not live in Slack.
 Signed webhooks on every completed standup, and from automation rules when a blocker comes up or participation drops.
@@ -78,6 +79,7 @@ Hours that suit both. Each person's working day comes from their Slack timezone.
 A button, not a negotiation. They both press an hour. Matching presses make the meeting.
 Zoom books it at that hour, on the account of whoever linked theirs. Linking is per person, from the message, and revoking affects nobody else.
 Honest wording. The message says nobody has checked your calendars, because nobody has. Implying otherwise would be worse than offering nothing.
+The post on random coffee chat pairing helps you decide who gets matched and how often, before the first round goes out.
 Working hours matching, and when to leave it off
 There is a switch for requiring an hour of overlap between two people's working days. It is off by default, and worth leaving off for a team spread very wide: a nine-to-five in Toronto and one in Kolkata share no hours at all, so turning it on stops them being matched entirely. A tool that silently matched nobody would look broken, so this one tells you what the setting does before you turn it on.
 Where people manage their own participation
@@ -506,7 +508,7 @@ Most teams that pay for pairing also pay for standups and recognition. Morgenruf
 Birthdays and work anniversaries, too
 Donut celebrates birthdays and anniversaries, and so does Morgenruf: posted in a channel you pick, grouped into one message per kind a day, and moved to the last working day before a weekend or a company holiday on your own list. Only the day and month of a birthday are kept, and anyone can opt out with one checkbox. Donut imports dates straight from an HRIS; here HR uploads a CSV export instead. The Slack birthday and work anniversary bot page has the details.
 The introduction carries a meeting
-Two people being told to meet is the easy part. This proposes hours that fall inside both working days, each of them presses one, and a matching pair becomes a Zoom meeting at that hour, hosted on the account of whoever connected theirs.
+Two people being told to meet is the easy part. This proposes hours that fall inside both working days, each of them presses one, and a matching pair becomes a Zoom meeting at that hour, hosted on the account of whoever connected theirs. For teams spread across continents, the guide to scheduling Zoom coffee chats covers time zone planning and whether one shared room or a fresh link per pair suits you.
 Your data stays yours
 Self-hosted, who met whom and who quietly opted out lives in Postgres you control. The install talks to Slack only, plus Zoom, email (Resend), an AI provider or PostHog analytics if the operator turns those on. Leaving is not a migration because the data is already yours.
 The price
@@ -863,6 +865,7 @@ A summary in the channel, grouped by person or by question, blockers pulled out,
 Slash commands: /standup, /skip, /kudos @teammate a reason, /help.
 An App Home tab with your standups, your streak, your remaining kudos, and buttons for vacation and pausing coffee chats.
 Group introductions for coffee chats, with the time vote in the message.
+The post on automated Slack standup summaries covers how to lay out the daily channel post for a fast read and what should happen once someone reports a blocker.
 The scopes it asks for
 Standups need to read channel membership, write messages, and open DMs. Coffee chats add three scopes for group DMs and timezones. Kudos needs emoji read access to use your own token. There is no scope for reading channel history, because it never does. Every scope, with the reason.
 The settings page previews the Slack message it will produce, as you edit it.

@@ -168,12 +168,13 @@ def _all_posts():
         # The meta description, not the long blurb: the grid cards should be about the same height.
         page = (ROOT / href.strip("/") / "index.html").read_text()
         blurb = html_lib.unescape(re.search(r'<meta name="description" content="([^"]*)"', page)[1])
-        posts.append({"href": href, "title": title, "blurb": blurb,
+        image = re.search(r'<meta property="og:image" content="([^"]*)"', page)[1]
+        posts.append({"href": href, "title": title, "blurb": blurb, "image": image.removeprefix(SITE),
                       "date": post["datePublished"][:10], "author": post["author"]["name"]})
     author = soro_posts._people()[0]["name"]
     for p in soro_posts.load():
         posts.append({"href": f"/blog/{p['slug']}/", "title": p["title"], "blurb": p["excerpt"],
-                      "date": p["published"], "author": author})
+                      "image": p["image"], "date": p["published"], "author": author})
     # Stable sort: posts sharing a day keep the order they are listed in.
     return sorted(posts, key=lambda p: p["date"], reverse=True)
 
@@ -182,9 +183,12 @@ def _page_path(n):
     return "/blog/" if n == 1 else f"/blog/page/{n}/"
 
 
-def _tile(p):
+def _tile(p, eager=False):
     day = datetime.date.fromisoformat(p["date"])
-    return (f'<a class="tile" href="{p["href"]}"><p class="tile-meta"><time datetime="{p["date"]}">'
+    # Decorative: the title right under it says the same thing, so alt is empty.
+    img = (f'<img class="tile-img" src="{html_lib.escape(p["image"])}" alt="" width="1200" height="630"'
+           f' loading="{"eager" if eager else "lazy"}" decoding="async"/>' if p.get("image") else "")
+    return (f'<a class="tile" href="{p["href"]}">{img}<p class="tile-meta"><time datetime="{p["date"]}">'
             f'{day:%B} {day.day}, {day.year}</time> · By {html_lib.escape(p["author"])}</p>'
             f'<h3>{html_lib.escape(p["title"])}</h3><p>{html_lib.escape(p["blurb"])}</p>'
             f'<span class="go">Read the post →</span></a>')
@@ -214,7 +218,7 @@ def blog_pages():
 def blog_index(n=1):
     posts = _all_posts()
     last = max(1, -(-len(posts) // PER_PAGE))
-    tiles = "".join(_tile(p) for p in posts[(n - 1) * PER_PAGE:n * PER_PAGE])
+    tiles = "".join(_tile(p, eager=i < 3) for i, p in enumerate(posts[(n - 1) * PER_PAGE:n * PER_PAGE]))
     # The grid is wider than the prose column, so the prose div closes around it.
     grid = (f'</div><div class="tiles" style="margin:24px 0 8px">{tiles}</div>'
             f'{_pager(n, last)}<div class="prose">')
