@@ -2,9 +2,9 @@
 # Daily rebuild and deploy of morgenruf.dev, run by launchd on Anmol's Mac
 # (~/Library/LaunchAgents/dev.morgenruf.website-daily.plist).
 #
-# Soro posts become static pages at build time, so a new post is live only
-# after a build and a deploy. Deploys use the local Netlify CLI login; there is
-# no token in GitHub on purpose.
+# Rebuilds the generated pages (sitemap, blog index, changelog) and deploys.
+# Deploys use the local Netlify CLI login; there is no token in GitHub on
+# purpose.
 #
 # It works in its own worktree on origin/main, never in the checkout you edit,
 # so a branch you have open is never built or deployed by accident.
@@ -25,16 +25,11 @@ cd "$WT"
 git checkout -q -f --detach origin/main
 git clean -q -fd
 
-uv run --with pillow python scripts/site/build.py | tee "$WT/.build.log"
-if grep -q "fetch failed" "$WT/.build.log"; then
-  echo "Soro fetch failed: the snapshot was kept, so new posts are missing. Check scripts/site/soro_posts.py." >&2
-  exit 1
-fi
-rm -f "$WT/.build.log"
+uv run --with pillow python scripts/site/build.py
 
 git add -A
 if ! git diff --cached --quiet; then
-  git commit -q -m "chore(blog): daily rebuild with the latest Soro posts"
+  git commit -q -m "chore(site): daily rebuild"
   git push -q origin HEAD:main
 fi
 

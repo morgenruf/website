@@ -1,94 +1,27 @@
 """Soro posts as pages of their own, at /blog/<slug>/.
 
-Soro's embed used to draw each post into /blog/ in the browser, at
-/blog/?post=<slug>. Search engines saw one page for all of them. The build
-now reads the same public data the embed reads and writes a static page per
-post. The ?post= URLs redirect here (netlify.toml).
+These 16 posts were written by Soro (app.trysoro.com) between 2026-11-11 and
+2026-12-08. The Soro subscription ends on 2026-12-11, so nothing is
+fetched any more: content/soro_posts.json is the only copy of the text, and
+the images live in assets/blog/<slug>.webp. Edit a post here (EDITS, CTA) or
+in the snapshot. New posts are hand-written pages, like the long reads.
 
-The fetched posts are kept in content/soro_posts.json, so a build without
-network, or with Soro down, still writes every page. A post only reaches the
-site when the build runs again: there is no scheduled rebuild.
-
-Everything from Soro is data. Post HTML goes through an allowlist: known tags,
-no attributes except a checked href.
+The ?post= URLs from the old Soro embed redirect here (netlify.toml).
 """
 
 from __future__ import annotations
 
 import datetime
-import hashlib
 import html as html_lib
-import io
 import json
 import pathlib
 import re
-import urllib.request
-from html.parser import HTMLParser
 
 from shell import SITE
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SNAPSHOT = HERE / "content" / "soro_posts.json"
-TOKEN = "8bb533f4-55ea-4c1e-b09a-843dcf0f3f55"
-API = "https://app.trysoro.com/api/embed/" + TOKEN
-UA = {"User-Agent": "morgenruf-site-build"}
-
-ALLOWED = {"p", "h2", "h3", "h4", "ul", "ol", "li", "a", "strong", "em", "b", "i", "blockquote",
-           "code", "pre", "br", "hr", "table", "thead", "tbody", "tr", "th", "td"}
-VOID = {"br", "hr"}
-POST_LINK = re.compile(r"^https://(?:www\.)?morgenruf\.dev/blog/?(?:index\.html)?\?post=([a-z0-9-]+)$")
-
-
-class _Clean(HTMLParser):
-    def __init__(self):
-        super().__init__(convert_charrefs=True)
-        self.out, self.skip = [], 0
-
-    def handle_starttag(self, tag, attrs):
-        if tag in ("script", "style", "iframe"):
-            self.skip += 1
-        if self.skip:
-            return
-        tag = {"h1": "h2"}.get(tag, tag)  # the page has its own H1
-        if tag not in ALLOWED:
-            return
-        if tag == "a":
-            href = _href(dict(attrs).get("href") or "")
-            self.out.append(f'<a href="{html_lib.escape(href)}">' if href else "<a>")
-        else:
-            self.out.append(f"<{tag}>")
-
-    def handle_endtag(self, tag):
-        if tag in ("script", "style", "iframe"):
-            self.skip = max(0, self.skip - 1)
-            return
-        tag = {"h1": "h2"}.get(tag, tag)
-        if not self.skip and tag in ALLOWED and tag not in VOID:
-            self.out.append(f"</{tag}>")
-
-    def handle_data(self, data):
-        if not self.skip:
-            self.out.append(html_lib.escape(data, quote=False))
-
-
-def _href(href):
-    """Links to other posts point at their new pages, links on this site
-    become root-relative, and anything that is not http(s) is dropped."""
-    href = href.strip()
-    m = POST_LINK.match(href)
-    if m:
-        return f"/blog/{m.group(1)}/"
-    if re.match(r"^https://(?:www\.)?morgenruf\.dev/", href):
-        return re.sub(r"^https://(?:www\.)?morgenruf\.dev", "", href)
-    return href if re.match(r"^(https?://|/)", href) else ""
-
-
-def clean(content):
-    p = _Clean()
-    p.feed(content or "")
-    p.close()
-    return "".join(p.out).strip()
 
 
 def describe(text, low=140, high=158):
@@ -111,63 +44,8 @@ def short_title(title, limit=60):
     return title[: limit].rsplit(" ", 1)[0].rstrip(",;:")
 
 
-def _get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
-        return r.read()
-
-
-def _image_size(url):
-    from PIL import Image
-    with Image.open(io.BytesIO(_get(url))) as im:
-        return im.size
-
-
-def refresh():
-    """Read the post list and each post from Soro and update the snapshot.
-    A post whose text changed since the last snapshot gets today as its
-    modified date; a new one starts with its publish date."""
-    old = {p["slug"]: p for p in load()}
-    try:
-        # The embed's JSON list, the same one its pager reads. Scraping the
-        # embed script broke when Soro renamed the variable in it.
-        listed, page, pages = [], 1, 1
-        while page <= pages:
-            data = json.loads(_get(f"{API}/articles?page={page}"))
-            listed += data["articles"]
-            pages = min(int(data.get("totalPages") or 1), 50)
-            page += 1
-        posts = []
-        for a in listed:
-            if not re.fullmatch(r"[a-z0-9-]+", a.get("slug", "")):
-                continue
-            body = clean(json.loads(_get(f"{API}/article/{a['id']}"))["content"])
-            digest = hashlib.sha256((a["title"] + a["excerpt"] + body).encode()).hexdigest()
-            prev = old.get(a["slug"], {})
-            published = a["isoDate"][:10]
-            if prev.get("hash") == digest:
-                modified = prev["modified"]
-            else:
-                modified = datetime.date.today().isoformat() if prev else published
-            image = a.get("image") or ""
-            if image and not image.startswith("https://"):
-                image = ""
-            size = prev.get("image_size") if prev.get("image") == image else None
-            if image and not size:
-                size = list(_image_size(image))
-            posts.append({"slug": a["slug"], "title": a["title"], "excerpt": a["excerpt"],
-                          "published": published, "modified": modified, "image": image,
-                          "image_size": size, "hash": digest, "body": body})
-    except Exception as exc:  # Soro down or changed shape: keep the last good copy
-        print(f"{'soro posts':38s} fetch failed ({exc}), using the snapshot")
-        return
-    posts.sort(key=lambda p: p["published"], reverse=True)
-    SNAPSHOT.write_text(json.dumps(posts, indent=1, ensure_ascii=False) + "\n")
-    print(f"{'soro posts':38s} {len(posts):5d} fetched")
-
-
 # One closing call to action per post, matched to its topic (owner decision
-# 2026-11-25, every post ends with one). Kept here rather than in Soro so a
-# refresh of the post text from Soro does not drop it.
+# 2026-11-25, every post ends with one).
 GITHUB = "https://github.com/morgenruf/morgenruf"
 CTA = {
     "granular-admin-permissions":
@@ -192,10 +70,9 @@ CTA = {
 
 
 # Wording edits to Soro post bodies (refreshes, sites/_shared/refresh.md in
-# the agency repo). Kept here for the same reason as CTA: each build re-fetches
-# the body from Soro. Each edit is (date, [(old, new), ...]); the date becomes
-# the post's modified date. An old string that Soro no longer has is skipped
-# with a warning, so a later edit in Soro wins.
+# the agency repo). Each edit is (date, [(old, new), ...]); the date becomes
+# the post's modified date. An old string the body no longer has is skipped
+# with a warning.
 EDITS = {
     "cross-team-employee-introductions": ("2026-12-03", [
         ("The goal is not to make coworkers become friends on command. It is to make the organization easier to navigate.",
@@ -264,7 +141,7 @@ def render(post):
               "datePublished": post["published"], "dateModified": post["modified"],
               "author": author, "publisher": publisher, "inLanguage": "en"}
     if post["image"]:
-        schema["image"] = post["image"]
+        schema["image"] = SITE + post["image"]
     day = datetime.date.fromisoformat(post["published"])
     updated = ""
     if post["modified"] > post["published"]:
@@ -290,7 +167,7 @@ def render(post):
                         '<meta property="og:type" content="article"/>', 1)
     if post["image"]:
         page = re.sub(r'(<meta (?:property="og:image"|name="twitter:image") content=")[^"]*"',
-                      lambda m: m.group(1) + html_lib.escape(post["image"]) + '"', page)
+                      lambda m: m.group(1) + html_lib.escape(SITE + post["image"]) + '"', page)
     return page
 
 
@@ -304,7 +181,4 @@ if __name__ == "__main__":
            "Second sentence keeps going so the whole thing is longer than one hundred fifty eight chars."
     d = describe(long)
     assert 140 <= len(d) <= 158 or d.endswith("."), d
-    assert clean('<h1 onclick="x">T</h1><script>bad()</script><a href="javascript:x">l</a>'
-                 '<a href="https://morgenruf.dev/blog/?post=foo-bar">p</a>') == \
-        '<h2>T</h2><a>l</a><a href="/blog/foo-bar/">p</a>'
     print("ok")
