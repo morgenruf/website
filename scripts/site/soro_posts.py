@@ -128,9 +128,14 @@ def refresh():
     modified date; a new one starts with its publish date."""
     old = {p["slug"]: p for p in load()}
     try:
-        js = _get(API).decode()
-        found = re.search(r"var SORO_ARTICLES = (\[.*?\]);\n", js, re.S)
-        listed = json.loads(found.group(1))
+        # The embed's JSON list, the same one its pager reads. Scraping the
+        # embed script broke when Soro renamed the variable in it.
+        listed, page, pages = [], 1, 1
+        while page <= pages:
+            data = json.loads(_get(f"{API}/articles?page={page}"))
+            listed += data["articles"]
+            pages = min(int(data.get("totalPages") or 1), 50)
+            page += 1
         posts = []
         for a in listed:
             if not re.fullmatch(r"[a-z0-9-]+", a.get("slug", "")):
