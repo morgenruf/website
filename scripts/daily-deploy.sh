@@ -10,6 +10,10 @@
 # so a branch you have open is never built or deployed by accident.
 set -euo pipefail
 
+# ~/.gitconfig links into Dropbox, which macOS will not let a launchd job read.
+# The commit identity comes from the repo config instead.
+export GIT_CONFIG_GLOBAL=/dev/null
+
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 WT="$REPO/../.website-daily"
 SITE_ID=a5b5a6ad-f21a-4909-8841-f564c5e50d9a
