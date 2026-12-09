@@ -74,9 +74,9 @@ STANDUP_FAQ = [
      "at a sensible local hour rather than yours."),
     ("Can we have more than one standup?",
      "As many as you like, each with its own channel, schedule, questions and participants. A morning "
-     "engineering call and a Tuesday design sync are two standups, not a compromise."),
+     "engineering call and a Tuesday design sync can run as two separate standups."),
     ("What happens when somebody is on leave?",
-     "They are skipped, not nagged. Vacation is set from the Slack App Home or the dashboard, and "
+     "They are skipped until they are back. Leave is set from the Slack App Home or the dashboard, and "
      "nobody on leave counts against the completion figure."),
     ("Can people edit an answer after sending it?",
      "Within a window you choose: until the report posts, for four hours, or indefinitely."),
@@ -95,7 +95,7 @@ def standups():
   <div class="mod" style="border-top:0">
     <div class="mod-copy">
       <span class="tag tag-standup">How it works</span>
-      <h2 id="a-direct-message-not-a-meeting">A direct message, not a meeting</h2>
+      <h2 id="questions-arrive-as-a-direct-message">Questions arrive as a direct message</h2>
       <p class="lede">At the hour you choose, each person gets a DM with your questions. They answer
       in their own time. When the window closes, one formatted summary goes to the channel.</p>
       <ul>
