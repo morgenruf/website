@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Changelog: every Morgenruf release, currently 1.9.40</title>
+<title>Changelog: every Morgenruf release, currently 1.9.41</title>
 <meta name="description" content="Every Morgenruf release and what changed in it: new modules, fixes and the occasional removal, generated straight from the repository's own changelog file."/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://morgenruf.dev/changelog/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://morgenruf.dev/changelog/"/>
-<meta property="og:title" content="Changelog: every Morgenruf release, currently 1.9.40"/>
+<meta property="og:title" content="Changelog: every Morgenruf release, currently 1.9.41"/>
 <meta property="og:description" content="Every Morgenruf release and what changed in it: new modules, fixes and the occasional removal, generated straight from the repository's own changelog file."/>
 <meta property="og:image" content="https://morgenruf.dev/og-image.png?v=bf05fd1f1a"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Changelog: every Morgenruf release, currently 1.9.40"/>
+<meta name="twitter:title" content="Changelog: every Morgenruf release, currently 1.9.41"/>
 <meta name="twitter:description" content="Every Morgenruf release and what changed in it: new modules, fixes and the occasional removal, generated straight from the repository's own changelog file."/>
 <meta name="twitter:image" content="https://morgenruf.dev/og-image.png?v=bf05fd1f1a"/>
 <meta name="theme-color" content="#12131f"/>
@@ -61,13 +61,20 @@
 <header class="page-head"><div class="wrap">
   <h1>Changelog</h1>
   <p class="lede">Every release, what changed in it, and why. Currently on
-  <strong>1.9.40</strong>, with 70 releases documented.</p>
+  <strong>1.9.41</strong>, with 71 releases documented.</p>
 </div></header>
 <section class="section"><div class="wrap">
   <div class="note" style="margin-bottom:34px"><p>Every release is tagged, published with notes, and
   built from the same commit that is on <a href="https://github.com/morgenruf/morgenruf">GitHub</a>. Docker images carry the
   revision they were built from, so you can check what you are running matches what you read here.</p></div>
   <article class="release">
+  <div class="release-meta">
+    <h2 id="v1.9.41">1.9.41</h2>
+    <time datetime="2026-12-10">2026-12-10</time>
+    <a href="https://github.com/morgenruf/morgenruf/releases/tag/v1.9.41">Release notes ↗</a>
+  </div>
+  <div class="release-body"><h3 id="v1.9.41-fixed">Fixed</h3><ul><li>Answering <code>pass</code> to the blockers question no longer marks you as blocked. The Slack form saved the word itself, and <code>pass</code> and <code>skip</code> were not on the list of ways to say "nothing". Migration 073 clears the flag on standups already saved that way.</li><li>The blockers question in the Slack form can be left blank. The form hints "Leave blank if nothing is blocking you."</li><li>Editing a standup, the blocker workflow rule and the insights blocker runs now use the same blocker check as the report, instead of each keeping its own shorter list of "no" words.</li></ul></div>
+</article><article class="release">
   <div class="release-meta">
     <h2 id="v1.9.40">1.9.40</h2>
     <time datetime="2026-11-20">2026-11-20</time>
