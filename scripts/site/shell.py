@@ -139,6 +139,7 @@ def head(*, title, description, path, og_image="/og-image.png", schema=None, ext
   var mrOk = false; try {{ mrOk = localStorage.getItem('mr-consent') === 'accept'; }} catch (e) {{}}
   clarity('consentv2', {{ ad_Storage: 'denied', analytics_Storage: mrOk ? 'granted' : 'denied' }});
 </script>
+<script src="{asset("/assets/signup-click.js")}" defer></script>
 <script src="{asset("/assets/nav.js")}" defer></script>{extra_head}{blocks}
 </head>
 <body>

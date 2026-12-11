@@ -170,7 +170,7 @@ def write_sitemap():
             if newest and newest.group(1) > day:
                 day = newest.group(1)
         entries.append((path, day))
-    # Soro posts carry the day their text last changed on Soro, kept in the
+    # Soro posts carry the day their text last changed, kept in the
     # snapshot. The page here can change later (the move to this site, a call
     # to action), so the newer of that day and the page's own date counts.
     for p in map(soro_posts.edited, soro_posts.load()):
@@ -226,7 +226,6 @@ def refresh_llms():
 
 def main():
     refresh_webp()
-    soro_posts.refresh()
     for rel, render in {**PAGES, **legal_pages.blog_pages(), **soro_posts.pages()}.items():
         out = ROOT / rel
         out.parent.mkdir(parents=True, exist_ok=True)

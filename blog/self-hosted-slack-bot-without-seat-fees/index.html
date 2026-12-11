@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>A Self Hosted Slack Bot Without Seat Fees</title>
+<meta name="description" content="Build a self hosted Slack bot with control over data, deployment, permissions, and costs without recreating the status meeting in code for Slack teams."/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://morgenruf.dev/blog/self-hosted-slack-bot-without-seat-fees/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://morgenruf.dev/blog/self-hosted-slack-bot-without-seat-fees/"/>
+<meta property="og:title" content="A Self Hosted Slack Bot Without Seat Fees"/>
+<meta property="og:description" content="Build a self hosted Slack bot with control over data, deployment, permissions, and costs without recreating the status meeting in code for Slack teams."/>
+<meta property="og:image" content="https://morgenruf.dev/assets/blog/self-hosted-slack-bot-without-seat-fees.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="A Self Hosted Slack Bot Without Seat Fees"/>
+<meta name="twitter:description" content="Build a self hosted Slack bot with control over data, deployment, permissions, and costs without recreating the status meeting in code for Slack teams."/>
+<meta name="twitter:image" content="https://morgenruf.dev/assets/blog/self-hosted-slack-bot-without-seat-fees.webp"/>
+<meta name="theme-color" content="#12131f"/>
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<link rel="apple-touch-icon" href="/icon-512.png"/>
+<link rel="preload" href="/assets/fonts/geist-1.9.2.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/assets/site.css?v=1f09da36d8"/>
+<script src="/assets/analytics.js" defer></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+  try { if (localStorage.getItem('mr-consent') === 'accept') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-QM8RKPLDF4');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QM8RKPLDF4"></script>
+<script>
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zixuihjr17");
+  var mrOk = false; try { mrOk = localStorage.getItem('mr-consent') === 'accept'; } catch (e) {}
+  clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: mrOk ? 'granted' : 'denied' });
+</script>
+<script src="/assets/signup-click.js?v=0ef32bcdc2" defer></script>
+<script src="/assets/nav.js?v=ce849de985" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"A Self Hosted Slack Bot Without Seat Fees","description":"Build a self hosted Slack bot with control over data, deployment, permissions, and costs without recreating the status meeting in code for Slack teams.","url":"https://morgenruf.dev/blog/self-hosted-slack-bot-without-seat-fees/","mainEntityOfPage":"https://morgenruf.dev/blog/self-hosted-slack-bot-without-seat-fees/","datePublished":"2026-11-26","dateModified":"2026-11-26","author":{"@type":"Person","@id":"https://morgenruf.dev/#anmol-nagpal","name":"Anmol Nagpal","url":"https://morgenruf.dev/blog/why-i-built-morgenruf/","jobTitle":"Creator and maintainer","sameAs":["https://github.com/anmolnagpal","https://www.linkedin.com/in/anmolnagpal/"]},"publisher":{"@type":"Organization","@id":"https://morgenruf.dev/#organization","name":"Morgenruf","url":"https://morgenruf.dev/","logo":{"@type":"ImageObject","url":"https://morgenruf.dev/icon-512.png","width":512,"height":512},"founder":{"@id":"https://morgenruf.dev/#anmol-nagpal"},"sponsor":{"@type":"Organization","@id":"https://clouddrove.com/#organization","name":"CloudDrove","url":"https://clouddrove.com"}},"inLanguage":"en","image":"https://morgenruf.dev/assets/blog/self-hosted-slack-bot-without-seat-fees.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://morgenruf.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://morgenruf.dev/blog/"},{"@type":"ListItem","position":3,"name":"A Self Hosted Slack Bot Without Seat Fees"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img class="mark" src="/logo-mark-68.png" width="34" height="34" alt="Morgenruf"/> morgenruf</a>
+    <div class="nav-links"><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/setup/">Set up</a><a href="/compare/">Compare</a><a href="https://docs.morgenruf.dev">Docs</a></div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/morgenruf/morgenruf">GitHub</a>
+      <a class="btn btn-sun btn-sm" href="https://app.morgenruf.dev/install"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:0 0 17px"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>Add to Slack</a>
+    </div>
+    <details class="nav-menu">
+      <summary aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
+      <div class="nav-menu-panel"><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/setup/">Set up</a><a href="/compare/">Compare</a><a href="https://docs.morgenruf.dev">Docs</a><a href="https://github.com/morgenruf/morgenruf">GitHub</a></div>
+    </details>
+  </div>
+</nav>
+<div class="crumbs wrap"><a href="/">Home</a><span aria-hidden="true">›</span> <a href="/blog/">Blog</a><span aria-hidden="true">›</span> <span>A Self Hosted Slack Bot Without Seat Fees</span></div><main>
+<header class="page-head"><div class="wrap">
+  <h1>A Self Hosted Slack Bot Without Seat Fees</h1>
+  <p class="lede">Build a self hosted Slack bot with control over data, deployment, permissions, and costs without recreating the status meeting in code for Slack teams.</p>
+</div></header>
+<section class="section"><div class="wrap"><div class="prose"><p class="byline">By <strong>Anmol Nagpal</strong>, creator of Morgenruf &middot; <time datetime="2026-11-26">November 26, 2026</time></p>
+<p><img src="/assets/blog/self-hosted-slack-bot-without-seat-fees.webp" alt="" width="1536" height="1024" style="width:100%;height:auto;border-radius:12px"/></p>
+<p>A self hosted Slack bot is not just a Slack app you happen to run yourself. It is a decision about where employee updates, recognition history, pairing records, and administrative control live. For teams that already coordinate in Slack, that decision can remove a surprising amount of recurring cost and unnecessary process.</p>
+<p>The hard part is not getting a bot to post a message. The hard part is creating a workflow people will actually use, then operating it without turning a lightweight team ritual into another fragile internal service. Start with the problem you want to fix: status meetings that consume calendars, disconnected remote employees, or recognition that becomes meaningless because there is no structure around it.</p>
+<h2>What a self hosted Slack bot should own</h2>
+<p>A useful bot has a narrow job and clear boundaries. If it collects async standups, it should ask people for a written update at a predictable time, keep the response in a direct message, and publish a concise summary where the team already works. The goal is not to imitate a meeting in text. It is to surface progress and blockers while nobody sits through a call.</p>
+<p>That distinction changes the configuration. Teams need to decide who receives prompts, which channel receives summaries, which questions matter, and how exceptions are handled. A product team may ask what shipped, what is next, and what is blocked. An operations team may need a different cadence and different prompts. Forcing both through the same ritual is a shortcut that usually creates low-quality answers.</p>
+<p>The same principle applies to coffee chats and peer recognition. Randomized pairing works when it is opt-in enough to respect people’s time but structured enough that connections actually happen. Recognition works better with a limited token allocation than an unlimited stream of generic praise. Scarcity is the mechanic: a limited number of kudos asks people to choose what they value.</p>
+<p>A bot does not need to become a workplace operating system. It needs to do a few routines reliably inside Slack.</p>
+<h2>Self hosted Slack bot architecture: keep it boring</h2>
+<p>For most organizations, the operational baseline is straightforward: an application service, a Postgres database you control, a Slack app configuration, and a public endpoint Slack can reach for events and interactive actions. The exact deployment can vary. A small team may run Docker on existing infrastructure. A platform team may prefer <a href="/setup/kubernetes/">Kubernetes and Helm</a>. The right choice is the one your administrators can patch, monitor, and restore without introducing a special snowflake.</p>
+<p>Postgres matters because the bot’s data is not disposable. Standup responses, configuration, pairing history, token balances, and audit-relevant administrative changes need a durable home. Self-hosting gives the organization direct control over that database, including retention, backups, access, and deletion practices. It does not eliminate those responsibilities. It makes them yours.</p>
+<p>Keep secrets out of source control. Slack signing secrets and bot tokens belong in your organization’s secret-management process, not in a copied environment file on a shared server. Rotate them when an administrator leaves or when an incident requires it. Also make sure the service verifies Slack request signatures before processing an event. A bot that accepts arbitrary requests at its public endpoint is an avoidable problem.</p>
+<p>Availability deserves a practical standard. If a daily prompt arrives late once, most teams can live with it. If the application loses responses or posts duplicate summaries, trust drops quickly. Use idempotent event handling, record delivery state, and plan for Slack retries. These are not glamorous details, but they determine whether the bot feels dependable.</p>
+<h2>Decide permissions before installing the app</h2>
+<p>Slack permissions are product decisions with security consequences. Ask for the scopes required to deliver the stated workflow, then stop. A standup bot may need to send direct messages and publish to selected channels. It should not receive broad access to every conversation merely because that makes future features easier.</p>
+<p>Separate feature ownership from full system administration. The person who configures standup questions may be different from the person who manages coffee-chat schedules or recognition rules. An all-or-nothing administrator role is convenient for the software and unfair to the people responsible for running specific programs. Granular controls reduce both accidental changes and unnecessary access.</p>
+<p>Before rollout, write down four answers: which Slack users can configure each feature, where summaries may be posted, what data is retained, and who can access the database. These answers should be understandable to a people-operations lead as well as an infrastructure administrator. If they only exist in a deployment ticket, the team does not really have a policy.</p>
+<h2>Design the workflow around participation, not surveillance</h2>
+<p>Async updates can become surveillance theater when every response is treated as an activity report. The better use is operational: expose a blocker early, show work moving through the team, and replace routine status calls with a written record people can read when their workday starts.</p>
+<p>Prompt timing is part of fairness. Distributed teams should not use one person’s morning as the universal deadline. Configure schedules for time zones and work patterns, and avoid treating nonresponse as a performance signal without context. Vacation, deep work, customer incidents, and part-time schedules all exist. Software should leave room for them.</p>
+<p>Channel summaries should also be brief. A channel full of paragraphs nobody reads is no improvement over a meeting nobody wanted. Good summaries preserve the useful signal: completed work, upcoming work, and blockers that need help. Detailed responses can remain in the appropriate private or direct-message context when that is the better fit.</p>
+<p>Coffee chats require similar restraint. The bot can handle random pairing and meeting logistics, but it cannot manufacture connection. Give people a clear cadence, a way to pause participation, and a meeting-link rule that fits the organization. Some teams use <a href="/blog/zoom-coffee-chat-scheduling/">Zoom scheduling</a>; others paste a Google Meet, Teams, or internal meeting link. The workflow should accommodate the tools already approved by the company.</p>
+<h2>Test the operational edges, not just the happy path</h2>
+<p>A staging workspace is worthwhile before a company-wide installation. It lets you verify prompts, summaries, permissions, interactive actions, and time-zone behavior without confusing a real team channel. More importantly, it exposes the unglamorous failures that tend to arrive after launch.</p>
+<p>Test at least these cases:</p>
+<ul><li>A Slack event is delivered more than once.</li><li>A user changes their Slack profile or leaves the workspace.</li><li>A scheduled message falls during a holiday or outside a participant’s workday.</li><li>An administrator disables a feature after people have already enrolled.</li><li>The database is restored from backup and the application resumes normal scheduling.</li></ul>
+<p>The last case is often skipped. It should not be. A backup you have never restored is a theory, not a recovery plan.</p>
+<h2>When self-hosting is the wrong choice</h2>
+<p>Self-hosting is not automatically the responsible option. If no one can own patching, backup checks, logs, and incident response, a managed service may be safer than an abandoned container. The relevant question is not whether your team can deploy software once. It is whether it can operate the software for as long as the workflow matters.</p>
+<p>There is also a cost trade-off. Running the service may avoid per-seat charges, but it still consumes infrastructure time. That trade is usually attractive when the organization already operates Postgres and containerized applications, needs direct data control, or has enough Slack users that seat-based pricing feels disproportionate to a simple ritual. It is less attractive for a tiny team with no technical owner.</p>
+<p>Morgenruf takes the ownership-oriented route: its <a href="/open-source-standup-bot/">MIT-licensed codebase</a> can be self-hosted with customer-controlled Postgres data, while its Slack-native workflows cover async standups, coffee-chat pairing, and token-based kudos without charging by employee seat. That model will not fit every operating posture. It does make the trade-off explicit.</p>
+<p>Choose a self hosted Slack bot when control is a real requirement, not a slogan. Then keep its scope narrow, its permissions disciplined, and its routines useful enough that people notice the missing meeting more than they notice the software.</p>
+<p><a href="/blog/">More posts on the Morgenruf blog</a></p></div></div></section>
+</main><footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:12px"><img class="mark" src="/logo-mark-68.png" width="34" height="34" alt="Morgenruf"/> morgenruf</a>
+        <p style="max-width:34ch;font-size:15.5px">One open-source Slack app for standups, coffee
+        chats and recognition. Free on the hosted instance, or self-host it and keep your own
+        data.</p>
+        <p style="font-size:14.5px;color:var(--dim)">Built over a weekend at a Tim Hortons in
+        Kitchener, Ontario 🇨🇦</p>
+      </div>
+      <div><h3>Product</h3><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/insights/">Insights</a><a href="/#roadmap">Roadmap</a><a href="/changelog/">Changelog</a></div><div><h3>Set up</h3><a href="/setup/">All the ways</a><a href="/setup/docker/">Docker Compose</a><a href="/setup/kubernetes/">Kubernetes and Helm</a><a href="/setup/slack-app/">The Slack app</a><a href="https://docs.morgenruf.dev">Documentation</a></div><div><h3>Compare</h3><a href="/compare/">All comparisons</a><a href="/compare/standup-bots/">Standup bots compared</a><a href="/geekbot-alternative/">vs Geekbot</a><a href="/donut-alternative/">vs Donut</a><a href="/heytaco-alternative/">vs HeyTaco</a><a href="/standup-prosper-alternative/">vs Standup &amp; Prosper</a><a href="/dailybot-alternative/">vs DailyBot</a><a href="/standuply-alternative/">vs Standuply</a><a href="/open-source-standup-bot/">Open-source standup bot</a><a href="/self-hosted-standup-bot/">Self-hosted standup bot</a><a href="/slack-standup-bot/">Slack standup bot</a></div><div><h3>Project</h3><a href="https://github.com/morgenruf/morgenruf">GitHub</a><a href="https://charts.morgenruf.dev">Helm charts</a><a href="https://status.morgenruf.dev">Status</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://www.linkedin.com/company/morgenruf">LinkedIn</a><a href="https://x.com/morgenruf_dev">X</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>MIT licensed. Built by Anmol Nagpal, sponsored by <a style="color:var(--sun); text-decoration:underline" href="https://clouddrove.com">CloudDrove</a>.</span>
+      <span class="foot-legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#analytics-cookies" data-consent-open>Cookie settings</a></span>
+    </div>
+  </div>
+</footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>We use Google Analytics and Microsoft Clarity cookies to see which pages help people. Accept to allow them, or decline and we count visits without cookies. <a href="/privacy/#analytics-cookies">Privacy policy</a></p>
+  <div class="consent-actions"><button type="button" class="btn btn-sun btn-sm" data-consent="accept">Accept</button><button type="button" class="btn btn-ghost btn-sm" data-consent="decline">Decline</button></div>
+</div>
+</body>
+</html>
