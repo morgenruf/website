@@ -346,7 +346,7 @@ GeekbotAsync standups, check-ins, pollsFree for up to 10 users. Above that, $3 p
 DonutRandom pairings, onboarding journeys, channel promptsA free plan, then paid plans from about $74 a month.
 HeyTacoPeer recognition, leaderboards, a rewards cataloguePer person per month, and any gift cards in the catalogue come out of a budget you fund on top of the subscription.
 Standup & ProsperAsync standupsFree forever with unlimited standups and team members. Paid plans are $1 or $4 per standup user a month (checked 2026-09-27).
-DailyBotCheck-ins and standups, forms, kudos, AI reportsFree for 50 compiled check-in reports a month. Above that, $3 or $6.50 per active user a month, or $2.40 or $5 billed annually (checked 2026-09-29).
+DailyBotCheck-ins and standups, forms, kudos, AI reportsFree for up to 10 members and 50 compiled check-in reports a month. Above that, $3 or $6.50 per active user a month, or $2.40 or $5 billed annually (checked 2026-12-14).
 StanduplyAsync standups, video and voice answers, surveysFree for 3 users. Team is $2 to $3.50 per user a month by team size, less billed annually, or a flat $199 a month up to 199 people (checked 2026-09-29).
 MorgenrufStandups, coffee chats and kudos in one appFree on the hosted instance CloudDrove runs. Self-hosted, no seat component at any size: a small server and a Postgres, a fixed line whether you are twelve people or three hundred.
 Prices checked 2026-09-26 against Geekbot's and Donut's pricing pages, and quoted with that date attached, because they move. Geekbot is free for up to 10 users. Past that, a team of thirty pays $900 a year on annual billing, or $1,080 paying monthly, for the morning questions alone. Add pairing and recognition at comparable per-seat rates and the same thirty people cost somewhere between two and three thousand a year, rising every time you hire. Morgenruf on the hosted instance costs nothing at any size. Self-hosted, the same three rituals are a small VPS at roughly $5 to $20 a month plus a Postgres, and that number does not change at three hundred people. Counting only money, a standup-only team of ten or fewer pays nothing either way; above that, Geekbot's per-user price passes the cost of a small server almost at once.
@@ -387,7 +387,7 @@ BotFree planPaid priceChat appsSource and hosting
 MorgenrufFree at any team size on the hosted instanceNoneSlack; Google Chat in betaMIT, self-host with Docker or Helm
 Standup & ProsperFree forever: unlimited standups and team members$1 or $4 per standup user a monthSlackClosed
 GeekbotUp to 10 users, unlimited standups$3 per participant a month, $2.50 billed annuallySlack, Microsoft TeamsClosed
-DailyBotUnlimited members, 50 compiled reports a month, 14 days of history$3 or $6.50 per active user a month ($2.40 or $5 annually)Slack, Teams, Google Chat, DiscordClosed
+DailyBotUp to 10 members, 50 compiled reports a month, 14 days of history (checked 2026-12-14)$3 or $6.50 per active user a month ($2.40 or $5 annually)Slack, Teams, Google Chat, DiscordClosed
 RangeUp to 12 users, 30 days of check-in history$8 per team member a monthSlack, Microsoft TeamsClosed
 TrooprUp to 10 seats and 3 scheduled routines$8 per seat a month, $6 annuallySlack, Microsoft TeamsClosed; self-hosted on Enterprise
 Team O'clockUp to 5 active members, 14 days of history$3 per active member a month, 10 member minimumSlack, Microsoft TeamsClosed
@@ -407,13 +407,13 @@ You also run retros and planning poker: Team O'clock or Kollabe.
 Standup answers must stay on your own servers, or you want coffee chats and peer recognition in the same app, at any team size for free: Morgenruf. It is MIT licensed, runs on Docker or Kubernetes, and is also free on a hosted instance if you would rather not run it. poddaily is the other active open-source option, smaller and standups only.
 What "free" means in each case
 A free plan usually runs out in one of four ways. Knowing which one applies tells you when the bill starts.
-A user cap. Geekbot and Troopr stop at 10, Range at 12, Team O'clock at 5. The eleventh person turns the whole team into a paid plan.
+A user cap. Geekbot, Troopr and DailyBot stop at 10, Range at 12, Team O'clock at 5. On Geekbot and Troopr, the eleventh person turns the whole team into a paid plan.
 A history limit. DailyBot keeps 14 days on its free plan, Team O'clock 14, Range 30. Fine for the daily habit, not for looking back at a quarter.
 A usage cap. DailyBot allows 50 compiled check-in reports a month across the whole organisation.
 Standups not included. Polly and Kollabe have free plans, but Slack standups are on their paid plans.
 Standup & Prosper and Morgenruf have no user cap. The difference is that Standup & Prosper is hosted only and closed source, while Morgenruf can also run on your own infrastructure, where you keep every answer for as long as you like.
 What a 30 person team pays in a year
-At list price, paying monthly, for standups only: Geekbot $1,080, DailyBot Essentials $1,080, Range $2,880, Troopr $2,880, Team O'clock $1,080. Standup & Prosper and Morgenruf: $0 on their free plans. Where annual billing is offered, it lowers these by 17 to 25 percent.
+At list price, paying monthly, for standups only: Geekbot $1,080, DailyBot Essentials $1,044 (its billing manager's seat is free), Range $2,880, Troopr $2,880, Team O'clock $1,080. Standup & Prosper and Morgenruf: $0 on their free plans. Where annual billing is offered, it lowers these by 17 to 25 percent.
 What happened to Status Hero
 Status Hero is now called Steady. statushero.com redirects to runsteady.com, and the product is sold on credits rather than seats, with no free plan.
 About this page
@@ -424,7 +424,7 @@ For standups only on Slack with nothing to run, Standup & Prosper: its free plan
 Is there an open-source Slack standup bot?
 Yes. Morgenruf (MIT, Docker or Helm, with a free hosted instance too) and poddaily (MIT, self-hosted) are both maintained. Older projects such as 18F's standup-slack-bot are archived.
 Which standup bots have no user limit on the free plan?
-Standup & Prosper and Morgenruf, as of 2026-09-27. DailyBot has no member limit but caps compiled reports at 50 a month and keeps 14 days of history.
+Standup & Prosper and Morgenruf, as of 2026-09-27. DailyBot's free plan is capped at 10 members, 50 compiled reports a month and 14 days of history (checked 2026-12-14).
 Is Geekbot free?
 For teams of up to 10 users. Above that it costs $3 per participant a month, or $2.50 billed annually (checked 2026-09-27).
 What happened to Status Hero?
@@ -666,12 +666,12 @@ Yes. It is a Slack app: DMs for questions, a channel for the summary, slash comm
 https://morgenruf.dev/dailybot-alternative/
 
 A free, open-source DailyBot alternative for Slack
-Verdict: DailyBot charges $3 per active user a month once you pass its free plan's 50 reports (checked 2026-09-29), while Morgenruf runs the same Slack standup free at any size, so pick DailyBot only if you need Teams, Discord or its forms.
+Verdict: DailyBot charges $3 per seat monthly once you pass its free plan's 10 members or 50 reports (checked 2026-12-14), while Morgenruf runs the same Slack standup free at any size, so pick DailyBot only if you need Teams, Discord or its forms.
 Add to Slack Self-host in about 20 minutes
 Add to Slack installs Morgenruf on the free hosted instance CloudDrove runs. Self-hosting is the same MIT code.
 Your morning, on one screen.
-Morgenruf is a free, open-source (MIT) DailyBot alternative for Slack. Like DailyBot, it sends each person standup questions by DM and posts one summary to a channel. Unlike DailyBot (free for 50 compiled reports a month, then $3 per active user per month, checked 2026-09-29), it has no report cap or seat price, can run on your own servers, and adds coffee chats.
-Last reviewed September 29, 2026
+Morgenruf is a free, open-source (MIT) DailyBot alternative for Slack. Like DailyBot, it sends each person standup questions by DM and posts one summary to a channel. Unlike DailyBot, whose free plan stops at 10 members (checked 2026-12-14), it has no member limit or seat price, can run on your own servers, and adds coffee chats.
+Last reviewed December 14, 2026
 What you are actually comparing
 DailyBot is a hosted check-in and standup assistant that works across Slack, Google Chat, Microsoft Teams and Discord, with AI reports, forms, kudos and workflow automation on top. Morgenruf does the standup, plus coffee chats and recognition, for nothing per seat: free on the hosted instance CloudDrove runs, or on your own infrastructure with the same MIT code.
 The decision usually comes down to two things: which chat apps your company uses, and whether you want a bill that grows with every active user. The same question applies to Geekbot and Standup & Prosper, which the comparison pages work through.
@@ -682,20 +682,19 @@ Kudos and recognitionYesYes
 Coffee chat introductionsYesNo
 Forms and surveysNoYes
 Chat appsSlack; Google Chat in betaSlack, Google Chat, Microsoft Teams, Discord
-Free planYes, any team size, no report capUnlimited members, 50 compiled check-in reports a month, 14 days of history
+Free planYes, any team size, no report capUp to 10 members, 50 compiled check-in reports a month, 14 days of history
 Price above the free planNone$3 or $6.50 per active user monthly, $2.40 or $5 billed annually
-A 30 person team on the entry paid plan, per year$0 hosted$864 to $1,080
+A 30 person team on the entry paid plan, per year$0 hosted$835.20 to $1,044
 Runs on your own serversYesNo
 Source you can readMIT, the whole appClosed; some side tools are MIT
-DailyBot plans and prices checked 2026-09-29 on DailyBot's pricing page, chat apps and features on its homepage. If something here is out of date, please open an issue.
+DailyBot plans and prices checked 2026-12-14 on DailyBot's pricing page, chat apps and features on its homepage. If something here is out of date, please open an issue.
 Where DailyBot wins
 More chat apps. Slack, Google Chat, Microsoft Teams and Discord. If part of the company lives outside Slack, that settles it.
 Forms, surveys and workflows. DailyBot does more than the morning check-in: forms, mood tracking, workflow automation and an AI assistant.
 Nothing to run. No server, no database, no upgrade evenings.
-A free plan with no member limit. The cap is on usage instead: 50 compiled check-in reports a month across the organisation, and 14 days of history.
 Where is Morgenruf different from DailyBot?
-No usage cap and no seat price
-DailyBot's free Starter plan allows 50 compiled check-in reports a month for the whole organisation. Above that, Essentials is $3 per active user a month, or $2.40 billed annually, and Advanced is $6.50, or $5 billed annually (checked 2026-09-29 on DailyBot's pricing page). DailyBot counts an active user by seat status, not by whether they used it that month. On the Morgenruf hosted instance there is no report cap and no seat price at any size.
+Free at any headcount
+DailyBot's free Starter plan covers up to 10 members and 50 compiled check-in reports a month for the whole organisation. Above that, Essentials is $3 per active user a month, or $2.40 billed annually, and Advanced is $6.50, or $5 billed annually (checked 2026-12-14 on DailyBot's pricing page). DailyBot bills every member with an active seat, even one who skipped every check-in that month. The Morgenruf hosted instance is free whatever the team size.
 History you keep
 The free DailyBot plan keeps 14 days of history. Morgenruf keeps every answer, and self-hosted it keeps them in your own Postgres for as long as your backups do.
 Coffee chats in the same app
@@ -704,11 +703,12 @@ The whole app is open source
 DailyBot publishes some side tools under MIT, but the product itself is closed. Morgenruf is MIT end to end: the bot, the dashboard and the Helm chart.
 One summary in the channel. Blockers go to the top.
 What does DailyBot cost for 10, 30 or 100 people?
-Worked out from DailyBot's published Essentials price on 2026-09-29, per year, for teams that have outgrown the free plan's report cap. Advanced costs a little over twice as much.
+Worked out from DailyBot's published Essentials price on 2026-12-14, per year, for teams that have outgrown the free plan's 10 members or its report cap. Advanced costs a little over twice as much.
 Team sizeDailyBot Essentials, monthlyDailyBot Essentials, annualMorgenruf, hostedMorgenruf, self-hosted
-10 people$360$288$0$60 to $240
-30 people$1,080$864$0$60 to $240
-100 people$3,600$2,880$0$60 to $240
+10 people$324$259.20$0$60 to $240
+30 people$1,044$835.20$0$60 to $240
+100 people$3,564$2,851.20$0$60 to $240
+Each figure counts one seat fewer than the team size, because DailyBot does not charge for the billing manager's own seat.
 Moving across from DailyBot
 There is no importer. Run both for a week with the same questions in the same channel, and turn DailyBot off once the new summary looks right.
 Write down each DailyBot check-in: its channel, questions, schedule, participants and timezone.
@@ -718,7 +718,7 @@ Mark anyone on leave, so the first week's completion figure means something.
 Watch a week of mornings side by side, then switch DailyBot off.
 QuestionsMorgenruf and DailyBot
 Is DailyBot free?
-It has a free Starter plan with unlimited members, capped at 50 compiled check-in reports a month and 14 days of history. Paid plans are $3 or $6.50 per active user a month, or $2.40 or $5 billed annually (checked 2026-09-29).
+Only for small teams. The free Starter plan stops at 10 members and 50 reports a month, and keeps 14 days of history. Paid plans are $3 or $6.50 per seat monthly, or $2.40 or $5 billed annually (checked 2026-12-14).
 Is Morgenruf free compared with DailyBot?
 Yes, with no seat price and no report cap. The hosted instance is free. Self-hosted, you pay for the server and database, roughly $5 to $20 a month regardless of headcount.
 Does Morgenruf work in Microsoft Teams or Discord?

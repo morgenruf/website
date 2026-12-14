@@ -636,6 +636,8 @@ happens when someone is on leave. If you are still deciding,
 # date. Standuply's prices are in the page source rather than the rendered
 # text. Re-check both before changing a number.
 CHECKED_2 = "2026-09-29"
+# DailyBot was re-checked on this date, when its free plan dropped to 10 members.
+CHECKED_DB = "2026-12-14"
 
 DAILYBOT_ROWS = [
     ("Async standups by DM, one channel summary", "Yes", "yes", "Yes", "yes"),
@@ -645,10 +647,10 @@ DAILYBOT_ROWS = [
     ("Chat apps", "Slack; Google Chat in beta", "", "Slack, Google Chat, Microsoft Teams, Discord",
      "yes"),
     ("Free plan", "Yes, any team size, no report cap", "yes",
-     "Unlimited members, 50 compiled check-in reports a month, 14 days of history", ""),
+     "Up to 10 members, 50 compiled check-in reports a month, 14 days of history", ""),
     ("Price above the free plan", "None", "yes",
      "$3 or $6.50 per active user monthly, $2.40 or $5 billed annually", "no"),
-    ("A 30 person team on the entry paid plan, per year", "$0 hosted", "yes", "$864 to $1,080", "no"),
+    ("A 30 person team on the entry paid plan, per year", "$0 hosted", "yes", "$835.20 to $1,044", "no"),
     ("Runs on your own servers", "Yes", "yes", "No", "no"),
     ("Source you can read", "MIT, the whole app", "yes", "Closed; some side tools are MIT", "no"),
 ]
@@ -670,7 +672,7 @@ Standup &amp; Prosper, which <a href="/compare/">the comparison pages</a> work t
 
 <h2 id="side-by-side">How do Morgenruf and DailyBot compare?</h2>
 {dailybot_table}
-<p class="shot-cap" style="margin-top:12px">DailyBot plans and prices checked {CHECKED_2} on
+<p class="shot-cap" style="margin-top:12px">DailyBot plans and prices checked {CHECKED_DB} on
 <a href="https://www.dailybot.com/pricing">DailyBot's pricing page</a>, chat apps and features on
 <a href="https://www.dailybot.com/">its homepage</a>. If something here is out of date, please
 <a href="{REPO}/issues/new/choose">open an issue</a>.</p>
@@ -682,18 +684,16 @@ Standup &amp; Prosper, which <a href="/compare/">the comparison pages</a> work t
   <li><strong>Forms, surveys and workflows.</strong> DailyBot does more than the morning check-in:
   forms, mood tracking, workflow automation and an AI assistant.</li>
   <li><strong>Nothing to run.</strong> No server, no database, no upgrade evenings.</li>
-  <li><strong>A free plan with no member limit.</strong> The cap is on usage instead: 50 compiled
-  check-in reports a month across the organisation, and 14 days of history.</li>
 </ul>
 
 <h2 id="where-this-is-different">Where is Morgenruf different from DailyBot?</h2>
-<h3>No usage cap and no seat price</h3>
-<p>DailyBot's free Starter plan allows 50 compiled check-in reports a month for the whole
-organisation. Above that, Essentials is $3 per active user a month, or $2.40
-billed annually, and Advanced is $6.50, or $5 billed annually (checked {CHECKED_2} on
-<a href="https://www.dailybot.com/pricing">DailyBot's pricing page</a>). DailyBot counts an active
-user by seat status, not by whether they used it that month. On the Morgenruf hosted instance there
-is no report cap and no seat price at any size.</p>
+<h3>Free at any headcount</h3>
+<p>DailyBot's free Starter plan covers up to 10 members and 50 compiled check-in reports a month
+for the whole organisation. Above that, Essentials is $3 per active user a month, or $2.40
+billed annually, and Advanced is $6.50, or $5 billed annually (checked {CHECKED_DB} on
+<a href="https://www.dailybot.com/pricing">DailyBot's pricing page</a>). DailyBot bills every
+member with an active seat, even one who skipped every check-in that month. The Morgenruf hosted
+instance is free whatever the team size.</p>
 
 <h3>History you keep</h3>
 <p>The free DailyBot plan keeps 14 days of history. Morgenruf keeps every answer, and self-hosted it
@@ -711,15 +711,17 @@ end to end: the bot, the dashboard and the Helm chart.</p>
 {shot("/screenshots/standup-summary.jpg", "The standup summary in Slack: who is blocked at the top, then each person's answers", "One summary in the channel. Blockers go to the top.")}
 
 <h2 id="what-dailybot-costs">What does DailyBot cost for 10, 30 or 100 people?</h2>
-<p>Worked out from DailyBot's published Essentials price on {CHECKED_2}, per year, for teams that
-have outgrown the free plan's report cap. Advanced costs a little over twice as much.</p>
+<p>Worked out from DailyBot's published Essentials price on {CHECKED_DB}, per year, for teams that
+have outgrown the free plan's 10 members or its report cap. Advanced costs a little over twice as much.</p>
 <div class="scroll-x"><table>
 <thead><tr><th>Team size</th><th>DailyBot Essentials, monthly</th><th>DailyBot Essentials, annual</th><th class="us">Morgenruf, hosted</th><th class="us">Morgenruf, self-hosted</th></tr></thead>
 <tbody>
-<tr><td>10 people</td><td>$360</td><td>$288</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
-<tr><td>30 people</td><td>$1,080</td><td>$864</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
-<tr><td>100 people</td><td>$3,600</td><td>$2,880</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
+<tr><td>10 people</td><td>$324</td><td>$259.20</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
+<tr><td>30 people</td><td>$1,044</td><td>$835.20</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
+<tr><td>100 people</td><td>$3,564</td><td>$2,851.20</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
 </tbody></table></div>
+<p>Each figure counts one seat fewer than the team size, because DailyBot does not charge for the
+billing manager's own seat.</p>
 
 <h2 id="moving-across">Moving across from DailyBot</h2>
 <p>There is no importer. Run both for a week with the same questions in the same channel, and turn
@@ -743,9 +745,9 @@ DailyBot off once the new summary looks right.</p>
                          ("Moving across", "moving-across")])
     faq_html, faq_schema = faq([
         ("Is DailyBot free?",
-         "It has a free Starter plan with unlimited members, capped at 50 compiled check-in reports a "
-         "month and 14 days of history. Paid plans are $3 or $6.50 per active user a month, or $2.40 "
-         f"or $5 billed annually (checked {CHECKED_2})."),
+         "Only for small teams. The free Starter plan stops at 10 members and 50 reports a month, "
+         "and keeps 14 days of history. Paid plans are $3 or $6.50 per seat monthly, or $2.40 "
+         f"or $5 billed annually (checked {CHECKED_DB})."),
         ("Is Morgenruf free compared with DailyBot?",
          "Yes, with no seat price and no report cap. The hosted instance is free. Self-hosted, you pay "
          "for the server and database, roughly $5 to $20 a month regardless of headcount."),
@@ -760,19 +762,19 @@ DailyBot off once the new summary looks right.</p>
   <div style="margin-top:24px">{faq_html}</div></div></section>'''
     return page(path="/dailybot-alternative/",
                 title="Free, open-source DailyBot alternative for Slack",
-                description="A free, MIT-licensed DailyBot alternative for async Slack standups: no "
-                            "report cap, no per-user price, coffee chats and kudos included. Hosted "
-                            "or self-hosted.",
+                description="A free, MIT-licensed DailyBot alternative for async Slack standups at any "
+                            "team size, with coffee chats and kudos included. Hosted or "
+                            "self-hosted.",
                 h1="A free, open-source DailyBot alternative for Slack",
-                lede=f"Verdict: DailyBot charges $3 per active user a month once you pass its free "
-                     f"plan's 50 reports (checked {CHECKED_2}), while Morgenruf runs the same Slack "
+                lede=f"Verdict: DailyBot charges $3 per seat monthly once you pass its free "
+                     f"plan's 10 members or 50 reports (checked {CHECKED_DB}), while Morgenruf runs the same Slack "
                      f"standup free at any size, so pick DailyBot only if you need Teams, Discord or "
                      f"its forms.",
                 body=body, schema=[faq_schema],
                 hero=shot("/screenshots/today.jpg", "The Today page: this morning's answers with each person's mood, one marked blocked, and who is still to answer", "Your morning, on one screen.", lazy=False),
                 trail=[("Home", "/"), ("Compare", "/compare/"), ("vs DailyBot", None)],
-                og="dailybot-alternative", reviewed=CHECKED_2,
-                define=f'Morgenruf is a free, open-source (MIT) DailyBot alternative for Slack. Like DailyBot, it sends each person standup questions by DM and posts one summary to a channel. Unlike DailyBot (free for 50 compiled reports a month, then $3 per active user per month, checked {CHECKED_2}), it has no report cap or seat price, can run on your own servers, and adds coffee chats.')
+                og="dailybot-alternative", reviewed=CHECKED_DB,
+                define=f'Morgenruf is a free, open-source (MIT) DailyBot alternative for Slack. Like DailyBot, it sends each person standup questions by DM and posts one summary to a channel. Unlike DailyBot, whose free plan stops at 10 members (checked {CHECKED_DB}), it has no member limit or seat price, can run on your own servers, and adds coffee chats.')
 
 
 STANDUPLY_ROWS = [

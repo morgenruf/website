@@ -261,8 +261,8 @@ PRICE_ROWS = [
      "Free forever with unlimited standups and team members. Paid plans are $1 or $4 per "
      "standup user a month (checked 2026-09-27)."),
     ("DailyBot", "Check-ins and standups, forms, kudos, AI reports",
-     "Free for 50 compiled check-in reports a month. Above that, $3 or $6.50 per active user a "
-     "month, or $2.40 or $5 billed annually (checked 2026-09-29)."),
+     "Free for up to 10 members and 50 compiled check-in reports a month. Above that, $3 or "
+     "$6.50 per active user a month, or $2.40 or $5 billed annually (checked 2026-12-14)."),
     ("Standuply", "Async standups, video and voice answers, surveys",
      "Free for 3 users. Team is $2 to $3.50 per user a month by team size, less billed annually, "
      "or a flat $199 a month up to 199 people (checked 2026-09-29)."),
@@ -461,8 +461,8 @@ BOT_ROWS = [
      "$1 or $4 per standup user a month", "Slack", "Closed"),
     ("Geekbot", "https://geekbot.com/pricing/", "Up to 10 users, unlimited standups",
      "$3 per participant a month, $2.50 billed annually", "Slack, Microsoft Teams", "Closed"),
-    ("DailyBot", "https://www.dailybot.com/pricing", "Unlimited members, 50 compiled reports a "
-     "month, 14 days of history", "$3 or $6.50 per active user a month ($2.40 or $5 annually)",
+    ("DailyBot", "https://www.dailybot.com/pricing", "Up to 10 members, 50 compiled reports a "
+     "month, 14 days of history (checked 2026-12-14)", "$3 or $6.50 per active user a month ($2.40 or $5 annually)",
      "Slack, Teams, Google Chat, Discord", "Closed"),
     ("Range", "https://www.range.co/pricing", "Up to 12 users, 30 days of check-in history",
      "$8 per team member a month", "Slack, Microsoft Teams", "Closed"),
@@ -536,8 +536,8 @@ the <a href="/standuply-alternative/">Standuply comparison</a>.</p>
 <p>A free plan usually runs out in one of four ways. Knowing which one applies tells you when the
 bill starts.</p>
 <ul>
-  <li><strong>A user cap.</strong> Geekbot and Troopr stop at 10, Range at 12, Team O'clock at 5.
-  The eleventh person turns the whole team into a paid plan.</li>
+  <li><strong>A user cap.</strong> Geekbot, Troopr and DailyBot stop at 10, Range at 12, Team
+  O'clock at 5. On Geekbot and Troopr, the eleventh person turns the whole team into a paid plan.</li>
   <li><strong>A history limit.</strong> DailyBot keeps 14 days on its free plan, Team O'clock 14,
   Range 30. Fine for the daily habit, not for looking back at a quarter.</li>
   <li><strong>A usage cap.</strong> DailyBot allows 50 compiled check-in reports a month across the
@@ -550,7 +550,7 @@ Prosper is hosted only and closed source, while Morgenruf can also run on your o
 where you keep every answer for as long as you like.</p>
 
 <h2 id="per-seat-maths">What a 30 person team pays in a year</h2>
-<p>At list price, paying monthly, for standups only: Geekbot $1,080, DailyBot Essentials $1,080,
+<p>At list price, paying monthly, for standups only: Geekbot $1,080, DailyBot Essentials $1,044 (its billing manager's seat is free),
 Range $2,880, Troopr $2,880, Team O'clock $1,080. Standup &amp; Prosper and Morgenruf: $0 on their
 free plans. Where annual billing is offered, it lowers these by 17 to 25 percent.</p>
 
@@ -581,8 +581,9 @@ wherever another tool fits better. For a closer look at one of them, see the
          "self-hosted) are both maintained. Older projects such as 18F's standup-slack-bot are "
          "archived."),
         ("Which standup bots have no user limit on the free plan?",
-         f"Standup & Prosper and Morgenruf, as of {CHECKED}. DailyBot has no member limit but caps "
-         "compiled reports at 50 a month and keeps 14 days of history."),
+         f"Standup & Prosper and Morgenruf, as of {CHECKED}. DailyBot's free plan "
+         "is capped at 10 members, 50 compiled reports a month and 14 days of history (checked "
+         "2026-12-14)."),
         ("Is Geekbot free?",
          "For teams of up to 10 users. Above that it costs $3 per participant a month, or $2.50 billed "
          f"annually (checked {CHECKED})."),
