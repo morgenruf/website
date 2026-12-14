@@ -550,7 +550,7 @@ Prosper is hosted only and closed source, while Morgenruf can also run on your o
 where you keep every answer for as long as you like.</p>
 
 <h2 id="per-seat-maths">What a 30 person team pays in a year</h2>
-<p>At list price, paying monthly, for standups only: Geekbot $1,080, DailyBot Essentials $1,080,
+<p>At list price, paying monthly, for standups only: Geekbot $1,080, DailyBot Essentials $1,044 (its billing manager's seat is free),
 Range $2,880, Troopr $2,880, Team O'clock $1,080. Standup &amp; Prosper and Morgenruf: $0 on their
 free plans. Where annual billing is offered, it lowers these by 17 to 25 percent.</p>
 

@@ -413,7 +413,7 @@ A usage cap. DailyBot allows 50 compiled check-in reports a month across the who
 Standups not included. Polly and Kollabe have free plans, but Slack standups are on their paid plans.
 Standup & Prosper and Morgenruf have no user cap. The difference is that Standup & Prosper is hosted only and closed source, while Morgenruf can also run on your own infrastructure, where you keep every answer for as long as you like.
 What a 30 person team pays in a year
-At list price, paying monthly, for standups only: Geekbot $1,080, DailyBot Essentials $1,080, Range $2,880, Troopr $2,880, Team O'clock $1,080. Standup & Prosper and Morgenruf: $0 on their free plans. Where annual billing is offered, it lowers these by 17 to 25 percent.
+At list price, paying monthly, for standups only: Geekbot $1,080, DailyBot Essentials $1,044 (its billing manager's seat is free), Range $2,880, Troopr $2,880, Team O'clock $1,080. Standup & Prosper and Morgenruf: $0 on their free plans. Where annual billing is offered, it lowers these by 17 to 25 percent.
 What happened to Status Hero
 Status Hero is now called Steady. statushero.com redirects to runsteady.com, and the product is sold on credits rather than seats, with no free plan.
 About this page
@@ -684,7 +684,7 @@ Forms and surveysNoYes
 Chat appsSlack; Google Chat in betaSlack, Google Chat, Microsoft Teams, Discord
 Free planYes, any team size, no report capUp to 10 members, 50 compiled check-in reports a month, 14 days of history
 Price above the free planNone$3 or $6.50 per active user monthly, $2.40 or $5 billed annually
-A 30 person team on the entry paid plan, per year$0 hosted$864 to $1,080
+A 30 person team on the entry paid plan, per year$0 hosted$835.20 to $1,044
 Runs on your own serversYesNo
 Source you can readMIT, the whole appClosed; some side tools are MIT
 DailyBot plans and prices checked 2026-12-14 on DailyBot's pricing page, chat apps and features on its homepage. If something here is out of date, please open an issue.
@@ -705,9 +705,10 @@ One summary in the channel. Blockers go to the top.
 What does DailyBot cost for 10, 30 or 100 people?
 Worked out from DailyBot's published Essentials price on 2026-12-14, per year, for teams that have outgrown the free plan's 10 members or its report cap. Advanced costs a little over twice as much.
 Team sizeDailyBot Essentials, monthlyDailyBot Essentials, annualMorgenruf, hostedMorgenruf, self-hosted
-10 people$360$288$0$60 to $240
-30 people$1,080$864$0$60 to $240
-100 people$3,600$2,880$0$60 to $240
+10 people$324$259.20$0$60 to $240
+30 people$1,044$835.20$0$60 to $240
+100 people$3,564$2,851.20$0$60 to $240
+Each figure counts one seat fewer than the team size, because DailyBot does not charge for the billing manager's own seat.
 Moving across from DailyBot
 There is no importer. Run both for a week with the same questions in the same channel, and turn DailyBot off once the new summary looks right.
 Write down each DailyBot check-in: its channel, questions, schedule, participants and timezone.

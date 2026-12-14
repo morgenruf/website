@@ -650,7 +650,7 @@ DAILYBOT_ROWS = [
      "Up to 10 members, 50 compiled check-in reports a month, 14 days of history", ""),
     ("Price above the free plan", "None", "yes",
      "$3 or $6.50 per active user monthly, $2.40 or $5 billed annually", "no"),
-    ("A 30 person team on the entry paid plan, per year", "$0 hosted", "yes", "$864 to $1,080", "no"),
+    ("A 30 person team on the entry paid plan, per year", "$0 hosted", "yes", "$835.20 to $1,044", "no"),
     ("Runs on your own servers", "Yes", "yes", "No", "no"),
     ("Source you can read", "MIT, the whole app", "yes", "Closed; some side tools are MIT", "no"),
 ]
@@ -716,10 +716,12 @@ have outgrown the free plan's 10 members or its report cap. Advanced costs a lit
 <div class="scroll-x"><table>
 <thead><tr><th>Team size</th><th>DailyBot Essentials, monthly</th><th>DailyBot Essentials, annual</th><th class="us">Morgenruf, hosted</th><th class="us">Morgenruf, self-hosted</th></tr></thead>
 <tbody>
-<tr><td>10 people</td><td>$360</td><td>$288</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
-<tr><td>30 people</td><td>$1,080</td><td>$864</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
-<tr><td>100 people</td><td>$3,600</td><td>$2,880</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
+<tr><td>10 people</td><td>$324</td><td>$259.20</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
+<tr><td>30 people</td><td>$1,044</td><td>$835.20</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
+<tr><td>100 people</td><td>$3,564</td><td>$2,851.20</td><td class="us yes">$0</td><td class="us">$60 to $240</td></tr>
 </tbody></table></div>
+<p>Each figure counts one seat fewer than the team size, because DailyBot does not charge for the
+billing manager's own seat.</p>
 
 <h2 id="moving-across">Moving across from DailyBot</h2>
 <p>There is no importer. Run both for a week with the same questions in the same channel, and turn
