@@ -687,13 +687,13 @@ Standup &amp; Prosper, which <a href="/compare/">the comparison pages</a> work t
 </ul>
 
 <h2 id="where-this-is-different">Where is Morgenruf different from DailyBot?</h2>
-<h3>No member limit, usage cap or seat price</h3>
+<h3>Free at any headcount</h3>
 <p>DailyBot's free Starter plan covers up to 10 members and 50 compiled check-in reports a month
 for the whole organisation. Above that, Essentials is $3 per active user a month, or $2.40
 billed annually, and Advanced is $6.50, or $5 billed annually (checked {CHECKED_DB} on
-<a href="https://www.dailybot.com/pricing">DailyBot's pricing page</a>). DailyBot counts an active
-user by seat status, not by whether they used it that month. On the Morgenruf hosted instance there
-is no member limit, report cap or seat price at any size.</p>
+<a href="https://www.dailybot.com/pricing">DailyBot's pricing page</a>). DailyBot bills every
+member with an active seat, even one who skipped every check-in that month. The Morgenruf hosted
+instance is free whatever the team size.</p>
 
 <h3>History you keep</h3>
 <p>The free DailyBot plan keeps 14 days of history. Morgenruf keeps every answer, and self-hosted it
@@ -743,8 +743,8 @@ DailyBot off once the new summary looks right.</p>
                          ("Moving across", "moving-across")])
     faq_html, faq_schema = faq([
         ("Is DailyBot free?",
-         "It has a free Starter plan for up to 10 members, capped at 50 compiled check-in reports a "
-         "month and 14 days of history. Paid plans are $3 or $6.50 per active user a month, or $2.40 "
+         "Only for small teams. The free Starter plan stops at 10 members and 50 reports a month, "
+         "and keeps 14 days of history. Paid plans are $3 or $6.50 per seat monthly, or $2.40 "
          f"or $5 billed annually (checked {CHECKED_DB})."),
         ("Is Morgenruf free compared with DailyBot?",
          "Yes, with no seat price and no report cap. The hosted instance is free. Self-hosted, you pay "
@@ -760,11 +760,11 @@ DailyBot off once the new summary looks right.</p>
   <div style="margin-top:24px">{faq_html}</div></div></section>'''
     return page(path="/dailybot-alternative/",
                 title="Free, open-source DailyBot alternative for Slack",
-                description="A free, MIT-licensed DailyBot alternative for async Slack standups: no "
-                            "report cap, no per-user price, coffee chats and kudos included. Hosted "
-                            "or self-hosted.",
+                description="A free, MIT-licensed DailyBot alternative for async Slack standups at any "
+                            "team size, with coffee chats and kudos included. Hosted or "
+                            "self-hosted.",
                 h1="A free, open-source DailyBot alternative for Slack",
-                lede=f"Verdict: DailyBot charges $3 per active user a month once you pass its free "
+                lede=f"Verdict: DailyBot charges $3 per seat monthly once you pass its free "
                      f"plan's 10 members or 50 reports (checked {CHECKED_DB}), while Morgenruf runs the same Slack "
                      f"standup free at any size, so pick DailyBot only if you need Teams, Discord or "
                      f"its forms.",
@@ -772,7 +772,7 @@ DailyBot off once the new summary looks right.</p>
                 hero=shot("/screenshots/today.jpg", "The Today page: this morning's answers with each person's mood, one marked blocked, and who is still to answer", "Your morning, on one screen.", lazy=False),
                 trail=[("Home", "/"), ("Compare", "/compare/"), ("vs DailyBot", None)],
                 og="dailybot-alternative", reviewed=CHECKED_DB,
-                define=f'Morgenruf is a free, open-source (MIT) DailyBot alternative for Slack. Like DailyBot, it sends each person standup questions by DM and posts one summary to a channel. Unlike DailyBot (free for up to 10 members and 50 compiled reports a month, then $3 per active user per month, checked {CHECKED_DB}), it has no member limit, report cap or seat price, can run on your own servers, and adds coffee chats.')
+                define=f'Morgenruf is a free, open-source (MIT) DailyBot alternative for Slack. Like DailyBot, it sends each person standup questions by DM and posts one summary to a channel. Unlike DailyBot, whose free plan stops at 10 members (checked {CHECKED_DB}), it has no member limit or seat price, can run on your own servers, and adds coffee chats.')
 
 
 STANDUPLY_ROWS = [

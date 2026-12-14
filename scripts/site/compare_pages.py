@@ -261,8 +261,8 @@ PRICE_ROWS = [
      "Free forever with unlimited standups and team members. Paid plans are $1 or $4 per "
      "standup user a month (checked 2026-09-27)."),
     ("DailyBot", "Check-ins and standups, forms, kudos, AI reports",
-     "Free for 50 compiled check-in reports a month. Above that, $3 or $6.50 per active user a "
-     "month, or $2.40 or $5 billed annually (checked 2026-09-29)."),
+     "Free for up to 10 members and 50 compiled check-in reports a month. Above that, $3 or "
+     "$6.50 per active user a month, or $2.40 or $5 billed annually (checked 2026-12-14)."),
     ("Standuply", "Async standups, video and voice answers, surveys",
      "Free for 3 users. Team is $2 to $3.50 per user a month by team size, less billed annually, "
      "or a flat $199 a month up to 199 people (checked 2026-09-29)."),
@@ -536,8 +536,8 @@ the <a href="/standuply-alternative/">Standuply comparison</a>.</p>
 <p>A free plan usually runs out in one of four ways. Knowing which one applies tells you when the
 bill starts.</p>
 <ul>
-  <li><strong>A user cap.</strong> Geekbot and Troopr stop at 10, Range at 12, Team O'clock at 5.
-  The eleventh person turns the whole team into a paid plan.</li>
+  <li><strong>A user cap.</strong> Geekbot, Troopr and DailyBot stop at 10, Range at 12, Team
+  O'clock at 5. On Geekbot and Troopr, the eleventh person turns the whole team into a paid plan.</li>
   <li><strong>A history limit.</strong> DailyBot keeps 14 days on its free plan, Team O'clock 14,
   Range 30. Fine for the daily habit, not for looking back at a quarter.</li>
   <li><strong>A usage cap.</strong> DailyBot allows 50 compiled check-in reports a month across the
