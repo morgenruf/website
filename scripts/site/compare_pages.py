@@ -461,8 +461,8 @@ BOT_ROWS = [
      "$1 or $4 per standup user a month", "Slack", "Closed"),
     ("Geekbot", "https://geekbot.com/pricing/", "Up to 10 users, unlimited standups",
      "$3 per participant a month, $2.50 billed annually", "Slack, Microsoft Teams", "Closed"),
-    ("DailyBot", "https://www.dailybot.com/pricing", "Unlimited members, 50 compiled reports a "
-     "month, 14 days of history", "$3 or $6.50 per active user a month ($2.40 or $5 annually)",
+    ("DailyBot", "https://www.dailybot.com/pricing", "Up to 10 members, 50 compiled reports a "
+     "month, 14 days of history (checked 2026-12-14)", "$3 or $6.50 per active user a month ($2.40 or $5 annually)",
      "Slack, Teams, Google Chat, Discord", "Closed"),
     ("Range", "https://www.range.co/pricing", "Up to 12 users, 30 days of check-in history",
      "$8 per team member a month", "Slack, Microsoft Teams", "Closed"),
@@ -581,8 +581,9 @@ wherever another tool fits better. For a closer look at one of them, see the
          "self-hosted) are both maintained. Older projects such as 18F's standup-slack-bot are "
          "archived."),
         ("Which standup bots have no user limit on the free plan?",
-         f"Standup & Prosper and Morgenruf, as of {CHECKED}. DailyBot has no member limit but caps "
-         "compiled reports at 50 a month and keeps 14 days of history."),
+         f"Standup & Prosper and Morgenruf, as of {CHECKED}. DailyBot's free plan "
+         "is capped at 10 members, 50 compiled reports a month and 14 days of history (checked "
+         "2026-12-14)."),
         ("Is Geekbot free?",
          "For teams of up to 10 users. Above that it costs $3 per participant a month, or $2.50 billed "
          f"annually (checked {CHECKED})."),
