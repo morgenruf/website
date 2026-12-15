@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Self Hosted vs SaaS: Who Should Own Work Tools?</title>
+<meta name="description" content="Self hosted vs SaaS comes down to control, operating effort, data ownership, and cost. Choose a model that fits your team&#x27;s actual needs for the long term."/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://morgenruf.dev/blog/self-hosted-vs-saas/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://morgenruf.dev/blog/self-hosted-vs-saas/"/>
+<meta property="og:title" content="Self Hosted vs SaaS: Who Should Own Work Tools?"/>
+<meta property="og:description" content="Self hosted vs SaaS comes down to control, operating effort, data ownership, and cost. Choose a model that fits your team&#x27;s actual needs for the long term."/>
+<meta property="og:image" content="https://morgenruf.dev/assets/blog/self-hosted-vs-saas.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Self Hosted vs SaaS: Who Should Own Work Tools?"/>
+<meta name="twitter:description" content="Self hosted vs SaaS comes down to control, operating effort, data ownership, and cost. Choose a model that fits your team&#x27;s actual needs for the long term."/>
+<meta name="twitter:image" content="https://morgenruf.dev/assets/blog/self-hosted-vs-saas.webp"/>
+<meta name="theme-color" content="#12131f"/>
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<link rel="apple-touch-icon" href="/icon-512.png"/>
+<link rel="preload" href="/assets/fonts/geist-1.9.2.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/assets/site.css?v=1f09da36d8"/>
+<script src="/assets/analytics.js" defer></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+  try { if (localStorage.getItem('mr-consent') === 'accept') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-QM8RKPLDF4');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QM8RKPLDF4"></script>
+<script>
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zixuihjr17");
+  var mrOk = false; try { mrOk = localStorage.getItem('mr-consent') === 'accept'; } catch (e) {}
+  clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: mrOk ? 'granted' : 'denied' });
+</script>
+<script src="/assets/signup-click.js?v=0ef32bcdc2" defer></script>
+<script src="/assets/nav.js?v=ce849de985" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Self Hosted vs SaaS: Who Should Own Work Tools?","description":"Self hosted vs SaaS comes down to control, operating effort, data ownership, and cost. Choose a model that fits your team's actual needs for the long term.","url":"https://morgenruf.dev/blog/self-hosted-vs-saas/","mainEntityOfPage":"https://morgenruf.dev/blog/self-hosted-vs-saas/","datePublished":"2026-12-14","dateModified":"2026-12-14","author":{"@type":"Person","@id":"https://morgenruf.dev/#anmol-nagpal","name":"Anmol Nagpal","url":"https://morgenruf.dev/blog/why-i-built-morgenruf/","jobTitle":"Creator and maintainer","sameAs":["https://github.com/anmolnagpal","https://www.linkedin.com/in/anmolnagpal/"]},"publisher":{"@type":"Organization","@id":"https://morgenruf.dev/#organization","name":"Morgenruf","url":"https://morgenruf.dev/","logo":{"@type":"ImageObject","url":"https://morgenruf.dev/icon-512.png","width":512,"height":512},"founder":{"@id":"https://morgenruf.dev/#anmol-nagpal"},"sponsor":{"@type":"Organization","@id":"https://clouddrove.com/#organization","name":"CloudDrove","url":"https://clouddrove.com"}},"inLanguage":"en","image":"https://morgenruf.dev/assets/blog/self-hosted-vs-saas.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://morgenruf.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://morgenruf.dev/blog/"},{"@type":"ListItem","position":3,"name":"Self Hosted vs SaaS: Who Should Own Work Tools?"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img class="mark" src="/logo-mark-68.png" width="34" height="34" alt="Morgenruf"/> morgenruf</a>
+    <div class="nav-links"><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/setup/">Set up</a><a href="/compare/">Compare</a><a href="https://docs.morgenruf.dev">Docs</a></div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/morgenruf/morgenruf">GitHub</a>
+      <a class="btn btn-sun btn-sm" href="https://app.morgenruf.dev/install"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:0 0 17px"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>Add to Slack</a>
+    </div>
+    <details class="nav-menu">
+      <summary aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
+      <div class="nav-menu-panel"><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/setup/">Set up</a><a href="/compare/">Compare</a><a href="https://docs.morgenruf.dev">Docs</a><a href="https://github.com/morgenruf/morgenruf">GitHub</a></div>
+    </details>
+  </div>
+</nav>
+<div class="crumbs wrap"><a href="/">Home</a><span aria-hidden="true">›</span> <a href="/blog/">Blog</a><span aria-hidden="true">›</span> <span>Self Hosted vs SaaS: Who Should Own Work Tools?</span></div><main>
+<header class="page-head"><div class="wrap">
+  <h1>Self Hosted vs SaaS: Who Should Own Work Tools?</h1>
+  <p class="lede">Self hosted vs SaaS comes down to control, operating effort, data ownership, and cost. Choose a model that fits your team&#x27;s actual needs for the long term.</p>
+</div></header>
+<section class="section"><div class="wrap"><div class="prose"><p class="byline">By <strong>Anmol Nagpal</strong>, creator of Morgenruf &middot; <time datetime="2026-12-14">December 14, 2026</time></p>
+<p><img src="/assets/blog/self-hosted-vs-saas.webp" alt="" width="1536" height="1024" style="width:100%;height:auto;border-radius:12px"/></p>
+<p>A team buys a simple tool for daily updates, then discovers the bill rises every time it hires. A security review asks where the data lives. An admin needs one exception to a workflow and cannot make it. None of these are edge cases. They are the practical question behind <strong>self hosted vs SaaS</strong>.</p>
+<p>The wrong answer is not necessarily SaaS or self-hosting. The wrong answer is treating the choice as a feature comparison. Most workplace tools can collect a status update, schedule a coffee chat, or send a recognition message. The meaningful differences show up later: who operates the system, who controls the data, what changes cost, and what happens when your requirements stop matching the vendor’s roadmap.</p>
+<p>For distributed teams, that decision matters because the software often sits inside everyday communication. It touches employee participation, work updates, team relationships, and sometimes data that should not be casually exported to another system.</p>
+<h2>Self Hosted vs SaaS Is an Operating Model Choice</h2>
+<p>SaaS means the vendor runs the application for you. They operate the infrastructure, handle upgrades, provide a managed account, and usually charge on a recurring basis. In workplace software, that often means <a href="/blog/self-hosted-slack-bot-without-seat-fees/">per-seat pricing</a>. Adding employees means adding cost, whether each person is active in the tool or not.</p>
+<p>Self-hosted software puts your organization in charge of deployment and operations. You run it in your own environment, connect it to your own database, set your own backup policy, and decide when to upgrade. The code may be open source, but open source and self-hosted are not identical. A source-available product can still limit what you can do with it. An actual open-source license gives you clearer rights to inspect, run, modify, and distribute the code under its terms.</p>
+<p>Neither model is automatically more secure, cheaper, or easier. Those claims depend on the product and the team running it. SaaS reduces operational work. Self-hosting reduces dependence on a vendor’s infrastructure and commercial decisions. The useful question is which responsibility your organization is prepared to own.</p>
+<h2>What SaaS Gets Right</h2>
+<p>SaaS is a sensible default when a team needs a tool running this week and has no interest in operating another application. There is value in that. A small people-operations team should not need to learn database maintenance just to automate check-ins or create better introductions across a remote company.</p>
+<p>The vendor also absorbs routine work: monitoring, patching, infrastructure capacity, and support for the hosted service. For teams without an administrator or platform engineer, this is more than convenience. It can be the difference between adopting a useful workflow and abandoning it halfway through setup.</p>
+<p>SaaS also works well when the data is low-risk and the workflow is standard. If a tool does one narrow job and your organization does not need custom retention, deployment controls, or deeper auditing, managed hosting may be the least complicated option.</p>
+<p>But convenience has boundaries. A SaaS vendor chooses its release schedule, its service limits, its administrative model, and its pricing. You can request a feature or ask for an exception. You cannot require it. That distinction becomes expensive when the application is embedded in a daily team ritual.</p>
+<h2>The SaaS Costs That Rarely Appear on the Pricing Page</h2>
+<p>Per-seat pricing is easy to approve in the first month because the number looks small. It becomes a structural cost when the tool is used by everyone, indefinitely. Standups, recognition, and employee connection are organization-wide activities. Charging more because more employees can participate turns a basic internal practice into a growing tax on headcount.</p>
+<p>There is also the cost of fragmented tooling. A company may pay one vendor for async standups, another for virtual coffee chats, and a third for recognition. Each brings its own settings, data store, onboarding path, and renewal conversation. The issue is not only the invoice. It is the administrative drag of stitching together tools that all live around the same Slack workflow.</p>
+<p>Then there is exit risk. Data export may be limited. An integration can change. A vendor can retire a plan, raise prices, or decide that a requested deployment arrangement is not part of its business. That does not make SaaS irresponsible. It means the organization is renting both the product and the vendor’s priorities.</p>
+<h2>What Self-Hosting Actually Requires</h2>
+<p>Self-hosting is not a badge of technical seriousness. It is work, and it should be treated honestly.</p>
+<p>Someone needs to deploy the application, manage secrets, maintain access controls, monitor availability, and plan backups and restoration. The database is now your responsibility. Upgrades need to be scheduled and tested. Slack app credentials and meeting-provider settings need to be administered carefully. If the tool supports <a href="/setup/docker/">Docker or Helm</a>, those mechanics reduce friction, but they do not remove ownership.</p>
+<p>A capable infrastructure team can handle this without drama, especially if it already runs internal services. For a small team with no operational capacity, self-hosting can turn a lightweight communication tool into an unattended liability. Running software because you can is not the same as running it because it is the right trade-off.</p>
+<p>The best self-hosted products make the work visible before adoption. They document deployment paths, dependencies, configuration, upgrades, and data storage. They do not imply that putting a container on a server ends the conversation.</p>
+<h3>Data Control Is More Than a Security Slogan</h3>
+<p>The strongest reason to self-host is often control over where employee data resides. Daily check-ins can contain delivery risks, workload concerns, and blockers. Recognition records can reveal social dynamics. Coffee-chat participation can show patterns of connection or exclusion. Even when the data is not highly regulated, it deserves a deliberate home.</p>
+<p>With a self-hosted deployment, your organization can keep application data in its own Postgres environment and apply its existing retention, access, backup, and incident policies. That does not guarantee good governance. It gives you the ability to enforce it directly.</p>
+<p>This matters most when a company has contractual data-location requirements, internal security standards, or a policy against adding another processor for employee information. It also matters to teams that simply want a clean answer when asked where their data is stored.</p>
+<h3>Ownership Changes the Product Conversation</h3>
+<p>When you can inspect the code, the conversation shifts from promises to mechanics. A technical administrator can verify how a workflow behaves, evaluate dependencies, and understand what is stored. If an organization needs a small adaptation, it has a path beyond waiting in a feature-request queue.</p>
+<p>That does not mean every company should fork the software. Most should not. The practical value is leverage and continuity. If the original maintainer changes direction, your deployment does not disappear with a canceled subscription. You retain the option to operate the software on your terms.</p>
+<h2>A Better Decision Framework</h2>
+<p>Start with the workflow, not your preference for a hosting model. Ask whether the tool supports a recurring practice used by a handful of people or the entire organization. The broader the participation, the less defensible seat-based pricing becomes.</p>
+<p>Next, look at the data. If the application will hold routine workplace updates or employee-engagement records, determine whether vendor hosting fits your data policy. Do not settle for vague assurances. Identify the database location, retention controls, administrative access, and export path.</p>
+<p>Then assess operating capacity without optimism. Can your team maintain a small application and its Postgres database through normal staff changes and incidents? If the answer is no, choose hosted software or assign a real operational owner. An unowned self-hosted service is not control.</p>
+<p>Finally, separate feature ownership from infrastructure ownership. A people lead may need to configure <a href="/blog/granular-admin-permissions/">which teams receive standups</a>, how coffee chats are paired, and how recognition tokens are allocated. A technical admin may need to control deployment and database access. Good software does not force either person into an all-or-nothing role just because they need one part of the system.</p>
+<h2>A Practical Middle Ground</h2>
+<p>The choice does not have to be ideological. A permanently free hosted option can be the right way to test whether a workflow fits. Self-hosting can become the right next step when the organization needs direct data control or wants to standardize on its own infrastructure.</p>
+<p>Morgenruf follows that model: teams can use a hosted option without per-seat pricing, while organizations that need ownership can deploy its MIT-licensed code and keep data in customer-controlled Postgres. Its Slack-native approach also avoids creating another dashboard for daily rituals that already belong in team communication.</p>
+<p>Whatever product you choose, test the operating model as seriously as the feature set. Run a real standup cycle. Check what a manager sees in the channel. Verify who can change pairing rules or recognition settings. Ask how data is backed up and how you would leave. Those are not procurement details. They determine whether the tool stays useful after the initial rollout.</p>
+<p>Choose SaaS when managed operations are worth more than direct control. Choose self-hosting when control, data location, and freedom from seat-driven costs are worth the operational responsibility. The useful tool is the one your team can still explain, afford, and govern a year from now.</p>
+<p><a href="/blog/">More posts on the Morgenruf blog</a></p></div></div></section>
+</main><footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:12px"><img class="mark" src="/logo-mark-68.png" width="34" height="34" alt="Morgenruf"/> morgenruf</a>
+        <p style="max-width:34ch;font-size:15.5px">One open-source Slack app for standups, coffee
+        chats and recognition. Free on the hosted instance, or self-host it and keep your own
+        data.</p>
+        <p style="font-size:14.5px;color:var(--dim)">Built over a weekend at a Tim Hortons in
+        Kitchener, Ontario 🇨🇦</p>
+      </div>
+      <div><h3>Product</h3><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/insights/">Insights</a><a href="/#roadmap">Roadmap</a><a href="/changelog/">Changelog</a></div><div><h3>Set up</h3><a href="/setup/">All the ways</a><a href="/setup/docker/">Docker Compose</a><a href="/setup/kubernetes/">Kubernetes and Helm</a><a href="/setup/slack-app/">The Slack app</a><a href="https://docs.morgenruf.dev">Documentation</a></div><div><h3>Compare</h3><a href="/compare/">All comparisons</a><a href="/compare/standup-bots/">Standup bots compared</a><a href="/geekbot-alternative/">vs Geekbot</a><a href="/donut-alternative/">vs Donut</a><a href="/heytaco-alternative/">vs HeyTaco</a><a href="/standup-prosper-alternative/">vs Standup &amp; Prosper</a><a href="/dailybot-alternative/">vs DailyBot</a><a href="/standuply-alternative/">vs Standuply</a><a href="/open-source-standup-bot/">Open-source standup bot</a><a href="/self-hosted-standup-bot/">Self-hosted standup bot</a><a href="/slack-standup-bot/">Slack standup bot</a></div><div><h3>Project</h3><a href="https://github.com/morgenruf/morgenruf">GitHub</a><a href="https://charts.morgenruf.dev">Helm charts</a><a href="https://status.morgenruf.dev">Status</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://www.linkedin.com/company/morgenruf">LinkedIn</a><a href="https://x.com/morgenruf_dev">X</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>MIT licensed. Built by Anmol Nagpal, sponsored by <a style="color:var(--sun); text-decoration:underline" href="https://clouddrove.com">CloudDrove</a>.</span>
+      <span class="foot-legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#analytics-cookies" data-consent-open>Cookie settings</a></span>
+    </div>
+  </div>
+</footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>We use Google Analytics and Microsoft Clarity cookies to see which pages help people. Accept to allow them, or decline and we count visits without cookies. <a href="/privacy/#analytics-cookies">Privacy policy</a></p>
+  <div class="consent-actions"><button type="button" class="btn btn-sun btn-sm" data-consent="accept">Accept</button><button type="button" class="btn btn-ghost btn-sm" data-consent="decline">Decline</button></div>
+</div>
+</body>
+</html>

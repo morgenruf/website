@@ -226,6 +226,7 @@ def refresh_llms():
 
 def main():
     refresh_webp()
+    soro_posts.refresh()
     for rel, render in {**PAGES, **legal_pages.blog_pages(), **soro_posts.pages()}.items():
         out = ROOT / rel
         out.parent.mkdir(parents=True, exist_ok=True)
