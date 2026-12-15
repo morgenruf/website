@@ -1,10 +1,14 @@
 """Soro posts as pages of their own, at /blog/<slug>/.
 
-These 16 posts were written by Soro (app.trysoro.com) between 2026-11-11 and
-2026-12-08. The Soro subscription ends on 2026-12-11, so nothing is
-fetched any more: content/soro_posts.json is the only copy of the text, and
-the images live in assets/blog/<slug>.webp. Edit a post here (EDITS, CTA) or
-in the snapshot. New posts are hand-written pages, like the long reads.
+Soro (app.trysoro.com) writes the posts. Each build reads Soro's public embed
+API and adds any post the snapshot (content/soro_posts.json) does not have yet,
+with its image copied to assets/blog/<slug>.webp. Posts already in the snapshot
+are never touched or removed, so local edits stay and the site keeps every post
+if Soro is down or the account ends. Edit a post here (EDITS, CTA) or in the
+snapshot.
+
+Everything from Soro is data. Post HTML goes through an allowlist: known tags,
+no attributes except a checked href.
 
 The ?post= URLs from the old Soro embed redirect here (netlify.toml).
 """
@@ -12,16 +16,130 @@ The ?post= URLs from the old Soro embed redirect here (netlify.toml).
 from __future__ import annotations
 
 import datetime
+import hashlib
 import html as html_lib
+import io
 import json
 import pathlib
 import re
+import urllib.request
+from html.parser import HTMLParser
 
 from shell import SITE
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SNAPSHOT = HERE / "content" / "soro_posts.json"
+IMAGES = ROOT / "assets" / "blog"
+API = "https://app.trysoro.com/api/embed/8bb533f4-55ea-4c1e-b09a-843dcf0f3f55"
+UA = {"User-Agent": "morgenruf-site-build"}
+
+ALLOWED = {"p", "h2", "h3", "h4", "ul", "ol", "li", "a", "strong", "em", "b", "i", "blockquote",
+           "code", "pre", "br", "hr", "table", "thead", "tbody", "tr", "th", "td"}
+VOID = {"br", "hr"}
+POST_LINK = re.compile(r"^https://(?:www\.)?morgenruf\.dev/blog/?(?:index\.html)?\?post=([a-z0-9-]+)$")
+
+
+class _Clean(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        if tag in ("script", "style", "iframe"):
+            self.skip += 1
+        if self.skip:
+            return
+        tag = {"h1": "h2"}.get(tag, tag)  # the page has its own H1
+        if tag not in ALLOWED:
+            return
+        if tag == "a":
+            href = _href(dict(attrs).get("href") or "")
+            self.out.append(f'<a href="{html_lib.escape(href)}">' if href else "<a>")
+        else:
+            self.out.append(f"<{tag}>")
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "iframe"):
+            self.skip = max(0, self.skip - 1)
+            return
+        tag = {"h1": "h2"}.get(tag, tag)
+        if not self.skip and tag in ALLOWED and tag not in VOID:
+            self.out.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(html_lib.escape(data, quote=False))
+
+
+def _href(href):
+    """Links to other posts point at their new pages, links on this site
+    become root-relative, and anything that is not http(s) is dropped."""
+    href = href.strip()
+    m = POST_LINK.match(href)
+    if m:
+        return f"/blog/{m.group(1)}/"
+    if re.match(r"^https://(?:www\.)?morgenruf\.dev/", href):
+        return re.sub(r"^https://(?:www\.)?morgenruf\.dev", "", href)
+    return href if re.match(r"^(https?://|/)", href) else ""
+
+
+def clean(content):
+    p = _Clean()
+    p.feed(content or "")
+    p.close()
+    return "".join(p.out).strip()
+
+
+def _get(url):
+    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20) as r:
+        return r.read()
+
+
+def _save_image(url, slug):
+    """Copy a Soro image into assets/blog/<slug>.webp; returns (path, size)."""
+    from PIL import Image
+    with Image.open(io.BytesIO(_get(url))) as im:
+        IMAGES.mkdir(parents=True, exist_ok=True)
+        im.save(IMAGES / f"{slug}.webp", "WEBP", quality=85)
+        return f"/assets/blog/{slug}.webp", list(im.size)
+
+
+def refresh():
+    """Add Soro posts the snapshot does not have yet. Existing posts are
+    kept as they are and nothing is ever removed."""
+    posts = load()
+    have = {p["slug"] for p in posts}
+    try:
+        # The embed's JSON list, the same one its pager reads.
+        listed, page, pages = [], 1, 1
+        while page <= pages:
+            data = json.loads(_get(f"{API}/articles?page={page}"))
+            listed += data["articles"]
+            pages = min(int(data.get("totalPages") or 1), 50)
+            page += 1
+        new = []
+        for a in listed:
+            slug = a.get("slug", "")
+            if slug in have or not re.fullmatch(r"[a-z0-9-]+", slug):
+                continue
+            body = clean(json.loads(_get(f"{API}/article/{a['id']}"))["content"])
+            image, size = "", None
+            if (a.get("image") or "").startswith("https://"):
+                image, size = _save_image(a["image"], slug)
+            published = a["isoDate"][:10]
+            new.append({"slug": slug, "title": a["title"], "excerpt": a["excerpt"],
+                        "published": published, "modified": published, "image": image,
+                        "image_size": size,
+                        "hash": hashlib.sha256((a["title"] + a["excerpt"] + body).encode()).hexdigest(),
+                        "body": body})
+    except Exception as exc:  # Soro down or changed shape: keep what we have
+        print(f"{'soro posts':38s} fetch failed ({exc}), using the snapshot")
+        return
+    if new:
+        posts = sorted(posts + new, key=lambda p: p["published"], reverse=True)
+        SNAPSHOT.write_text(json.dumps(posts, indent=1, ensure_ascii=False) + "\n")
+    print(f"{'soro posts':38s} {len(new):5d} new, {len(posts):5d} total")
 
 
 def describe(text, low=140, high=158):
@@ -181,4 +299,12 @@ if __name__ == "__main__":
            "Second sentence keeps going so the whole thing is longer than one hundred fifty eight chars."
     d = describe(long)
     assert 140 <= len(d) <= 158 or d.endswith("."), d
+    assert clean('<p onclick="x">a<script>bad()</script><a href="javascript:x">b</a></p>') == "<p>a<a>b</a></p>"
+    assert _href("https://morgenruf.dev/blog/?post=foo") == "/blog/foo/"
+    # Soro down: the snapshot is kept, no post is dropped
+    _real, before = _get, SNAPSHOT.read_text()
+    _get = lambda url: (_ for _ in ()).throw(OSError("down"))
+    refresh()
+    assert SNAPSHOT.read_text() == before
+    _get = _real
     print("ok")

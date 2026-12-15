@@ -2,7 +2,8 @@
 # Daily rebuild and deploy of morgenruf.dev, run by launchd on Anmol's Mac
 # (~/Library/LaunchAgents/dev.morgenruf.website-daily.plist).
 #
-# Rebuilds the generated pages (sitemap, blog index, changelog) and deploys.
+# Pulls new Soro posts, rebuilds the generated pages (sitemap, blog index,
+# changelog) and deploys.
 # Deploys use the local Netlify CLI login; there is no token in GitHub on
 # purpose.
 #
@@ -25,7 +26,12 @@ cd "$WT"
 git checkout -q -f --detach origin/main
 git clean -q -fd
 
-uv run --with pillow python scripts/site/build.py
+uv run --with pillow python scripts/site/build.py | tee "$WT/.build.log"
+if grep -q "fetch failed" "$WT/.build.log"; then
+  echo "Soro fetch failed: new posts are missing. Check scripts/site/soro_posts.py." >&2
+  exit 1
+fi
+rm -f "$WT/.build.log"
 
 git add -A
 if ! git diff --cached --quiet; then
@@ -33,4 +39,7 @@ if ! git diff --cached --quiet; then
   git push -q origin HEAD:main
 fi
 
-NETLIFY_SITE_ID=$SITE_ID npx -y "$NETLIFY_CLI" deploy --prod --dir . --message "daily $(git rev-parse --short HEAD)"
+# --no-build: the pages are built above. A local Netlify build also installs
+# the Lighthouse plugin from the Netlify app, and a bad npm cache entry for it
+# failed the daily deploys. Lighthouse runs in GitHub CI instead.
+NETLIFY_SITE_ID=$SITE_ID npx -y "$NETLIFY_CLI" deploy --prod --no-build --dir . --message "daily $(git rev-parse --short HEAD)"
