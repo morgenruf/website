@@ -41,5 +41,5 @@ fi
 
 # --no-build: the pages are built above. A local Netlify build also installs
 # the Lighthouse plugin from the Netlify app, and a bad npm cache entry for it
-# failed every deploy from 2026-12-11. Lighthouse runs in GitHub CI instead.
+# failed the daily deploys. Lighthouse runs in GitHub CI instead.
 NETLIFY_SITE_ID=$SITE_ID npx -y "$NETLIFY_CLI" deploy --prod --no-build --dir . --message "daily $(git rev-parse --short HEAD)"
