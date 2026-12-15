@@ -1,0 +1,48 @@
+name: Daily rebuild
+
+# Pulls new Soro posts and rebuilds the generated pages (blog, sitemap,
+# changelog), then pushes to main. Netlify deploys every push to main through
+# its GitHub link, so no Netlify token lives in this repo.
+
+on:
+  schedule:
+    - cron: "0 17 * * *" # 12:00 Toronto (EST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0 # sitemap dates come from git log
+
+      - uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Build
+        run: |
+          uv run --with pillow python scripts/site/build.py | tee build.log
+          if grep -q "fetch failed" build.log; then
+            echo "::error::Soro fetch failed: new posts are missing. Check scripts/site/soro_posts.py."
+            exit 1
+          fi
+          rm build.log
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -q -m "chore(site): daily rebuild"
+          git push -q origin HEAD:main
