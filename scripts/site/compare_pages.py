@@ -261,7 +261,7 @@ PRICE_ROWS = [
      "Free forever with unlimited standups and team members. Paid plans are $1 or $4 per "
      "standup user a month (checked 2026-09-27)."),
     ("DailyBot", "Check-ins and standups, forms, kudos, AI reports",
-     "Free for up to 10 members and 50 compiled check-in reports a month. Above that, $3 or "
+     "The free Starter plan covers 10 members and 50 compiled check-in reports a month. Above that, $3 or "
      "$6.50 per active user a month, or $2.40 or $5 billed annually (checked 2026-12-14)."),
     ("Standuply", "Async standups, video and voice answers, surveys",
      "Free for 3 users. Team is $2 to $3.50 per user a month by team size, less billed annually, "
@@ -363,7 +363,7 @@ def hub():
     <p style="margin-top:18px">Prices checked 2026-09-26 against
     <a href="https://geekbot.com/pricing/">Geekbot's</a> and
     <a href="https://www.donut.com/pricing/">Donut's</a> pricing pages, and quoted with that date
-    attached, because they move. Geekbot is free for up to 10 users. Past that, a team of thirty
+    attached, because they move. On Geekbot, a team of thirty
     pays $900 a year on annual billing, or $1,080 paying monthly, for the morning questions alone.
     Add pairing and recognition at comparable per-seat rates and the same thirty people cost
     somewhere between two and three thousand a year, rising every time you hire. Morgenruf on the
@@ -398,25 +398,24 @@ def hub():
     <h2 id="who-should-not">Who should not pick Morgenruf</h2>
     <p>Saying this plainly saves everybody an afternoon:</p>
     <ul>
-      <li><strong>Anyone on Microsoft Teams.</strong> Support is planned, not started, which means not
+      <li><strong>Anyone on Microsoft Teams.</strong> Support for it is planned but not started, so it is not available
       today.
       Geekbot, Donut and HeyTaco all ship it now.</li>
-      <li><strong>Anyone who needs a rewards catalogue.</strong> Gift cards, budgets, redemption.
-      HeyTaco or Bonusly, not this.</li>
+      <li><strong>Anyone who needs a rewards catalogue.</strong> Morgenruf has no gift cards,
+      budgets or redemption. For those, use HeyTaco or Bonusly.</li>
       <li><strong>Teams that need their data in-house but have nowhere to run a container</strong>
-      and no appetite to find one. The hosted instance is free, but it is CloudDrove's database,
-      not yours.</li>
+      and no appetite to find one. The hosted instance is free, but your data then sits in
+      CloudDrove's database.</li>
       <li><strong>Anyone who needs an App Directory listing</strong> for procurement or IT
       governance. Morgenruf is not listed there today, hosted or self-hosted.</li>
       <li><strong>Teams that need a contracted response time</strong> and will not buy it
       separately. Community support is one maintainer who also has a job.</li>
-      <li><strong>Teams already happy on a free tier.</strong> If Geekbot's free plan covers your
-      ten people, or Standup &amp; Prosper's free plan (no user limit) covers your standups, there
-      is no argument here worth your time.</li>
     </ul>
+    <p>And if Geekbot's free plan covers your ten people, or Standup &amp; Prosper's free plan (no
+    user limit) covers your standups, stay where you are.</p>
 
     <h2 id="one-app">What the single app is actually for</h2>
-    <p>The reason to consolidate is not tidiness, it is that the three signals sit in one database.
+    <p>The reason to consolidate is that the three signals sit in one database.
     <a href="/standups/">Async standups</a> tell you who is stuck and who quietly stopped answering.
     <a href="/coffee-chats/">Coffee chats</a> tell you who has met whom, which is the map of how work
     actually travels. <a href="/kudos/">Kudos</a> tell you who gets thanked. Separately those are
