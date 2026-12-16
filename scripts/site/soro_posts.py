@@ -187,7 +187,7 @@ CTA = {
     "slack-standup-bots":
         "Morgenruf is a free, open-source Slack standup bot that collects updates by DM and posts one summary to a channel, with no per-seat pricing:",
     "why-daily-standups-fail":
-        "Morgenruf runs written standups in Slack and calls out blockers in the channel summary, so trying it with one team costs nothing:",
+        "Morgenruf runs written standups in Slack and calls out blockers in the channel summary, free and open source:",
     "self-hosted-vs-saas":
         "You can use Morgenruf on the free hosted instance or self-host it with Docker Compose or Helm and keep the data in your own Postgres:",
 }
@@ -204,13 +204,13 @@ EDITS = {
         ("That is not a substitute for judgment. It is a better starting point than trying to remember what was said on a call three days ago.",
          "Someone still has to read that record with judgment, but it beats trying to remember what was said on a call three days ago."),
         ("The summary should be brief, readable, and actionable.",
-         "Keep the summary short enough to read in under a minute."),
+         "Keep the summary short and easy to scan."),
         ("A leadership group may need risks, commitments, and requests for input.",
          "A leadership group may want risks and commitments, with room to ask for input."),
         ("A blocker needs an owner, not just an icon",
-         "Give every blocker an owner"),
+         "Give each blocker an owner"),
         ("They may be careful, frequent, and completely unhelpful.",
-         "Those updates can arrive on time every day and still tell the team nothing."),
+         "Those updates can arrive on time and still say little that helps the team."),
         ("The bot should reduce routine meetings, not force serious work into fragments of text.",
          "The bot is there to cut routine meetings. Serious work still deserves a real conversation."),
     ]),
