@@ -275,6 +275,8 @@ footer a:hover{color:var(--sun)}
 .tile{display:block; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:24px; text-decoration:none; transition:border-color .12s, transform .12s}
 .tile:hover{border-color:var(--amber); transform:translateY(-2px)}
 .tile h3{margin-bottom:7px}
+.tile .tile-title{font-size:20px; letter-spacing:-.02em; line-height:1.3; margin-bottom:7px}
+.prose .tile .tile-title{margin-top:0}
 .tile p{color:var(--muted); font-size:16px; margin:0}
 .tile .go{display:inline-block; margin-top:14px; color:var(--rooster); font-weight:700; font-size:15.5px}
 /* Blog index: one column inside the prose width, and the Soro embed's cards
