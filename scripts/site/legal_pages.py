@@ -190,7 +190,7 @@ def _tile(p, eager=False):
            f' loading="{"eager" if eager else "lazy"}" decoding="async"/>' if p.get("image") else "")
     return (f'<a class="tile" href="{p["href"]}">{img}<p class="tile-meta"><time datetime="{p["date"]}">'
             f'{day:%B} {day.day}, {day.year}</time> · By {html_lib.escape(p["author"])}</p>'
-            f'<h3>{html_lib.escape(p["title"])}</h3><p>{html_lib.escape(p["blurb"])}</p>'
+            f'<h2 class="tile-title">{html_lib.escape(p["title"])}</h2><p>{html_lib.escape(p["blurb"])}</p>'
             f'<span class="go">Read the post →</span></a>')
 
 
