@@ -190,11 +190,10 @@ than a leaderboard.</p>
            "attached, HeyTaco does that and Morgenruf does not. Do not switch and then discover it.")}
 
 <h2 id="heytaco-vs-culturebot">HeyTaco vs CultureBot</h2>
-<p>Both are recognition tools for Slack, and they split the job differently. HeyTaco
+<p>HeyTaco and CultureBot both sell peer recognition. HeyTaco
 is built around one habit: everyone gets 5 tacos a day to give. CultureBot is a wider kit with
 celebrations, shoutouts tied to your company values, pulse surveys, intros, games and onboarding.
-Both run in Slack and Microsoft Teams. The table uses what each vendor's own pages said on
-December 22, 2026.</p>
+Both run in Slack and Microsoft Teams.</p>
 </div></div>
 <div class="wrap"><div class="scroll-x"><table>
 <thead><tr><th></th><th>HeyTaco</th><th>CultureBot</th><th class="us">Morgenruf</th></tr></thead>
