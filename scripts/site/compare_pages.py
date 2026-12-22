@@ -201,19 +201,19 @@ Both run in Slack and Microsoft Teams.</p>
 <tr><td>Recognition</td><td>5 tacos per person a day</td><td>Shoutouts tied to company values</td><td class="us">A daily allowance in any emoji</td></tr>
 <tr><td>Rewards and gift cards</td><td>Taco Shop; gift cards on Deluxe</td><td>Peer rewards and gift cards from Standard</td><td class="us">None</td></tr>
 <tr><td>Birthdays and anniversaries</td><td>Deluxe plan</td><td>Every plan</td><td class="us">Yes, off until an admin turns it on</td></tr>
-<tr><td>Surveys</td><td>No</td><td>Pro plan</td><td class="us">No</td></tr>
+<tr><td>Surveys</td><td>No</td><td>Pro plan</td><td class="us">Anonymous weekly pulse with eNPS, off until an admin turns it on</td></tr>
 <tr><td>Async standups</td><td>No</td><td>Not listed</td><td class="us">Yes</td></tr>
 <tr><td>Price</td><td>Classic $3 per user a month, Deluxe $5</td><td>By team size: celebrations free up to 24 people, kudos from $50 a month for up to 24 people, billed yearly</td><td class="us">Free, no seat limit</td></tr>
 </tbody></table></div>
 <p class="shot-cap" style="margin-top:12px">Sources: <a href="https://heytaco.com/pricing" rel="nofollow">HeyTaco pricing</a>,
 <a href="https://heytaco.com/how" rel="nofollow">how HeyTaco works</a>,
 <a href="https://getculturebot.com/pricing/" rel="nofollow">CultureBot pricing</a> and the
-<a href="https://slack.com/marketplace/A0202LJMS87-culturebot" rel="nofollow">CultureBot Slack listing</a>, checked December 22, 2026.</p></div>
+<a href="https://slack.com/marketplace/A0202LJMS87-culturebot" rel="nofollow">CultureBot Slack listing</a>, checked December 22, 2026. Morgenruf pulse: <a href="/changelog/">changelog</a>.</p></div>
 <div class="wrap"><div class="prose">
 <p>If tacos and a rewards shop are the whole plan, HeyTaco is the simpler of the two. If you
-want surveys and onboarding from the same vendor and are happy to pay by team size, look at
+want onboarding journeys and in-Slack games and are happy to pay by team size, look at
 CultureBot. Morgenruf covers kudos and celebrations for free, runs async standups and pairs people for coffee
-chats. It has no rewards, surveys or games, and no Microsoft Teams app.</p>
+chats. It also runs an anonymous weekly pulse. It has no rewards or games, and no Microsoft Teams app.</p>
 
 <h2 id="where-this-is-different">Where this is different</h2>
 <h3>Recognition is one of three things it does</h3>
