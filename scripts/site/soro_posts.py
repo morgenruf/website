@@ -184,6 +184,8 @@ CTA = {
         "When you are ready to cancel the recurring meeting, Morgenruf runs the async standup in Slack for free, on the hosted instance or on your own servers:",
     "free-slack-standup-bot":
         "Morgenruf is a free Slack standup bot with no paid tier and no seat limit, and it works on the free Slack plan:",
+    "slack-workflow-automation-guide":
+        "Morgenruf runs standups, coffee chats and kudos in Slack, works on the free Slack plan and has no per-seat pricing:",
     "slack-standup-bots":
         "Morgenruf is a free, open-source Slack standup bot that collects updates by DM and posts one summary to a channel, with no per-seat pricing:",
     "why-daily-standups-fail":
@@ -195,7 +197,7 @@ CTA = {
 
 # Wording edits to Soro post bodies (refreshes, sites/_shared/refresh.md in
 # the agency repo). Each edit is (date, [(old, new), ...]); the date becomes
-# the post's modified date. An old string the body no longer has is skipped
+# the post's modified date (None keeps it, for link-only edits). An old string the body no longer has is skipped
 # with a warning.
 EDITS = {
     "slack-standup-bots": ("2026-12-16", [
@@ -245,6 +247,62 @@ EDITS = {
          "permission to spend, for example, 20 or 30 minutes learning"),
         ("Teams can schedule through Zoom or paste another meeting link, while administrators control the feature separately from other workflows.",
          "Each pairing can come with an optional Zoom link."),
+    ]),
+    "slack-workflow-automation-guide": ("2026-12-21", [
+        ("<p>A Slack workflow automation guide should start with a blunt question: which recurring messages, meetings, and reminders are people performing because the process is genuinely useful, and which exist because nobody has rebuilt them? Most teams do not need more Slack noise. They need a few dependable routines that collect the right signal, reach the right people, and stop demanding everyone be online at once.</p>",
+         "<p>Slack workflow automation lets a routine run on its own: a trigger starts it and steps do the work. In Slack's Workflow Builder, a workflow can start from a link, a webhook, a schedule, a list item update, a message that contains keywords you choose, a person joining a channel, or an emoji reaction. Steps then send messages, add people to channels, or act in another app. That covers handoffs, follow-up reminders and blocker check-ins. Workflow Builder is available on paid Slack plans.</p>\n"
+         "<p>Before you build anything, ask which recurring messages and meetings still earn their place, and which exist because nobody has rebuilt them. Aim for a few dependable routines that collect the right signal, reach the right people, and stop demanding everyone be online at once.</p>"),
+        ("<h2>Build async status updates people will answer</h2>",
+         "<h2>How to build a workflow in Slack</h2>\n"
+         "<p>Slack's help center describes a workflow in four parts: a trigger that starts it, steps that do the work, variables that carry information from one step to the next, and buttons that pause the workflow until someone clicks. To build one from scratch:</p>\n"
+         "<ol>\n"
+         "<li>Open Workflow Builder. On desktop, click Agents &amp; tools in the sidebar, then New under Workflows, then Build Workflow. Some workspaces show a Tools or Automations tab instead.</li>\n"
+         "<li>Choose the event that starts the workflow (the table below lists them).</li>\n"
+         "<li>Add steps. Slack steps send a message or add someone to a channel. Connector steps act in a third-party service, like adding a row to a Google spreadsheet or creating a Zoom meeting. Custom steps are built by a developer for your organization.</li>\n"
+         "<li>Add variables and buttons. The Person who used this workflow variable sends a message to whoever started it. A button holds the workflow until someone clicks it, for example to claim a request.</li>\n"
+         "<li>Click Finish Up, check the name, workflow managers and who can use it, then click Publish.</li>\n"
+         "</ol>\n"
+         "<h3>Workflow triggers and what to use them for</h3>\n"
+         "<table>\n<thead><tr><th>Trigger in Workflow Builder</th><th>Example use</th></tr></thead>\n<tbody>\n"
+         "<tr><td>From a link</td><td>A request form, such as an access or hardware request, started from a Start Workflow button.</td></tr>\n"
+         "<tr><td>From a webhook</td><td>An event in an external service, such as a new incident.</td></tr>\n"
+         "<tr><td>On a schedule</td><td>A recurring reminder or a weekly report prompt.</td></tr>\n"
+         "<tr><td>When a list item is updated</td><td>A handoff when the status field of a list item changes.</td></tr>\n"
+         "<tr><td>When a message is posted</td><td>A message in a channel that contains a keyword you specify.</td></tr>\n"
+         "<tr><td>When a person joins a channel</td><td>A welcome note with links for new channel members.</td></tr>\n"
+         "<tr><td>When an emoji reaction is used</td><td>Triage: a chosen emoji on a message in a chosen channel starts the follow-up.</td></tr>\n"
+         "</tbody>\n</table>\n"
+         "<p>Access requests and approvals fit this model. A link trigger starts the workflow, a button opens a form for the details, a message step posts the request to the approvers' channel, and a second button lets one approver claim it. Turn on Single-click for that button so it is disabled once one person has clicked it.</p>\n"
+         "<h3>Visibility, admin controls and plans</h3>\n"
+         "<p>Once a workflow is published, the person who created it and any workflow managers can see workflows that are in progress or completed, along with any errors. Slack admins decide who can use Workflow Builder and which connector steps and custom steps members can add. Workflow Builder is available on paid plans, and by default anyone on a paid plan except Frontline Members can create workflows. A workspace on Slack's free plan can still run the team routines below through a dedicated app. Morgenruf is one example, and it works on the free Slack plan.</p>\n"
+         "<h2>Build async status updates people will answer</h2>"),
+        ("It is deliberately narrow: employees respond where they already work, and teams can see completion and blocker trends without requiring another dashboard.",
+         "It is deliberately narrow: people answer where they already work, blockers show up in the summary, and people on leave do not count against the completion figure."),
+        ("The right choice depends on how urgent the work is and whether the receiving group can act from Slack.</p>",
+         "The right choice depends on how urgent the work is and whether the receiving group can act from Slack. In Workflow Builder, a When a message is posted trigger can watch a channel for a keyword such as “blocked” and post a note to a triage channel. Our <a href=\"/blog/best-blocker-tracking-tools/\">comparison of blocker tracking tools</a> covers the options beyond Slack.</p>"),
+        ("<h2>Start with the workflow, not the tool</h2>",
+         "<h2>Start with the workflow before the tool</h2>"),
+        ("Managers need a scan of progress, plans, and risks, not a transcript of every answer.",
+         "Managers need a quick scan of progress, plans and risks. A transcript of every answer is too much to read."),
+        ("Use completion data to improve the routine, not to rank employees.",
+         "Use completion data to improve the routine. Do not use it to rank employees."),
+        ("The best Slack automations are not the ones with the most branches and notifications. They are the quiet routines that help",
+         "The Slack automations worth keeping are quiet routines that help"),
+    ]),
+    # Links from related posts to the workflow guide (OCT-1117). No date: a
+    # link alone does not change the post's modified date.
+    "best-blocker-tracking-tools": (None, [
+        ("<p>Slack Workflow Builder can work for a small team",
+         "<p><a href=\"/blog/slack-workflow-automation-guide/\">Slack Workflow Builder</a> can work for a small team"),
+    ]),
+    "automated-slack-standup-summaries": (None, [
+        ("who can administer the workflow,", "<a href=\"/blog/slack-workflow-automation-guide/\">who can administer the workflow</a>,"),
+    ]),
+    "best-remote-team-rituals": (None, [
+        ("a focused workflow can keep these routines", "<a href=\"/blog/slack-workflow-automation-guide/\">a focused workflow</a> can keep these routines"),
+    ]),
+    "standup-software-replaces-status-call": (None, [
+        ("Adjust the workflow before declaring", "<a href=\"/blog/slack-workflow-automation-guide/\">Adjust the workflow</a> before declaring"),
     ]),
 }
 
