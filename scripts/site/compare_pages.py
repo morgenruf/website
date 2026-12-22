@@ -12,10 +12,10 @@ from shell import (CTA_NOTE, INSTALL, REPO, SLACK_MARK, breadcrumbs, cta_band, d
 
 
 def page(*, path, title, description, h1, lede, body, schema=(), trail=(), current="/compare/",
-         define="", og=None):
+         define="", og=None, reviewed=None):
     from og_images import og_image
     crumb_html, crumb_schema = breadcrumbs(trail)
-    schemas = list(schema) + ([crumb_schema] if crumb_schema else []) + [webpage_schema(path, title)]
+    schemas = list(schema) + ([crumb_schema] if crumb_schema else []) + [webpage_schema(path, title, reviewed)]
     return (head(title=title, description=description, path=path, schema=schemas,
                  og_image=og_image(og) if og else "/og-image.png")
             + nav(current) + crumb_html
@@ -29,7 +29,7 @@ def page(*, path, title, description, h1, lede, body, schema=(), trail=(), curre
   </div>
   {CTA_NOTE}
 </div></header>
-{definition(define) if define else ""}{body}
+{definition(define, reviewed) if define else ""}{body}
 </main>''' + cta_band() + footer())
 
 
@@ -44,39 +44,114 @@ def table(rows, them):
 HONEST = '''<div class="note"><p><strong>Where they win.</strong> %s</p></div>'''
 
 
+CHECKED_ALTS = "2026-12-22"
+
+
+def alt_table(rows):
+    """Tool, when it fits, what it costs: the short list near the top of an
+    alternatives page. Morgenruf goes in the list like any other row."""
+    body = "".join(f'<tr><td><strong>{tool}</strong></td><td>{fits}</td><td>{price}</td></tr>'
+                   for tool, fits, price in rows)
+    return ('<div class="scroll-x"><table><thead><tr><th>Tool</th><th>Fits when</th>'
+            f'<th>Price</th></tr></thead><tbody>{body}</tbody></table></div>')
+
+
 def donut():
     rows = [
         ("Random pairings from a channel", "Yes", "yes", "Yes", "yes"),
         ("Avoids repeat matches", "Yes", "yes", "Yes", "yes"),
-        ("Suggests a time both people can make", "Yes, voted on in the message", "yes", "Varies", "no"),
-        ("Creates the meeting", "Zoom, at the agreed hour", "yes", "Varies by plan", "no"),
+        ("Suggests a time both people can make", "Yes, voted on in the message", "yes",
+         "Through calendar integrations", ""),
+        ("Creates the meeting", "Zoom, at the agreed hour", "yes",
+         "Google Calendar and Zoom integrations, on the free plan too", "yes"),
         ("Async standups in the same app", "Yes", "yes", "No", "no"),
         ("Peer recognition in the same app", "Yes", "yes", "Shoutouts", "yes"),
         ("Birthdays and work anniversaries", "Yes, around your working days and holidays", "yes",
          "Yes", "yes"),
+        ("Onboarding journeys", "No", "no", "Yes", "yes"),
         ("Runs on your own servers", "Yes", "yes", "No", "no"),
         ("Source you can read", "MIT", "yes", "Closed", "no"),
         ("Your pairing data lives in", "your database", "yes", "their cloud", "no"),
-        ("Microsoft Teams", "Planned", "no", "Yes", "yes"),
-        ("Price", "Free, any team size", "yes", "Free plan; paid plans from about $74 a month", ""),
+        ("Microsoft Teams", "Planned", "no", "Yes, with a free plan", "yes"),
+        ("Price", "Free, any team size", "yes",
+         "Free up to 24 people per intro round; Standard from $74 a month billed annually", ""),
     ]
-    body = f'''<section class="section"><div class="wrap">
+    alts = alt_table([
+        ("Morgenruf", "You want coffee chats free at any size, with standups and kudos in the same "
+         "app, and the option to run it on your own servers.", "Free, hosted or self-hosted"),
+        ("Donut's free plan", "You are a small team with one coffee chat channel. Rounds of up to "
+         "24 people cost nothing.", "$0"),
+        ("Donut for Microsoft Teams", "Your company is on Teams. Donut lists a free Teams plan with "
+         "unlimited intros.", "$0"),
+        ("CultureBot", "You want intros alongside celebrations, kudos with gift cards and in-Slack "
+         "games, in Slack or Teams.", "Intros come with Standard, from $50 a month for up to 24 "
+         "people, billed yearly"),
+        ("HeyTaco with Taco Chats", "You already use HeyTaco for recognition and want pairings in "
+         "the same tool. Slack only.", "$1 per participating person a month, on top of a HeyTaco "
+         "plan"),
+    ])
+    body = f'''<section class="section"><div class="wrap"><div class="prose">
+<h2 id="donut-alternatives-at-a-glance">Donut for Slack alternatives at a glance</h2>
+<p>Short answer: if Donut's free plan has become too small and the paid plans cost more than the
+coffee chats are worth to you, Morgenruf does the pairing for free at any size. If you need Microsoft
+Teams, onboarding journeys or a rewards store, stay with Donut or look at CultureBot.</p>
+</div>
+{alts}
+<p class="shot-cap" style="margin-top:12px">Checked {CHECKED_ALTS} on
+<a href="https://www.donut.com/pricing/" rel="nofollow">Donut pricing</a>,
+<a href="https://getculturebot.com/pricing/" rel="nofollow">CultureBot pricing</a> and
+<a href="https://heytaco.com/pricing" rel="nofollow">HeyTaco pricing</a>.</p>
+</div></section>
+
+<section class="section"><div class="wrap"><div class="prose">
+<h2 id="donut-pricing">What Donut costs today</h2>
+<p>Donut prices by how many people are in its channels, not by a flat per-seat rate. From
+<a href="https://www.donut.com/pricing/">Donut's pricing page</a> on {CHECKED_ALTS}:</p>
+<ul>
+  <li><strong>Free:</strong> up to 24 people per intro round in one Slack channel, plus capped
+  Shoutouts, Celebrations and Watercooler, and a 3 message onboarding journey.</li>
+  <li><strong>Standard:</strong> starts at $74 a month billed annually ($89 is shown for the other
+  billing option). Multiple channels, unlimited intros, HRIS sync and gift card rewards.</li>
+  <li><strong>Premium:</strong> starts at $119 a month billed annually ($149 for the other billing
+  option). Full onboarding journeys, custom Shoutouts allowances and Enterprise Grid support.</li>
+  <li><strong>Enterprise:</strong> a flat annual fee by quote, aimed at companies over 500
+  people.</li>
+</ul>
+<p>Standard and Premium come with a 14 day trial. Donut also lists free plans for Microsoft Teams,
+Zoom and FigJam.</p>
+</div></div></section>
+
+<section class="section"><div class="wrap">
+<div class="prose"><h2 id="morgenruf-vs-donut">Morgenruf and Donut side by side</h2></div>
 {table(rows, "Donut")}
-<p class="shot-cap" style="margin-top:12px">Prices checked 2026-09-26 against
-<a href="https://www.donut.com/pricing/">Donut's pricing page</a>. Their plans change; if something
-here is out of date, please
+<p class="shot-cap" style="margin-top:12px">Donut details checked {CHECKED_ALTS} against
+<a href="https://www.donut.com/pricing/">Donut's pricing page</a> and
+<a href="https://www.donut.com/platform/integrations/">integrations page</a>. Their plans change; if
+something here is out of date, please
 <a href="{REPO}/issues/new/choose">tell me and I will fix it</a>.</p>
 </div></section>
 
 <section class="section"><div class="wrap"><div class="prose">
-<h2 id="the-honest-version">The honest version</h2>
+<h2 id="what-donut-does-well">What Donut does well</h2>
 <p>Donut is a good product and the one that made this category. It has years of polish, a Teams
-version that works today, and a wider surface than this: journeys for onboarding, channel prompts,
-video facilitation.</p>
+version that works today, and a wider surface than this: onboarding journeys, channel prompts,
+a rewards store, HRIS sync and video facilitation through Gatheround.</p>
 {HONEST % ("If you need Microsoft Teams today, or onboarding journeys, or a video facilitation layer, "
            "Donut is the better answer and you should use it.")}
 
-<h2 id="where-this-is-different">Where this is different</h2>
+<h2 id="where-donut-falls-short">Where Donut falls short</h2>
+<ul>
+  <li><strong>The free plan stops at 24 people per round</strong> and one channel, so a growing
+  team reaches the paid plans quickly.</li>
+  <li><strong>The bill follows headcount.</strong> Paid plans are priced by how many people are in
+  Donut channels, so the cost grows as you hire.</li>
+  <li><strong>Hosted only.</strong> There is no self-hosted option and the source is closed, so
+  who met whom lives in Donut's cloud.</li>
+  <li><strong>No standups.</strong> Teams that pay for pairing often pay for a standup bot as
+  well.</li>
+</ul>
+
+<h2 id="where-this-is-different">Where Morgenruf is different</h2>
 <h3>It is one app, not three subscriptions</h3>
 <p>Most teams that pay for pairing also pay for standups and recognition. Morgenruf runs all three,
 with the <a href="/coffee-chats/">Slack coffee chat bot</a> as one of them,
@@ -87,8 +162,9 @@ every standup and is thanked by nobody.</p>
 <p>Donut celebrates birthdays and anniversaries, and so does Morgenruf: posted in a channel you
 pick, grouped into one message per kind a day, and moved to the last working day before a weekend
 or a company holiday on your own list. Only the day and month of a birthday are kept, and anyone can
-opt out with one checkbox. Donut imports dates straight from an HRIS; here HR uploads a CSV export
-instead. The <a href="/celebrations/">Slack birthday and work anniversary bot</a> page has the details.</p>
+opt out with one checkbox. Donut syncs dates from an HRIS on its paid plans; here HR uploads a CSV
+export instead. The <a href="/celebrations/">Slack birthday and work anniversary bot</a> page has the
+details.</p>
 
 <h3>The introduction carries a meeting</h3>
 <p>Two people being told to meet is the easy part. This proposes hours that fall inside both working
@@ -121,6 +197,19 @@ whether the introductions land, then turn Donut off. Nothing here needs a contra
 </div></div></section>
 '''
     faq_html, faq_schema = faq([
+        ("What are the best Donut for Slack alternatives?",
+         "Morgenruf if you want coffee chats free at any team size, with standups and kudos in the "
+         "same app. CultureBot if you want intros together with celebrations, kudos and games. "
+         "HeyTaco's Taco Chats add-on if you already use HeyTaco. Donut itself stays the best fit "
+         "for Microsoft Teams and onboarding journeys."),
+        ("What is a free alternative to Donut for Slack?",
+         "Morgenruf. It pairs people from a Slack channel on a cadence, avoids repeat matches, "
+         "suggests hours both people can make and can book the Zoom meeting. It is free at any team "
+         "size on the hosted instance, and MIT licensed if you would rather self-host it."),
+        ("Is Donut for Slack free?",
+         "Donut has a free plan, limited to 24 people per intro round in one channel. Standard "
+         "starts at $74 a month billed annually and Premium at $119 (checked 2026-12-22 on Donut's "
+         "pricing page). Morgenruf has no paid plan at all."),
         ("Is Morgenruf a drop-in Donut replacement?",
          "For random pairings from a Slack channel, yes. For Teams, journeys or Gatheround's video "
          "facilitation, no, and pretending otherwise would waste your afternoon."),
@@ -133,13 +222,6 @@ whether the introductions land, then turn Donut off. Nothing here needs a contra
         ("Does it need Zoom?",
          "No. Without it a pairing uses whatever room link you set on the programme, or none. Zoom "
          "only adds a real meeting at the agreed hour."),
-        ("What is a free alternative to Donut for Slack?",
-         "Morgenruf. It pairs people from a Slack channel on a cadence, avoids repeat matches, "
-         "suggests hours both people can make and can book the Zoom meeting. It is free at any team "
-         "size on the hosted instance, and MIT licensed if you would rather self-host it."),
-        ("Is Donut for Slack free?",
-         "Donut has a free plan, limited to 24 people per intro round, and paid plans from about $74 "
-         "a month (checked 2026-09-26 on Donut's pricing page). Morgenruf has no paid plan at all."),
         ("What does it cost for 200 people?",
          "Nothing per seat. On the hosted instance, nothing at all. Self-hosted, the server and "
          "database you run it on, which for 200 people is a small instance."),
@@ -149,73 +231,142 @@ whether the introductions land, then turn Donut off. Nothing here needs a contra
   <div style="margin-top:24px">{faq_html}</div></div></section>'''
     return page(
         path="/donut-alternative/",
-        title="Donut for Slack alternatives: free coffee chats, no seat cap",
-        description="Donut is free for 24 people per intro round, then paid from about $74 a month "
-                    "(checked 2026-09-26). Morgenruf runs Slack coffee chats free at any size.",
-        h1="A free, open-source Donut alternative for Slack",
+        title="Donut for Slack alternatives: free and paid options",
+        description="Donut for Slack alternatives compared: Donut is free up to 24 people per round, "
+                    "then from $74 a month. Morgenruf runs Slack coffee chats free at any size.",
+        h1="Donut for Slack alternatives, including a free open-source one",
         lede="Random introductions from a channel, a time both people actually pick, and the meeting "
              "booked at that hour. Plus standups and kudos in the same app.",
         body=body, schema=[faq_schema],
         trail=[("Home", "/"), ("Compare", "/compare/"), ("vs Donut", None)],
-        og="donut-alternative",
-        define='Morgenruf is a free, open-source (MIT) Donut alternative for Slack coffee chats. It pairs people from a channel, suggests hours both can make, and books the Zoom meeting. Donut has a free plan and paid plans from about $74 a month (checked 2026-09-26); Morgenruf is free at any size, hosted or self-hosted.')
+        og="donut-alternative", reviewed=CHECKED_ALTS,
+        define='Morgenruf is a free, open-source (MIT) Donut alternative for Slack coffee chats. It pairs people from a channel, suggests hours both can make, and books the Zoom meeting. Donut is free for up to 24 people per intro round, then starts at $74 a month billed annually (checked 2026-12-22); Morgenruf is free at any size, hosted or self-hosted.')
 
 
 def heytaco():
     rows = [
         ("Peer recognition in Slack", "Yes", "yes", "Yes", "yes"),
-        ("Daily allowance that resets", "Yes, midnight in each timezone", "yes", "Yes", "yes"),
+        ("Daily allowance that resets", "Yes, midnight in each timezone", "yes",
+         "Yes, 5 tacos by default", "yes"),
         ("Your own emoji as the token", "Yes", "yes", "Tacos", "no"),
         ("Give by reacting with the emoji", "Yes", "yes", "Yes", "yes"),
         ("Leaderboards for giving", "Yes", "yes", "Yes", "yes"),
-        ("Rewards catalogue and gift cards", "No", "no", "Yes", "yes"),
+        ("Rewards shop", "No", "no", "Taco Shop on every plan", "yes"),
+        ("Gift cards", "No", "no", "Deluxe plan", "yes"),
+        ("Birthdays and work anniversaries", "Yes", "yes", "Deluxe plan", "yes"),
         ("Async standups in the same app", "Yes", "yes", "No", "no"),
-        ("Coffee chat introductions", "Yes", "yes", "No", "no"),
+        ("Coffee chat introductions", "Yes, included", "yes",
+         "Taco Chats add-on, $1 per participant a month, Slack only", ""),
         ("Runs on your own servers", "Yes", "yes", "No", "no"),
         ("Source you can read", "MIT", "yes", "Closed", "no"),
         ("Microsoft Teams", "Planned", "no", "Yes", "yes"),
-        ("Price", "Free, any team size", "yes", "Per seat, monthly", "no"),
+        ("Price", "Free, any team size", "yes", "$3 or $5 per user a month", "no"),
     ]
-    body = f'''<section class="section"><div class="wrap">
-{table(rows, "HeyTaco")}
-<p class="shot-cap" style="margin-top:12px">Checked against HeyTaco's public pages in September 2026.</p>
+    alts = alt_table([
+        ("Morgenruf", "You want free peer recognition in Slack with your own emoji, plus standups "
+         "and coffee chats in the same app, hosted or on your own servers.",
+         "Free, any team size"),
+        ("CultureBot", "You want kudos tied to company values with peer rewards and gift cards, "
+         "plus celebrations, intros and games, in Slack or Teams.",
+         "Kudos from $50 a month for up to 24 people, billed yearly; celebrations free up to 24"),
+        ("Donut Shoutouts", "You already use Donut for coffee chats and want recognition points in "
+         "the same tool.", "Free plan with up to 5 points a week; gift cards from Standard, "
+         "$74 a month billed annually"),
+        ("Bonusly", "Recognition is part of a funded rewards programme with a global catalogue of "
+         "gift cards and physical rewards.", "From $3 per user a month"),
+    ])
+    body = f'''<section class="section"><div class="wrap"><div class="prose">
+<h2 id="heytaco-alternatives-at-a-glance">HeyTaco alternatives at a glance</h2>
+<p>Short answer: if you want the taco habit without a per-person bill, Morgenruf gives everyone a
+daily allowance in any emoji, free at any size. If you want gift cards and a rewards programme,
+CultureBot or Bonusly are the closer matches, and HeyTaco Deluxe does that well too.</p>
+</div>
+{alts}
+<p class="shot-cap" style="margin-top:12px">Checked {CHECKED_ALTS} on
+<a href="https://heytaco.com/pricing" rel="nofollow">HeyTaco pricing</a>,
+<a href="https://getculturebot.com/pricing/" rel="nofollow">CultureBot pricing</a>,
+<a href="https://www.donut.com/pricing/" rel="nofollow">Donut pricing</a> and
+<a href="https://bonusly.com/pricing" rel="nofollow">Bonusly pricing</a>.</p>
 </div></section>
 
 <section class="section"><div class="wrap"><div class="prose">
-<h2 id="the-honest-version">The honest version</h2>
+<h2 id="heytaco-pricing">What HeyTaco costs today</h2>
+<p>From <a href="https://heytaco.com/pricing">HeyTaco's pricing page</a> on {CHECKED_ALTS}, billed
+monthly per user:</p>
+<ul>
+  <li><strong>Classic, $3 per user a month:</strong> tacos with a daily limit you can change (5 by
+  default), leaderboards, quests, the Taco Shop for rewards you create, Slack and Microsoft
+  Teams.</li>
+  <li><strong>Deluxe, $5 per user a month:</strong> everything in Classic plus automated birthday
+  and work anniversary posts, instant gift cards and advanced analytics.</li>
+  <li><strong>Taco Chats add-on, $1 per participating person a month:</strong> pairs coworkers for
+  short chats. Slack only.</li>
+</ul>
+<p>There is no permanent free plan. A 30 day trial of Deluxe needs no card. People join the bill
+when they give or receive their first taco, and teams of 200 or more can ask for custom pricing.</p>
+</div></div></section>
+
+<section class="section"><div class="wrap">
+<div class="prose"><h2 id="morgenruf-vs-heytaco">Morgenruf and HeyTaco side by side</h2></div>
+{table(rows, "HeyTaco")}
+<p class="shot-cap" style="margin-top:12px">HeyTaco details checked {CHECKED_ALTS} against
+<a href="https://heytaco.com/pricing" rel="nofollow">HeyTaco's pricing page</a> and
+<a href="https://heytaco.com/" rel="nofollow">home page</a>.</p>
+</div></section>
+
+<section class="section"><div class="wrap"><div class="prose">
+<h2 id="what-heytaco-does-well">What HeyTaco does well</h2>
 <p>HeyTaco is the best-known recognition bot for a reason: the taco is a genuinely good piece of
 product design, the gamification is thought through, and the rewards side is a real programme rather
-than a leaderboard.</p>
+than a leaderboard. It runs in Slack and Microsoft Teams, and only bills people who actually give or
+receive.</p>
 {HONEST % ("If you want a rewards catalogue, gift cards, or a recognition programme with a budget "
            "attached, HeyTaco does that and Morgenruf does not. Do not switch and then discover it.")}
 
+<h2 id="where-heytaco-falls-short">Where HeyTaco falls short</h2>
+<ul>
+  <li><strong>No free plan.</strong> After the trial every active person costs $3 or $5 a month,
+  so the cost of thanking people grows as you hire.</li>
+  <li><strong>Birthdays and gift cards need Deluxe.</strong> Classic covers tacos and the Taco Shop
+  only.</li>
+  <li><strong>Coffee chats are an extra.</strong> Taco Chats is a paid add-on and Slack only.</li>
+  <li><strong>No standups, hosted only.</strong> The source is closed and there is no self-hosted
+  option.</li>
+</ul>
+
 <h2 id="heytaco-vs-culturebot">HeyTaco vs CultureBot</h2>
-<p>HeyTaco and CultureBot both sell peer recognition. HeyTaco
-is built around one habit: everyone gets 5 tacos a day to give. CultureBot is a wider kit with
-celebrations, shoutouts tied to your company values, pulse surveys, intros, games and onboarding.
-Both run in Slack and Microsoft Teams.</p>
+<p>HeyTaco and CultureBot both sell peer recognition, and both run in Slack and Microsoft Teams.
+HeyTaco is built around one habit: everyone gets a few tacos a day to give, 5 by default. CultureBot
+is a wider kit with celebrations, shoutouts tied to your company values, peer rewards, pulse
+surveys, intros, games and onboarding. They also bill differently: HeyTaco per active user,
+CultureBot by team size band.</p>
 </div></div>
 <div class="wrap"><div class="scroll-x"><table>
 <thead><tr><th></th><th class="us">Morgenruf</th><th>HeyTaco</th><th>CultureBot</th></tr></thead>
 <tbody>
-<tr><td>Recognition</td><td class="us">A daily allowance in any emoji</td><td>5 tacos per person a day</td><td>Shoutouts tied to company values</td></tr>
+<tr><td>Recognition</td><td class="us">A daily allowance in any emoji</td><td>Tacos, 5 per person a day by default</td><td>Shoutouts tied to company values</td></tr>
 <tr><td>Rewards and gift cards</td><td class="us">None</td><td>Taco Shop; gift cards on Deluxe</td><td>Peer rewards and gift cards from Standard</td></tr>
 <tr><td>Birthdays and anniversaries</td><td class="us">Yes, off until an admin turns it on</td><td>Deluxe plan</td><td>Every plan</td></tr>
+<tr><td>Coffee chat intros</td><td class="us">Yes, included</td><td>Taco Chats add-on, Slack only</td><td>Standard plan</td></tr>
 <tr><td>Surveys</td><td class="us">Anonymous weekly pulse and eNPS</td><td>No</td><td>Pro plan</td></tr>
 <tr><td>Async standups</td><td class="us">Yes</td><td>No</td><td>Not listed</td></tr>
-<tr><td>Price</td><td class="us">Free, no seat limit</td><td>Classic $3 per user a month, Deluxe $5</td><td>By team size: celebrations free up to 24 people, kudos from $50 a month for up to 24 people, billed yearly</td></tr>
+<tr><td>Platforms</td><td class="us">Slack; Teams planned</td><td>Slack, Microsoft Teams</td><td>Slack, Microsoft Teams</td></tr>
+<tr><td>How it bills</td><td class="us">Free, no seat limit</td><td>Classic $3 per user a month, Deluxe $5</td><td>By team size: celebrations free up to 24 people, kudos from $50 a month for up to 24 people, billed yearly</td></tr>
 </tbody></table></div>
 <p class="shot-cap" style="margin-top:12px">Sources: <a href="https://heytaco.com/pricing" rel="nofollow">HeyTaco pricing</a>,
 <a href="https://heytaco.com/how" rel="nofollow">how HeyTaco works</a>,
 <a href="https://getculturebot.com/pricing/" rel="nofollow">CultureBot pricing</a> and the
 <a href="https://slack.com/marketplace/A0202LJMS87-culturebot" rel="nofollow">CultureBot Slack listing</a>, checked December 22, 2026. The <a href="/changelog/">Morgenruf changelog</a> describes its pulse.</p></div>
 <div class="wrap"><div class="prose">
+<p>For a 24 person team, HeyTaco Classic comes to $72 a month if everyone takes part, and
+CultureBot Standard is $50 a month billed yearly. Past that, HeyTaco grows by the person and
+CultureBot by the band (up to 50 people, $100 a month on Standard).</p>
 <p>If tacos and a rewards shop are the whole plan, HeyTaco is the simpler of the two. If you
 want onboarding journeys and in-Slack games and are happy to pay by team size, look at
 CultureBot. Morgenruf covers kudos and celebrations for free, runs async standups and pairs people for coffee
 chats. It also runs an anonymous weekly pulse. It has no rewards or games, and no Microsoft Teams app.</p>
 
-<h2 id="where-this-is-different">Where this is different</h2>
+<h2 id="where-this-is-different">Where Morgenruf is different</h2>
 <h3>Recognition is one of three things it does</h3>
 <p>Standups, coffee chats and the <a href="/kudos/">Slack kudos bot</a> in one app, one database, one deployment. Teams rarely want only
 one of the three, and three subscriptions is how most of them end up.</p>
@@ -241,19 +392,32 @@ month, which means the cost of thanking people grows exactly as you hire them.
 </div></div></section>
 '''
     faq_html, faq_schema = faq([
+        ("What are the best HeyTaco alternatives?",
+         "Morgenruf for free peer recognition in Slack with your own emoji, plus standups and coffee "
+         "chats. CultureBot for kudos with gift cards, celebrations and games, priced by team size. "
+         "Donut Shoutouts if you already use Donut. Bonusly for a funded rewards catalogue."),
+        ("HeyTaco vs CultureBot: which should I pick?",
+         "HeyTaco if tacos and a rewards shop are the whole plan; it is $3 or $5 per user a month. "
+         "CultureBot if you want celebrations, intros, games and surveys as well; it is priced by "
+         "team size, from $50 a month for up to 24 people with kudos, billed yearly. Both run in "
+         "Slack and Microsoft Teams."),
+        ("How much does HeyTaco cost?",
+         "Classic is $3 per user a month and Deluxe, which adds birthdays, anniversaries and gift "
+         "cards, is $5. Taco Chats is a $1 add-on per participating person. There is a 30 day trial "
+         "and no permanent free plan (checked 2026-12-22 on HeyTaco's pricing page)."),
+        ("Is there a free HeyTaco alternative?",
+         "Yes. Morgenruf kudos are free at any team size on the hosted instance, and the MIT code can "
+         "run on your own servers."),
+        ("What are the main HeyTaco competitors?",
+         "CultureBot, Bonusly and Donut Shoutouts sell recognition with rewards or gift cards. "
+         "Morgenruf is the free option, with a daily allowance and leaderboards, and standups and "
+         "coffee chats in the same app."),
         ("Does Morgenruf do rewards or gift cards?",
          "No. Recognition here is a public message and a leaderboard. If you need a catalogue, "
          "HeyTaco or Bonusly is the right tool."),
         ("Can we keep our taco?",
          "You can use any emoji in your workspace as the token, including a taco, though that is "
          "somebody else's brand. A maple leaf is the default joke here."),
-        ("What are the main HeyTaco competitors?",
-         "For a rewards catalogue and gift cards, Bonusly is the usual comparison. For free peer "
-         "recognition in Slack with a daily allowance and leaderboards, Morgenruf, which also runs "
-         "standups and coffee chats in the same app."),
-        ("Is there a free HeyTaco alternative?",
-         "Yes. Morgenruf kudos are free at any team size on the hosted instance, and the MIT code can "
-         "run on your own servers. HeyTaco is priced per person per month."),
         ("Can I import our recognition history?",
          "No importer today. Leaderboards start fresh, which some teams treat as a feature."),
     ])
@@ -262,16 +426,16 @@ month, which means the cost of thanking people grows exactly as you hire them.
   <div style="margin-top:24px">{faq_html}</div></div></section>'''
     return page(
         path="/heytaco-alternative/",
-        title="HeyTaco alternatives: a free Slack kudos bot, your own emoji",
-        description="HeyTaco is about $3 per user a month (checked 2026-09-26). Morgenruf is a free, "
-                    "MIT-licensed Slack kudos bot with your own emoji and a daily allowance.",
-        h1="A free, open-source HeyTaco alternative for Slack",
+        title="HeyTaco alternatives: free Slack kudos bots compared",
+        description="HeyTaco alternatives compared, with HeyTaco vs CultureBot. HeyTaco is $3 or $5 "
+                    "per user a month; Morgenruf is a free, open-source Slack kudos bot.",
+        h1="HeyTaco alternatives, including a free open-source one",
         lede="A daily allowance, your own emoji, leaderboards for giving as well as receiving, and "
              "no per-seat bill for thanking your colleagues.",
         body=body, schema=[faq_schema],
         trail=[("Home", "/"), ("Compare", "/compare/"), ("vs HeyTaco", None)],
-        og="heytaco-alternative",
-        define='Morgenruf is a free, open-source (MIT) HeyTaco alternative for recognition in Slack. Everyone gets a daily allowance of tokens, in any emoji you like, that resets at midnight in their own timezone, with leaderboards for giving and receiving. It has no rewards catalogue, runs hosted free or self-hosted, and includes standups and coffee chats.')
+        og="heytaco-alternative", reviewed=CHECKED_ALTS,
+        define='Morgenruf is a free, open-source (MIT) HeyTaco alternative for recognition in Slack. Everyone gets a daily allowance of tokens, in any emoji you like, that resets at midnight in their own timezone, with leaderboards for giving and receiving. HeyTaco is $3 or $5 per user a month (checked 2026-12-22). Morgenruf has no rewards catalogue, runs hosted free or self-hosted, and includes standups and coffee chats.')
 
 
 PRICE_ROWS = [
