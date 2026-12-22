@@ -189,6 +189,32 @@ than a leaderboard.</p>
 {HONEST % ("If you want a rewards catalogue, gift cards, or a recognition programme with a budget "
            "attached, HeyTaco does that and Morgenruf does not. Do not switch and then discover it.")}
 
+<h2 id="heytaco-vs-culturebot">HeyTaco vs CultureBot</h2>
+<p>HeyTaco and CultureBot both sell peer recognition. HeyTaco
+is built around one habit: everyone gets 5 tacos a day to give. CultureBot is a wider kit with
+celebrations, shoutouts tied to your company values, pulse surveys, intros, games and onboarding.
+Both run in Slack and Microsoft Teams.</p>
+</div></div>
+<div class="wrap"><div class="scroll-x"><table>
+<thead><tr><th></th><th>HeyTaco</th><th>CultureBot</th><th class="us">Morgenruf</th></tr></thead>
+<tbody>
+<tr><td>Recognition</td><td>5 tacos per person a day</td><td>Shoutouts tied to company values</td><td class="us">A daily allowance in any emoji</td></tr>
+<tr><td>Rewards and gift cards</td><td>Taco Shop; gift cards on Deluxe</td><td>Peer rewards and gift cards from Standard</td><td class="us">None</td></tr>
+<tr><td>Birthdays and anniversaries</td><td>Deluxe plan</td><td>Every plan</td><td class="us">Yes, off until an admin turns it on</td></tr>
+<tr><td>Surveys</td><td>No</td><td>Pro plan</td><td class="us">Anonymous weekly pulse and eNPS</td></tr>
+<tr><td>Async standups</td><td>No</td><td>Not listed</td><td class="us">Yes</td></tr>
+<tr><td>Price</td><td>Classic $3 per user a month, Deluxe $5</td><td>By team size: celebrations free up to 24 people, kudos from $50 a month for up to 24 people, billed yearly</td><td class="us">Free, no seat limit</td></tr>
+</tbody></table></div>
+<p class="shot-cap" style="margin-top:12px">Sources: <a href="https://heytaco.com/pricing" rel="nofollow">HeyTaco pricing</a>,
+<a href="https://heytaco.com/how" rel="nofollow">how HeyTaco works</a>,
+<a href="https://getculturebot.com/pricing/" rel="nofollow">CultureBot pricing</a> and the
+<a href="https://slack.com/marketplace/A0202LJMS87-culturebot" rel="nofollow">CultureBot Slack listing</a>, checked December 22, 2026. The <a href="/changelog/">Morgenruf changelog</a> describes its pulse.</p></div>
+<div class="wrap"><div class="prose">
+<p>If tacos and a rewards shop are the whole plan, HeyTaco is the simpler of the two. If you
+want onboarding journeys and in-Slack games and are happy to pay by team size, look at
+CultureBot. Morgenruf covers kudos and celebrations for free, runs async standups and pairs people for coffee
+chats. It also runs an anonymous weekly pulse. It has no rewards or games, and no Microsoft Teams app.</p>
+
 <h2 id="where-this-is-different">Where this is different</h2>
 <h3>Recognition is one of three things it does</h3>
 <p>Standups, coffee chats and the <a href="/kudos/">Slack kudos bot</a> in one app, one database, one deployment. Teams rarely want only
