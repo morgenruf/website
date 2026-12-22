@@ -208,7 +208,7 @@ Both run in Slack and Microsoft Teams.</p>
 <p class="shot-cap" style="margin-top:12px">Sources: <a href="https://heytaco.com/pricing" rel="nofollow">HeyTaco pricing</a>,
 <a href="https://heytaco.com/how" rel="nofollow">how HeyTaco works</a>,
 <a href="https://getculturebot.com/pricing/" rel="nofollow">CultureBot pricing</a> and the
-<a href="https://slack.com/marketplace/A0202LJMS87-culturebot" rel="nofollow">CultureBot Slack listing</a>, checked December 22, 2026. Morgenruf pulse: <a href="/changelog/">changelog</a>.</p></div>
+<a href="https://slack.com/marketplace/A0202LJMS87-culturebot" rel="nofollow">CultureBot Slack listing</a>, checked December 22, 2026. The <a href="/changelog/">Morgenruf changelog</a> describes its pulse.</p></div>
 <div class="wrap"><div class="prose">
 <p>If tacos and a rewards shop are the whole plan, HeyTaco is the simpler of the two. If you
 want onboarding journeys and in-Slack games and are happy to pay by team size, look at
