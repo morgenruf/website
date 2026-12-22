@@ -430,16 +430,29 @@ For teams of up to 10 users. Above that it costs $3 per participant a month, or 
 What happened to Status Hero?
 It was renamed Steady. It now charges for credits rather than seats and has no free plan.
 
-## Geekbot alternative: free async Slack standups at any size
+## Geekbot alternative: free Slack standups, any size
 https://morgenruf.dev/geekbot-alternative/
 
-A free, open-source Geekbot alternative for Slack
+Geekbot alternatives, including a free open-source one
 The same morning questions and channel summary, free on the hosted instance or on your own servers, with coffee chats and kudos included rather than sold separately.
 Add to Slack Self-host in about 20 minutes
 Add to Slack installs Morgenruf on the free hosted instance CloudDrove runs. Self-hosting is the same MIT code.
 Your morning, on one screen.
-Morgenruf is a free, open-source (MIT) Geekbot alternative for Slack. Like Geekbot, it sends each person standup questions by DM and posts one summary to a channel. Unlike Geekbot (free up to 10 users, then $3 per user per month, checked 2026-09-26), it has no per-seat fee at any size, can run on your own servers, and adds coffee chats and kudos.
-Last reviewed September 26, 2026
+Morgenruf is a free, open-source (MIT) Geekbot alternative for Slack. Like Geekbot, it sends each person standup questions by DM and posts one summary to a channel. Unlike Geekbot (free up to 10 users, then $3 per user per month, checked 2026-12-22), it has no per-seat fee at any size, can run on your own servers, and adds coffee chats and kudos.
+Last reviewed December 22, 2026
+Geekbot alternatives at a glance
+Short answer: if your team is past Geekbot's 10 user free plan and you would rather not pay per person for standups, Morgenruf runs the same async standups free at any size. If you need Microsoft Teams today, stay with Geekbot or look at DailyBot. Eleven tools are side by side in the standup bot comparison.
+ToolFits whenPrice
+MorgenrufYou want async standups with no per-seat fee at any size, coffee chats and kudos in the same app, and the option to run it on your own servers.Free, hosted or self-hosted
+Geekbot's free planYou are 10 people or fewer. Unlimited standups, polls and surveys cost nothing.$0 up to 10 users
+DailyBotYour company also uses Microsoft Teams, Google Chat or Discord, or you want forms and AI reports.Free for 10 members; then $3 or $6.50 per active user a month ($2.40 or $5 billed annually)
+Standup & ProsperYou want a hosted Slack standup bot with a free plan that has no team size cap.Forever free plan with unlimited standups and team members; paid plans per standup user
+Checked 2026-12-22 on Geekbot pricing, DailyBot pricing and the Standup & Prosper home page.
+Geekbot pricing today
+From Geekbot's pricing page on 2026-12-22:
+Starter, free: teams of up to 10 users, with unlimited standups, reports, polls and surveys.
+Basic: $3 per participant a month for standups, or $2.50 billed annually. Polls and surveys are billed separately, $1 per respondent a month or $0.75 annually, and only in months you run one. Adds Geekbot AI, anonymous reporting, API access and CSV exports. There is a 30 day trial.
+Enterprise: by quote, with volume discounts and custom security assessments.
 What you are actually comparing
 Geekbot is a hosted async standup bot. It is mature, it works, and for a lot of teams the monthly per-person fee is the right trade for never thinking about a server. Morgenruf is the same job, plus coffee chats and recognition, for nothing per seat: free on the hosted instance CloudDrove runs, or on your own infrastructure with the same MIT code. There is a longer and less tidy version of this comparison on the blog, written while switching a team across.
 The decision is rarely about features. It is about where your team's answers live and whether you want a subscription that grows with headcount. The same question applies to Donut, HeyTaco and Standup & Prosper, which is what the comparison pages work through, and Geekbot sits beside the rest in eleven standup bots compared on free plans and price.
@@ -447,7 +460,7 @@ How do Morgenruf and Geekbot compare?
 MorgenrufGeekbot
 Async standups by DM, one channel summaryYesYes
 Per-person timezonesYesYes
-Polls and surveysNoYes
+Polls and surveysPolls and an anonymous weekly pulseYes, unlimited on the free plan
 Microsoft TeamsPlannedYes
 Free planYes, any team sizeUp to 10 users
 Price above the free planNone$3 per user monthly, $2.50 billed annually
@@ -457,17 +470,21 @@ Source you can readMITClosed
 Where answers are storedYour Postgres, or the hosted instanceGeekbot's cloud
 Slack App Directory listingNoYes
 Support contractPaid, from CloudDroveIncluded
-Geekbot prices checked 2026-09-26 on Geekbot's pricing page. If something here is out of date, please open an issue.
-Where Geekbot wins
+Geekbot prices checked 2026-12-22 on Geekbot's pricing page. If something here is out of date, please open an issue.
+What Geekbot does well
 Nothing to run. No server, no database, no upgrade evenings. That is worth real money and this page is not going to pretend otherwise.
 Years of edge cases. A hosted product that has been at this since 2015 has met situations a younger one has not.
 Support with a contract behind it as part of the price, rather than an issue tracker and a maintainer's evening.
 A free plan for small teams. Geekbot is free for up to 10 users, so a small team pays nothing either way.
 Microsoft Teams. Geekbot runs there today; Teams support here is planned, not started.
+Where Geekbot falls short
+The bill grows with the team. Past 10 users every participant costs $2.50 to $3 a month, and polls are charged per respondent on top.
+Hosted only. The source is closed and answers live in Geekbot's cloud, which some regulated teams cannot accept.
+Standups and polls only. Coffee chats and recognition mean a second and third tool.
 If you have no appetite for running anything, you do not have to: Add to Slack puts Morgenruf on the free hosted instance in about two minutes. Most of what follows is about the other route, two small containers and a Postgres of your own.
 Where is Morgenruf different from Geekbot?
 The price does not scale with hiring
-Per-seat pricing means the cost of asking your team three questions grows every time you hire. Geekbot is free for up to 10 users, then $3 per user per month, or $2.50 per user per month billed annually (prices checked 2026-09-26 on Geekbot's pricing page). A team of thirty pays $900 to $1,080 a year. On the Morgenruf hosted instance, thirty people and three hundred both cost nothing. Self-hosted, they cost the same: one small server and a database.
+Per-seat pricing means the cost of asking your team three questions grows every time you hire. Geekbot is free for up to 10 users, then $3 per user per month, or $2.50 per user per month billed annually (prices checked 2026-12-22 on Geekbot's pricing page). A team of thirty pays $900 to $1,080 a year. On the Morgenruf hosted instance, thirty people and three hundred both cost nothing. Self-hosted, they cost the same: one small server and a database.
 Your answers stay in your database
 Standup answers are a running commentary on your roadmap, your incidents and who is stuck. Some teams do not want that in a third party's cloud, and for regulated ones it is not a preference. Self-hosting keeps them in your own Postgres.
 Three rituals, one app
@@ -482,7 +499,7 @@ An edit window, because people send early and remember something a minute later.
 Knowing it is working: fourteen days of completion on the card and a badge when it slips.
 One summary in the channel. Blockers go to the top.
 What does Geekbot cost for 10, 30 or 100 people?
-Worked out from Geekbot's published prices on 2026-09-26, per year. Morgenruf's self-hosted figure is the small server and Postgres it runs on, which does not move with headcount.
+Worked out from Geekbot's published prices on 2026-12-22, per year. Morgenruf's self-hosted figure is the small server and Postgres it runs on, which does not move with headcount.
 Team sizeGeekbot, billed monthlyGeekbot, billed annuallyMorgenruf, hostedMorgenruf, self-hosted
 10 people$0 (free plan)$0 (free plan)$0$60 to $240
 30 people$1,080$900$0$60 to $240
@@ -499,10 +516,14 @@ Mark anyone on leave, so the first week's completion figure means something.
 Watch a week of mornings side by side.
 Keep whatever Geekbot history you want, then switch Geekbot off.
 QuestionsMorgenruf and Geekbot
+What is the best Geekbot alternative?
+For async standups in Slack without a per-seat fee, Morgenruf: free at any team size on the hosted instance, MIT licensed to self-host, with coffee chats and kudos included. DailyBot fits teams that also use Microsoft Teams, Google Chat or Discord. Under 10 people, Geekbot's own free plan is hard to beat.
+Is there a free Geekbot alternative?
+Yes. Morgenruf has no paid plan; the hosted instance is free at any size and the code is MIT licensed. Standup & Prosper also has a free plan with unlimited team members.
 Is Morgenruf free compared with Geekbot?
 Yes, with no per-seat fee at all. The hosted instance is free. Self-hosted, you pay for the server and database you run it on, roughly $5 to $20 a month regardless of headcount.
-What does Geekbot cost?
-Geekbot is free for up to 10 users, then $3 per user per month, or $2.50 per user per month billed annually (checked 2026-09-26 on Geekbot's pricing page). Morgenruf has no per-seat fee at any team size.
+What is Geekbot's pricing?
+Geekbot is free for up to 10 users, then $3 per participant per month, or $2.50 billed annually. Polls and surveys on the paid plan are $1 per respondent a month, or $0.75 annually (checked 2026-12-22 on Geekbot's pricing page). Morgenruf has no per-seat fee at any team size.
 Is Spinach AI a Geekbot alternative?
 Not quite. Spinach AI is an AI meeting notetaker that records and summarises calls. Geekbot and Morgenruf run the standup without a call, as questions by Slack DM and one channel summary.
 Can I import my Geekbot history?
@@ -512,37 +533,60 @@ For async standups, the everyday shape is the same: questions, schedules, timezo
 How long does it take to set up?
 About two minutes on the free hosted instance. Self-hosted, about twenty minutes, most of it creating the Slack app.
 
-## Donut for Slack alternatives: free coffee chats, no seat cap
+## Donut for Slack alternatives: free and paid options
 https://morgenruf.dev/donut-alternative/
 
-A free, open-source Donut alternative for Slack
+Donut for Slack alternatives, including a free open-source one
 Random introductions from a channel, a time both people actually pick, and the meeting booked at that hour. Plus standups and kudos in the same app.
 Add to Slack Self-host in about 20 minutes
 Add to Slack installs Morgenruf on the free hosted instance CloudDrove runs. Self-hosting is the same MIT code.
-Morgenruf is a free, open-source (MIT) Donut alternative for Slack coffee chats. It pairs people from a channel, suggests hours both can make, and books the Zoom meeting. Donut has a free plan and paid plans from about $74 a month (checked 2026-09-26); Morgenruf is free at any size, hosted or self-hosted.
-Last reviewed September 26, 2026
+Morgenruf is a free, open-source (MIT) Donut alternative for Slack coffee chats. It pairs people from a channel, suggests hours both can make, and books the Zoom meeting. Donut is free for up to 24 people per intro round, then starts at $74 a month billed annually (checked 2026-12-22); Morgenruf is free at any size, hosted or self-hosted.
+Last reviewed December 22, 2026
+Donut for Slack alternatives at a glance
+Short answer: if Donut's free plan has become too small and the paid plans cost more than the coffee chats are worth to you, Morgenruf does the pairing for free at any size. If you need Microsoft Teams, onboarding journeys or a rewards store, stay with Donut or look at CultureBot.
+ToolFits whenPrice
+MorgenrufYou want coffee chats free at any size, with standups and kudos in the same app, and the option to run it on your own servers.Free, hosted or self-hosted
+Donut's free planYou are a small team with one coffee chat channel. Rounds of up to 24 people cost nothing.$0
+Donut for Microsoft TeamsYour company is on Teams. Donut lists a free Teams plan with unlimited intros.$0
+CultureBotYou want intros alongside celebrations, kudos with gift cards and in-Slack games, in Slack or Teams.Intros come with Standard, from $50 a month for up to 24 people, billed yearly
+HeyTaco with Taco ChatsYou already use HeyTaco for recognition and want pairings in the same tool. Slack only.$1 per participating person a month, on top of a HeyTaco plan
+Checked 2026-12-22 on Donut pricing, CultureBot pricing and HeyTaco pricing.
+What Donut costs today
+Donut prices by how many people are in its channels, not by a flat per-seat rate. From Donut's pricing page on 2026-12-22:
+Free: up to 24 people per intro round in one Slack channel, plus capped Shoutouts, Celebrations and Watercooler, and a 3 message onboarding journey.
+Standard: starts at $74 a month billed annually ($89 is shown for the other billing option). Multiple channels, unlimited intros, HRIS sync and gift card rewards.
+Premium: starts at $119 a month billed annually ($149 for the other billing option). Full onboarding journeys, custom Shoutouts allowances and Enterprise Grid support.
+Enterprise: a flat annual fee by quote, aimed at companies over 500 people.
+Standard and Premium come with a 14 day trial. Donut also lists free plans for Microsoft Teams, Zoom and FigJam.
+Morgenruf and Donut side by side
 MorgenrufDonut
 Random pairings from a channelYesYes
 Avoids repeat matchesYesYes
-Suggests a time both people can makeYes, voted on in the messageVaries
-Creates the meetingZoom, at the agreed hourVaries by plan
+Suggests a time both people can makeYes, voted on in the messageThrough calendar integrations
+Creates the meetingZoom, at the agreed hourGoogle Calendar and Zoom integrations, on the free plan too
 Async standups in the same appYesNo
 Peer recognition in the same appYesShoutouts
 Birthdays and work anniversariesYes, around your working days and holidaysYes
+Onboarding journeysNoYes
 Runs on your own serversYesNo
 Source you can readMITClosed
 Your pairing data lives inyour databasetheir cloud
-Microsoft TeamsPlannedYes
-PriceFree, any team sizeFree plan; paid plans from about $74 a month
-Prices checked 2026-09-26 against Donut's pricing page. Their plans change; if something here is out of date, please tell me and I will fix it.
-The honest version
-Donut is a good product and the one that made this category. It has years of polish, a Teams version that works today, and a wider surface than this: journeys for onboarding, channel prompts, video facilitation.
+Microsoft TeamsPlannedYes, with a free plan
+PriceFree, any team sizeFree up to 24 people per intro round; Standard from $74 a month billed annually
+Donut details checked 2026-12-22 against Donut's pricing page and integrations page. Their plans change; if something here is out of date, please tell me and I will fix it.
+What Donut does well
+Donut is a good product and the one that made this category. It has years of polish, a Teams version that works today, and a wider surface than this: onboarding journeys, channel prompts, a rewards store, HRIS sync and video facilitation through Gatheround.
 Where they win. If you need Microsoft Teams today, or onboarding journeys, or a video facilitation layer, Donut is the better answer and you should use it.
-Where this is different
+Where Donut falls short
+The free plan stops at 24 people per round and one channel, so a growing team reaches the paid plans quickly.
+The bill follows headcount. Paid plans are priced by how many people are in Donut channels, so the cost grows as you hire.
+Hosted only. There is no self-hosted option and the source is closed, so who met whom lives in Donut's cloud.
+No standups. Teams that pay for pairing often pay for a standup bot as well.
+Where Morgenruf is different
 It is one app, not three subscriptions
 Most teams that pay for pairing also pay for standups and recognition. Morgenruf runs all three, with the Slack coffee chat bot as one of them, against one database, which is also what makes the cross-signal questions possible: who answers every standup and is thanked by nobody.
 Birthdays and work anniversaries, too
-Donut celebrates birthdays and anniversaries, and so does Morgenruf: posted in a channel you pick, grouped into one message per kind a day, and moved to the last working day before a weekend or a company holiday on your own list. Only the day and month of a birthday are kept, and anyone can opt out with one checkbox. Donut imports dates straight from an HRIS; here HR uploads a CSV export instead. The Slack birthday and work anniversary bot page has the details.
+Donut celebrates birthdays and anniversaries, and so does Morgenruf: posted in a channel you pick, grouped into one message per kind a day, and moved to the last working day before a weekend or a company holiday on your own list. Only the day and month of a birthday are kept, and anyone can opt out with one checkbox. Donut syncs dates from an HRIS on its paid plans; here HR uploads a CSV export instead. The Slack birthday and work anniversary bot page has the details.
 The introduction carries a meeting
 Two people being told to meet is the easy part. This proposes hours that fall inside both working days, each of them presses one, and a matching pair becomes a Zoom meeting at that hour, hosted on the account of whoever connected theirs. For teams spread across continents, the guide to scheduling Zoom coffee chats covers time zone planning and whether one shared room or a fresh link per pair suits you.
 Your data stays yours
@@ -554,6 +598,12 @@ Add to Slack puts Morgenruf on the free hosted instance, so a people ops lead ca
 Switching
 There is no importer, and pairing history is the one thing worth not losing, so the sensible move is to run both for a fortnight: point Morgenruf at the same channel with a different cadence, see whether the introductions land, then turn Donut off. Nothing here needs a contract to be cancelled.
 QuestionsMorgenruf and Donut
+What are the best Donut for Slack alternatives?
+Morgenruf if you want coffee chats free at any team size, with standups and kudos in the same app. CultureBot if you want intros together with celebrations, kudos and games. HeyTaco's Taco Chats add-on if you already use HeyTaco. Donut itself stays the best fit for Microsoft Teams and onboarding journeys.
+What is a free alternative to Donut for Slack?
+Morgenruf. It pairs people from a Slack channel on a cadence, avoids repeat matches, suggests hours both people can make and can book the Zoom meeting. It is free at any team size on the hosted instance, and MIT licensed if you would rather self-host it.
+Is Donut for Slack free?
+Donut has a free plan, limited to 24 people per intro round in one channel. Standard starts at $74 a month billed annually and Premium at $119 (checked 2026-12-22 on Donut's pricing page). Morgenruf has no paid plan at all.
 Is Morgenruf a drop-in Donut replacement?
 For random pairings from a Slack channel, yes. For Teams, journeys or Gatheround's video facilitation, no, and pretending otherwise would waste your afternoon.
 Can I import our Donut history?
@@ -562,51 +612,72 @@ Does Morgenruf do birthdays and work anniversaries like Donut?
 Yes. Celebrations posts both in a channel, on the last working day before any weekend or company holiday, from dates people add themselves or HR imports as a CSV. Birthdays are day and month only. It has no weekly or monthly roundups.
 Does it need Zoom?
 No. Without it a pairing uses whatever room link you set on the programme, or none. Zoom only adds a real meeting at the agreed hour.
-What is a free alternative to Donut for Slack?
-Morgenruf. It pairs people from a Slack channel on a cadence, avoids repeat matches, suggests hours both people can make and can book the Zoom meeting. It is free at any team size on the hosted instance, and MIT licensed if you would rather self-host it.
-Is Donut for Slack free?
-Donut has a free plan, limited to 24 people per intro round, and paid plans from about $74 a month (checked 2026-09-26 on Donut's pricing page). Morgenruf has no paid plan at all.
 What does it cost for 200 people?
 Nothing per seat. On the hosted instance, nothing at all. Self-hosted, the server and database you run it on, which for 200 people is a small instance.
 
-## HeyTaco alternatives: a free Slack kudos bot, your own emoji
+## HeyTaco alternatives: free Slack kudos bots compared
 https://morgenruf.dev/heytaco-alternative/
 
-A free, open-source HeyTaco alternative for Slack
+HeyTaco alternatives, including a free open-source one
 A daily allowance, your own emoji, leaderboards for giving as well as receiving, and no per-seat bill for thanking your colleagues.
 Add to Slack Self-host in about 20 minutes
 Add to Slack installs Morgenruf on the free hosted instance CloudDrove runs. Self-hosting is the same MIT code.
-Morgenruf is a free, open-source (MIT) HeyTaco alternative for recognition in Slack. Everyone gets a daily allowance of tokens, in any emoji you like, that resets at midnight in their own timezone, with leaderboards for giving and receiving. It has no rewards catalogue, runs hosted free or self-hosted, and includes standups and coffee chats.
-Last reviewed September 26, 2026
+Morgenruf is a free, open-source (MIT) HeyTaco alternative for recognition in Slack. Everyone gets a daily allowance of tokens, in any emoji you like, that resets at midnight in their own timezone, with leaderboards for giving and receiving. HeyTaco is $3 or $5 per user a month (checked 2026-12-22). Morgenruf has no rewards catalogue, runs hosted free or self-hosted, and includes standups and coffee chats.
+Last reviewed December 22, 2026
+HeyTaco alternatives at a glance
+Short answer: if you want the taco habit without a per-person bill, Morgenruf gives everyone a daily allowance in any emoji, free at any size. If you want gift cards and a rewards programme, CultureBot or Bonusly are the closer matches, and HeyTaco Deluxe does that well too.
+ToolFits whenPrice
+MorgenrufYou want free peer recognition in Slack with your own emoji, plus standups and coffee chats in the same app, hosted or on your own servers.Free, any team size
+CultureBotYou want kudos tied to company values with peer rewards and gift cards, plus celebrations, intros and games, in Slack or Teams.Kudos from $50 a month for up to 24 people, billed yearly; celebrations free up to 24
+Donut ShoutoutsYou already use Donut for coffee chats and want recognition points in the same tool.Free plan with up to 5 points a week; gift cards from Standard, $74 a month billed annually
+BonuslyRecognition is part of a funded rewards programme with a global catalogue of gift cards and physical rewards.From $3 per user a month
+Checked 2026-12-22 on HeyTaco pricing, CultureBot pricing, Donut pricing and Bonusly pricing.
+What HeyTaco costs today
+From HeyTaco's pricing page on 2026-12-22, billed monthly per user:
+Classic, $3 per user a month: tacos with a daily limit you can change (5 by default), leaderboards, quests, the Taco Shop for rewards you create, Slack and Microsoft Teams.
+Deluxe, $5 per user a month: everything in Classic plus automated birthday and work anniversary posts, instant gift cards and advanced analytics.
+Taco Chats add-on, $1 per participating person a month: pairs coworkers for short chats. Slack only.
+There is no permanent free plan. A 30 day trial of Deluxe needs no card. People join the bill when they give or receive their first taco, and teams of 200 or more can ask for custom pricing.
+Morgenruf and HeyTaco side by side
 MorgenrufHeyTaco
 Peer recognition in SlackYesYes
-Daily allowance that resetsYes, midnight in each timezoneYes
+Daily allowance that resetsYes, midnight in each timezoneYes, 5 tacos by default
 Your own emoji as the tokenYesTacos
 Give by reacting with the emojiYesYes
 Leaderboards for givingYesYes
-Rewards catalogue and gift cardsNoYes
+Rewards shopNoTaco Shop on every plan
+Gift cardsNoDeluxe plan
+Birthdays and work anniversariesYesDeluxe plan
 Async standups in the same appYesNo
-Coffee chat introductionsYesNo
+Coffee chat introductionsYes, includedTaco Chats add-on, $1 per participant a month, Slack only
 Runs on your own serversYesNo
 Source you can readMITClosed
 Microsoft TeamsPlannedYes
-PriceFree, any team sizePer seat, monthly
-Checked against HeyTaco's public pages in September 2026.
-The honest version
-HeyTaco is the best-known recognition bot for a reason: the taco is a genuinely good piece of product design, the gamification is thought through, and the rewards side is a real programme rather than a leaderboard.
+PriceFree, any team size$3 or $5 per user a month
+HeyTaco details checked 2026-12-22 against HeyTaco's pricing page and home page.
+What HeyTaco does well
+HeyTaco is the best-known recognition bot for a reason: the taco is a genuinely good piece of product design, the gamification is thought through, and the rewards side is a real programme rather than a leaderboard. It runs in Slack and Microsoft Teams, and only bills people who actually give or receive.
 Where they win. If you want a rewards catalogue, gift cards, or a recognition programme with a budget attached, HeyTaco does that and Morgenruf does not. Do not switch and then discover it.
+Where HeyTaco falls short
+No free plan. After the trial every active person costs $3 or $5 a month, so the cost of thanking people grows as you hire.
+Birthdays and gift cards need Deluxe. Classic covers tacos and the Taco Shop only.
+Coffee chats are an extra. Taco Chats is a paid add-on and Slack only.
+No standups, hosted only. The source is closed and there is no self-hosted option.
 HeyTaco vs CultureBot
-HeyTaco and CultureBot both sell peer recognition. HeyTaco is built around one habit: everyone gets 5 tacos a day to give. CultureBot is a wider kit with celebrations, shoutouts tied to your company values, pulse surveys, intros, games and onboarding. Both run in Slack and Microsoft Teams.
+HeyTaco and CultureBot both sell peer recognition, and both run in Slack and Microsoft Teams. HeyTaco is built around one habit: everyone gets a few tacos a day to give, 5 by default. CultureBot is a wider kit with celebrations, shoutouts tied to your company values, peer rewards, pulse surveys, intros, games and onboarding. They also bill differently: HeyTaco per active user, CultureBot by team size band.
 MorgenrufHeyTacoCultureBot
-RecognitionA daily allowance in any emoji5 tacos per person a dayShoutouts tied to company values
+RecognitionA daily allowance in any emojiTacos, 5 per person a day by defaultShoutouts tied to company values
 Rewards and gift cardsNoneTaco Shop; gift cards on DeluxePeer rewards and gift cards from Standard
 Birthdays and anniversariesYes, off until an admin turns it onDeluxe planEvery plan
+Coffee chat introsYes, includedTaco Chats add-on, Slack onlyStandard plan
 SurveysAnonymous weekly pulse and eNPSNoPro plan
 Async standupsYesNoNot listed
-PriceFree, no seat limitClassic $3 per user a month, Deluxe $5By team size: celebrations free up to 24 people, kudos from $50 a month for up to 24 people, billed yearly
+PlatformsSlack; Teams plannedSlack, Microsoft TeamsSlack, Microsoft Teams
+How it billsFree, no seat limitClassic $3 per user a month, Deluxe $5By team size: celebrations free up to 24 people, kudos from $50 a month for up to 24 people, billed yearly
 Sources: HeyTaco pricing, how HeyTaco works, CultureBot pricing and the CultureBot Slack listing, checked December 22, 2026. The Morgenruf changelog describes its pulse.
+For a 24 person team, HeyTaco Classic comes to $72 a month if everyone takes part, and CultureBot Standard is $50 a month billed yearly. Past that, HeyTaco grows by the person and CultureBot by the band (up to 50 people, $100 a month on Standard).
 If tacos and a rewards shop are the whole plan, HeyTaco is the simpler of the two. If you want onboarding journeys and in-Slack games and are happy to pay by team size, look at CultureBot. Morgenruf covers kudos and celebrations for free, runs async standups and pairs people for coffee chats. It also runs an anonymous weekly pulse. It has no rewards or games, and no Microsoft Teams app.
-Where this is different
+Where Morgenruf is different
 Recognition is one of three things it does
 Standups, coffee chats and the Slack kudos bot in one app, one database, one deployment. Teams rarely want only one of the three, and three subscriptions is how most of them end up.
 The token is yours
@@ -618,14 +689,20 @@ Add to Slack puts Morgenruf on the free hosted instance, so whoever runs recogni
 The price, again
 Free for every seat, hosted or self-hosted. Recognition tools are usually priced per person per month, which means the cost of thanking people grows exactly as you hire them. All comparisons are on one page.
 QuestionsMorgenruf and HeyTaco
+What are the best HeyTaco alternatives?
+Morgenruf for free peer recognition in Slack with your own emoji, plus standups and coffee chats. CultureBot for kudos with gift cards, celebrations and games, priced by team size. Donut Shoutouts if you already use Donut. Bonusly for a funded rewards catalogue.
+HeyTaco vs CultureBot: which should I pick?
+HeyTaco if tacos and a rewards shop are the whole plan; it is $3 or $5 per user a month. CultureBot if you want celebrations, intros, games and surveys as well; it is priced by team size, from $50 a month for up to 24 people with kudos, billed yearly. Both run in Slack and Microsoft Teams.
+How much does HeyTaco cost?
+Classic is $3 per user a month and Deluxe, which adds birthdays, anniversaries and gift cards, is $5. Taco Chats is a $1 add-on per participating person. There is a 30 day trial and no permanent free plan (checked 2026-12-22 on HeyTaco's pricing page).
+Is there a free HeyTaco alternative?
+Yes. Morgenruf kudos are free at any team size on the hosted instance, and the MIT code can run on your own servers.
+What are the main HeyTaco competitors?
+CultureBot, Bonusly and Donut Shoutouts sell recognition with rewards or gift cards. Morgenruf is the free option, with a daily allowance and leaderboards, and standups and coffee chats in the same app.
 Does Morgenruf do rewards or gift cards?
 No. Recognition here is a public message and a leaderboard. If you need a catalogue, HeyTaco or Bonusly is the right tool.
 Can we keep our taco?
 You can use any emoji in your workspace as the token, including a taco, though that is somebody else's brand. A maple leaf is the default joke here.
-What are the main HeyTaco competitors?
-For a rewards catalogue and gift cards, Bonusly is the usual comparison. For free peer recognition in Slack with a daily allowance and leaderboards, Morgenruf, which also runs standups and coffee chats in the same app.
-Is there a free HeyTaco alternative?
-Yes. Morgenruf kudos are free at any team size on the hosted instance, and the MIT code can run on your own servers. HeyTaco is priced per person per month.
 Can I import our recognition history?
 No importer today. Leaderboards start fresh, which some teams treat as a feature.
 

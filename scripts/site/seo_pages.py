@@ -70,7 +70,7 @@ def guide(prose, toc):
 GEEKBOT_ROWS = [
     ("Async standups by DM, one channel summary", "Yes", "yes", "Yes", "yes"),
     ("Per-person timezones", "Yes", "yes", "Yes", "yes"),
-    ("Polls and surveys", "No", "no", "Yes", "yes"),
+    ("Polls and surveys", "Polls and an anonymous weekly pulse", "yes", "Yes, unlimited on the free plan", "yes"),
     ("Microsoft Teams", "Planned", "no", "Yes", "yes"),
     ("Free plan", "Yes, any team size", "yes", "Up to 10 users", ""),
     ("Price above the free plan", "None", "yes", "$3 per user monthly, $2.50 billed annually", "no"),
@@ -84,9 +84,46 @@ GEEKBOT_ROWS = [
 
 
 def geekbot():
-    from compare_pages import table
+    from compare_pages import CHECKED_ALTS, alt_table, table
     geekbot_table = table(GEEKBOT_ROWS, "Geekbot")
-    prose = f'''<h2 id="what-you-are-actually-comparing">What you are actually comparing</h2>
+    alts = alt_table([
+        ("Morgenruf", "You want async standups with no per-seat fee at any size, coffee chats and "
+         "kudos in the same app, and the option to run it on your own servers.",
+         "Free, hosted or self-hosted"),
+        ("Geekbot's free plan", "You are 10 people or fewer. Unlimited standups, polls and surveys "
+         "cost nothing.", "$0 up to 10 users"),
+        ("DailyBot", "Your company also uses Microsoft Teams, Google Chat or Discord, or you want "
+         "forms and AI reports.", "Free for 10 members; then $3 or $6.50 per active user a month "
+         "($2.40 or $5 billed annually)"),
+        ("Standup &amp; Prosper", "You want a hosted Slack standup bot with a free plan that has no "
+         "team size cap.", "Forever free plan with unlimited standups and team members; paid "
+         "plans per standup user"),
+    ])
+    prose = f'''<h2 id="geekbot-alternatives">Geekbot alternatives at a glance</h2>
+<p>Short answer: if your team is past Geekbot's 10 user free plan and you would rather not pay per
+person for standups, Morgenruf runs the same async standups free at any size. If you need Microsoft
+Teams today, stay with Geekbot or look at DailyBot. Eleven tools are side by side in
+<a href="/compare/standup-bots/">the standup bot comparison</a>.</p>
+{alts}
+<p class="shot-cap" style="margin-top:12px">Checked {CHECKED_ALTS} on
+<a href="https://geekbot.com/pricing/" rel="nofollow">Geekbot pricing</a>,
+<a href="https://www.dailybot.com/pricing" rel="nofollow">DailyBot pricing</a> and the
+<a href="https://standup-and-prosper.com/" rel="nofollow">Standup &amp; Prosper home page</a>.</p>
+
+<h2 id="geekbot-pricing">Geekbot pricing today</h2>
+<p>From <a href="https://geekbot.com/pricing/">Geekbot's pricing page</a> on {CHECKED_ALTS}:</p>
+<ul>
+  <li><strong>Starter, free:</strong> teams of up to 10 users, with unlimited standups, reports,
+  polls and surveys.</li>
+  <li><strong>Basic:</strong> $3 per participant a month for standups, or $2.50 billed annually.
+  Polls and surveys are billed separately, $1 per respondent a month or $0.75 annually, and only
+  in months you run one. Adds Geekbot AI, anonymous reporting, API access and CSV exports.
+  There is a 30 day trial.</li>
+  <li><strong>Enterprise:</strong> by quote, with volume discounts and custom security
+  assessments.</li>
+</ul>
+
+<h2 id="what-you-are-actually-comparing">What you are actually comparing</h2>
 <p>Geekbot is a hosted async standup bot. It is mature, it works, and for a lot of teams the monthly
 per-person fee is the right trade for never thinking about a server. Morgenruf is the same job,
 plus coffee chats and recognition, for nothing per seat: free on the hosted instance CloudDrove runs,
@@ -103,11 +140,11 @@ on free plans and price.</p>
 
 <h2 id="morgenruf-and-geekbot-side-by-side">How do Morgenruf and Geekbot compare?</h2>
 {geekbot_table}
-<p class="shot-cap" style="margin-top:12px">Geekbot prices checked 2026-09-26 on
+<p class="shot-cap" style="margin-top:12px">Geekbot prices checked 2026-12-22 on
 <a href="https://geekbot.com/pricing/">Geekbot's pricing page</a>. If something here is out of date,
 please <a href="{REPO}/issues/new/choose">open an issue</a>.</p>
 
-<h2 id="where-geekbot-wins">Where Geekbot wins</h2>
+<h2 id="where-geekbot-wins">What Geekbot does well</h2>
 <ul>
   <li><strong>Nothing to run.</strong> No server, no database, no upgrade evenings. That is worth
   real money and this page is not going to pretend otherwise.</li>
@@ -120,6 +157,15 @@ please <a href="{REPO}/issues/new/choose">open an issue</a>.</p>
   <li><strong>Microsoft Teams.</strong> Geekbot runs there today; Teams support here is planned,
   not started.</li>
 </ul>
+<h2 id="where-geekbot-falls-short">Where Geekbot falls short</h2>
+<ul>
+  <li><strong>The bill grows with the team.</strong> Past 10 users every participant costs $2.50 to
+  $3 a month, and polls are charged per respondent on top.</li>
+  <li><strong>Hosted only.</strong> The source is closed and answers live in Geekbot's cloud, which
+  some regulated teams cannot accept.</li>
+  <li><strong>Standups and polls only.</strong> Coffee chats and recognition mean a second and third
+  tool.</li>
+</ul>
 <p>If you have no appetite for running anything, you do not have to: Add to Slack puts Morgenruf on
 the free hosted instance in about two minutes. Most of what follows is about the other route,
 <a href="/self-hosted-standup-bot/">two small containers and a Postgres of your own</a>.</p>
@@ -128,7 +174,7 @@ the free hosted instance in about two minutes. Most of what follows is about the
 <h3>The price does not scale with hiring</h3>
 <p>Per-seat pricing means the cost of asking your team three questions grows every time you hire.
 Geekbot is free for up to 10 users, then $3 per user per month, or $2.50 per user per month billed
-annually (prices checked 2026-09-26 on <a href="https://geekbot.com/pricing/">Geekbot's pricing
+annually (prices checked 2026-12-22 on <a href="https://geekbot.com/pricing/">Geekbot's pricing
 page</a>). A team of thirty pays $900 to $1,080 a year. On the Morgenruf hosted instance, thirty people and three hundred both cost nothing. Self-hosted, they cost
 the same: one small server and a database.</p>
 
@@ -161,7 +207,7 @@ deployment and one database, which is also what makes the
 {shot("/screenshots/standup-summary.jpg", "The standup summary in Slack: who is blocked at the top, then each person's answers", "One summary in the channel. Blockers go to the top.")}
 
 <h2 id="what-geekbot-costs">What does Geekbot cost for 10, 30 or 100 people?</h2>
-<p>Worked out from Geekbot's published prices on 2026-09-26, per year. Morgenruf's self-hosted figure
+<p>Worked out from Geekbot's published prices on 2026-12-22, per year. Morgenruf's self-hosted figure
 is the small server and Postgres it runs on, which does not move with headcount.</p>
 <div class="scroll-x"><table>
 <thead><tr><th>Team size</th><th>Geekbot, billed monthly</th><th>Geekbot, billed annually</th><th class="us">Morgenruf, hosted</th><th class="us">Morgenruf, self-hosted</th></tr></thead>
@@ -194,22 +240,34 @@ right. Nothing here has a contract to cancel.</p>
   <li>Watch a week of mornings side by side.</li>
   <li>Keep whatever Geekbot history you want, then switch Geekbot off.</li>
 </ol>'''
-    body = guide(prose, [("What you are comparing", "what-you-are-actually-comparing"),
+    body = guide(prose, [("Geekbot alternatives", "geekbot-alternatives"),
+                         ("Geekbot pricing", "geekbot-pricing"),
+                         ("What you are comparing", "what-you-are-actually-comparing"),
                          ("Side by side", "morgenruf-and-geekbot-side-by-side"),
-                         ("Where Geekbot wins", "where-geekbot-wins"),
+                         ("What Geekbot does well", "where-geekbot-wins"),
+                         ("Where Geekbot falls short", "where-geekbot-falls-short"),
                          ("Where this is different", "where-this-is-different"),
                          ("What decides it", "the-things-that-decide-it-in-practice"),
                          ("What Geekbot costs", "what-geekbot-costs"),
                          ("Spinach AI vs Geekbot", "spinach-ai-vs-geekbot"),
                          ("Moving across", "moving-across")])
     faq_html, faq_schema = faq([
+        ("What is the best Geekbot alternative?",
+         "For async standups in Slack without a per-seat fee, Morgenruf: free at any team size on "
+         "the hosted instance, MIT licensed to self-host, with coffee chats and kudos included. "
+         "DailyBot fits teams that also use Microsoft Teams, Google Chat or Discord. Under 10 "
+         "people, Geekbot's own free plan is hard to beat."),
+        ("Is there a free Geekbot alternative?",
+         "Yes. Morgenruf has no paid plan; the hosted instance is free at any size and the code is "
+         "MIT licensed. Standup &amp; Prosper also has a free plan with unlimited team members."),
         ("Is Morgenruf free compared with Geekbot?",
          "Yes, with no per-seat fee at all. The hosted instance is free. Self-hosted, you pay for the "
          "server and database you run it on, roughly $5 to $20 a month regardless of headcount."),
-        ("What does Geekbot cost?",
-         "Geekbot is free for up to 10 users, then $3 per user per month, or $2.50 per user per month "
-         "billed annually (checked 2026-09-26 on Geekbot's pricing page). Morgenruf has no per-seat "
-         "fee at any team size."),
+        ("What is Geekbot's pricing?",
+         "Geekbot is free for up to 10 users, then $3 per participant per month, or $2.50 billed "
+         "annually. Polls and surveys on the paid plan are $1 per respondent a month, or $0.75 "
+         "annually (checked 2026-12-22 on Geekbot's pricing page). Morgenruf has no per-seat fee at "
+         "any team size."),
         ("Is Spinach AI a Geekbot alternative?",
          "Not quite. Spinach AI is an AI meeting notetaker that records and summarises calls. Geekbot "
          "and Morgenruf run the standup without a call, as questions by Slack DM and one channel "
@@ -229,18 +287,18 @@ right. Nothing here has a contract to cancel.</p>
   <span class="eyebrow">Questions</span><h2>Morgenruf and Geekbot</h2>
   <div style="margin-top:24px">{faq_html}</div></div></section>'''
     return page(path="/geekbot-alternative/",
-                title="Geekbot alternative: free async Slack standups at any size",
-                description="Geekbot is $3 per user a month after 10 users (checked 2026-09-26). "
-                            "Morgenruf runs the same async Slack standups free, hosted or on your servers.",
-                h1="A free, open-source Geekbot alternative for Slack",
+                title="Geekbot alternative: free Slack standups, any size",
+                description="Geekbot alternatives compared, with current Geekbot pricing: free to 10 "
+                            "users, then $3 a month each. Morgenruf runs async Slack standups free.",
+                h1="Geekbot alternatives, including a free open-source one",
                 lede="The same morning questions and channel summary, free on the hosted instance or "
                      "on your own servers, with coffee chats and kudos included rather than sold "
                      "separately.",
                 body=body, schema=[faq_schema],
                 hero=shot("/screenshots/today.jpg", "The Today page: this morning's answers with each person's mood, one marked blocked, and who is still to answer", "Your morning, on one screen.", lazy=False),
                 trail=[("Home", "/"), ("Compare", "/compare/"), ("vs Geekbot", None)],
-                og="geekbot-alternative",
-        define='Morgenruf is a free, open-source (MIT) Geekbot alternative for Slack. Like Geekbot, it sends each person standup questions by DM and posts one summary to a channel. Unlike Geekbot (free up to 10 users, then $3 per user per month, checked 2026-09-26), it has no per-seat fee at any size, can run on your own servers, and adds coffee chats and kudos.')
+                og="geekbot-alternative", reviewed=CHECKED_ALTS,
+        define='Morgenruf is a free, open-source (MIT) Geekbot alternative for Slack. Like Geekbot, it sends each person standup questions by DM and posts one summary to a channel. Unlike Geekbot (free up to 10 users, then $3 per user per month, checked 2026-12-22), it has no per-seat fee at any size, can run on your own servers, and adds coffee chats and kudos.')
 
 
 SP_ROWS = [
