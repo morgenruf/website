@@ -186,6 +186,12 @@ CTA = {
         "Morgenruf is a free Slack standup bot with no paid tier and no seat limit, and it works on the free Slack plan:",
     "slack-workflow-automation-guide":
         "Morgenruf runs standups, coffee chats and kudos in Slack, works on the free Slack plan and has no per-seat pricing:",
+    "slack-standup-bots":
+        "Morgenruf is a free, open-source Slack standup bot that collects updates by DM and posts one summary to a channel, with no per-seat pricing:",
+    "why-daily-standups-fail":
+        "Morgenruf runs written standups in Slack and calls out blockers in the channel summary, free and open source:",
+    "self-hosted-vs-saas":
+        "You can use Morgenruf on the free hosted instance or self-host it with Docker Compose or Helm and keep the data in your own Postgres:",
 }
 
 
@@ -194,6 +200,38 @@ CTA = {
 # the post's modified date (None keeps it, for link-only edits). An old string the body no longer has is skipped
 # with a warning.
 EDITS = {
+    "slack-standup-bots": ("2026-12-16", [
+        ("Teams still need planning, design reviews, retrospectives, and hard conversations.",
+         "Teams still need planning sessions and retrospectives, and some hard conversations belong on a call."),
+        ("That is not a substitute for judgment. It is a better starting point than trying to remember what was said on a call three days ago.",
+         "Someone still has to read that record with judgment, but it beats trying to remember what was said on a call three days ago."),
+        ("The summary should be brief, readable, and actionable.",
+         "Keep the summary short and easy to scan."),
+        ("A leadership group may need risks, commitments, and requests for input.",
+         "A leadership group may want risks and commitments, with room to ask for input."),
+        ("A blocker needs an owner, not just an icon",
+         "Give each blocker an owner"),
+        ("They may be careful, frequent, and completely unhelpful.",
+         "Those updates can arrive on time and still say little that helps the team."),
+        ("The bot should reduce routine meetings, not force serious work into fragments of text.",
+         "The bot is there to cut routine meetings. Serious work still deserves a real conversation."),
+    ]),
+    "why-daily-standups-fail": ("2026-12-16", [
+        ("make changes, plans, and blockers visible early enough for the team to act.",
+         "make blockers and plan changes visible early enough for the team to act."),
+        ("The point is not to create another dashboard for people to remember. It is to put structured status where the team already coordinates.",
+         "That keeps structured status where the team already coordinates, without another dashboard for people to remember."),
+        ("Managers should also watch for recurring blockers, not just the loudest one on a given day.",
+         "Managers should also look for blockers that come back again and again, even when a louder one takes over the day."),
+        ("Ask what changed and what needs help, not whether someone was productive enough.",
+         "Ask what changed and what needs help, and leave out any question about whether someone was productive enough."),
+        ("Research, incident response, design exploration, mentoring, and prevention work often produce fewer neat daily completions than ticket-based delivery.",
+         "Research and incident response often produce fewer neat daily completions than ticket-based delivery, and so do mentoring and design work."),
+        ("If the answer is no, the team has a reporting ritual, not a coordination ritual.",
+         "If the answer is no, the standup has become a report for managers and no longer helps the team coordinate."),
+        ("Make the ritual smaller, written, and useful enough that a blocker can get help before tomorrow's meeting.",
+         "Make the ritual smaller and move it into writing, so a blocker can get help before tomorrow's meeting."),
+    ]),
     "cross-team-employee-introductions": ("2026-12-03", [
         ("The goal is not to make coworkers become friends on command. It is to make the organization easier to navigate.",
          "Nobody can make coworkers friends on command, and an introduction program should not try. Its job is to help people find their way around the organization."),
