@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Changelog: every Morgenruf release, currently 1.9.44</title>
+<title>Changelog: every Morgenruf release, currently 1.9.46</title>
 <meta name="description" content="Every Morgenruf release and what changed in it: new modules, fixes and the occasional removal, generated straight from the repository's own changelog file."/>
 <meta name="robots" content="index, follow"/>
 <link rel="canonical" href="https://morgenruf.dev/changelog/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:url" content="https://morgenruf.dev/changelog/"/>
-<meta property="og:title" content="Changelog: every Morgenruf release, currently 1.9.44"/>
+<meta property="og:title" content="Changelog: every Morgenruf release, currently 1.9.46"/>
 <meta property="og:description" content="Every Morgenruf release and what changed in it: new modules, fixes and the occasional removal, generated straight from the repository's own changelog file."/>
 <meta property="og:image" content="https://morgenruf.dev/og-image.png?v=bf05fd1f1a"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<meta name="twitter:title" content="Changelog: every Morgenruf release, currently 1.9.44"/>
+<meta name="twitter:title" content="Changelog: every Morgenruf release, currently 1.9.46"/>
 <meta name="twitter:description" content="Every Morgenruf release and what changed in it: new modules, fixes and the occasional removal, generated straight from the repository's own changelog file."/>
 <meta name="twitter:image" content="https://morgenruf.dev/og-image.png?v=bf05fd1f1a"/>
 <meta name="theme-color" content="#12131f"/>
@@ -61,13 +61,27 @@
 <header class="page-head"><div class="wrap">
   <h1>Changelog</h1>
   <p class="lede">Every release, what changed in it, and why. Currently on
-  <strong>1.9.44</strong>, with 74 releases documented.</p>
+  <strong>1.9.46</strong>, with 76 releases documented.</p>
 </div></header>
 <section class="section"><div class="wrap">
   <div class="note" style="margin-bottom:34px"><p>Every release is tagged, published with notes, and
   built from the same commit that is on <a href="https://github.com/morgenruf/morgenruf">GitHub</a>. Docker images carry the
   revision they were built from, so you can check what you are running matches what you read here.</p></div>
   <article class="release">
+  <div class="release-meta">
+    <h2 id="v1.9.46">1.9.46</h2>
+    <time datetime="2026-12-22">2026-12-22</time>
+    <a href="https://github.com/morgenruf/morgenruf/releases/tag/v1.9.46">Release notes ↗</a>
+  </div>
+  <div class="release-body"><h3 id="v1.9.46-changed">Changed</h3><ul><li>sentry-sdk 3.0.2. The Sentry init keeps the 2.x behaviour: breadcrumbs from WARNING, events from ERROR, no Sentry logs, and the documented equivalent of <code>send_default_pii=False</code>, plus a denylist so stack frame variables named like tokens, secrets or keys are not sent. Only matters when <code>SENTRY_DSN</code> is set.</li><li>cryptography 51.0.1, httpx 0.29, slack-bolt 1.31.2, slack-sdk 3.52.0, prometheus-client 0.27.0, posthog 8.17.7, resend 2.58.0, redis 8.2.1, pyyaml 6.0.5.</li><li>Frontend: motion 15, @testing-library/jest-dom 8, and minor and patch updates to 18 packages. github/codeql-action 4.39.7.</li></ul></div>
+</article><article class="release">
+  <div class="release-meta">
+    <h2 id="v1.9.45">1.9.45</h2>
+    <time datetime="2026-12-22">2026-12-22</time>
+    <a href="https://github.com/morgenruf/morgenruf/releases/tag/v1.9.45">Release notes ↗</a>
+  </div>
+  <div class="release-body"><h3 id="v1.9.45-added">Added</h3><ul><li>Local standup times (#333). A standup set to local time asks each person at its time in their own timezone, with one report for the whole team in a reference timezone. Reminders, the weekend reminder and nudges follow each person's clock, and answers are filed under each person's own date. The editor prefills the westernmost participant's timezone as the reference and warns when the report would post before someone has been asked. Migration 075 adds <code>standup_schedules.time_mode</code>, default <code>fixed</code>.</li></ul></div>
+</article><article class="release">
   <div class="release-meta">
     <h2 id="v1.9.44">1.9.44</h2>
     <time datetime="2026-12-16">2026-12-16</time>

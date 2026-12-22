@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/async-standups-slack-free/</loc>
@@ -22,15 +22,15 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/automated-slack-standup-summaries/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/best-blocker-tracking-tools/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/best-remote-team-rituals/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/can-slack-replace-status-meetings/</loc>
@@ -62,11 +62,11 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/page/2/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/page/3/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/random-coffee-chat-pairing/</loc>
@@ -82,19 +82,23 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/self-hosted-vs-saas/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/slack-coffee-chat-apps/</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://morgenruf.dev/blog/slack-engagement-tools/</loc>
+    <lastmod>2026-12-22</lastmod>
+  </url>
+  <url>
     <loc>https://morgenruf.dev/blog/slack-standup-bots/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/slack-workflow-automation-guide/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/standup-questions/</loc>
@@ -102,7 +106,7 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/standup-software-replaces-status-call/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/time-zone-friendly-team-check-ins/</loc>
@@ -110,7 +114,7 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/why-daily-standups-fail/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/why-i-built-morgenruf/</loc>
@@ -126,7 +130,7 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/changelog/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/coffee-chats/</loc>
@@ -154,7 +158,7 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/heytaco-alternative/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/insights/</loc>
@@ -166,7 +170,7 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/open-source-standup-bot/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/privacy/</loc>
@@ -174,7 +178,7 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/self-hosted-standup-bot/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/setup/</loc>

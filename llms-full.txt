@@ -1,6 +1,6 @@
 # Morgenruf: the full text of the main pages
 
-Generated from the site on each build. Current version 1.9.44, released 2026-12-16. Built by Anmol Nagpal, sponsored by CloudDrove. Summary and index: https://morgenruf.dev/llms.txt
+Generated from the site on each build. Current version 1.9.46, released 2026-12-22. Built by Anmol Nagpal, sponsored by CloudDrove. Summary and index: https://morgenruf.dev/llms.txt
 
 ## Async standups in Slack, free or self-hosted
 https://morgenruf.dev/standups/
@@ -595,6 +595,17 @@ Checked against HeyTaco's public pages in September 2026.
 The honest version
 HeyTaco is the best-known recognition bot for a reason: the taco is a genuinely good piece of product design, the gamification is thought through, and the rewards side is a real programme rather than a leaderboard.
 Where they win. If you want a rewards catalogue, gift cards, or a recognition programme with a budget attached, HeyTaco does that and Morgenruf does not. Do not switch and then discover it.
+HeyTaco vs CultureBot
+HeyTaco and CultureBot both sell peer recognition. HeyTaco is built around one habit: everyone gets 5 tacos a day to give. CultureBot is a wider kit with celebrations, shoutouts tied to your company values, pulse surveys, intros, games and onboarding. Both run in Slack and Microsoft Teams.
+HeyTacoCultureBotMorgenruf
+Recognition5 tacos per person a dayShoutouts tied to company valuesA daily allowance in any emoji
+Rewards and gift cardsTaco Shop; gift cards on DeluxePeer rewards and gift cards from StandardNone
+Birthdays and anniversariesDeluxe planEvery planYes, off until an admin turns it on
+SurveysNoPro planAnonymous weekly pulse and eNPS
+Async standupsNoNot listedYes
+PriceClassic $3 per user a month, Deluxe $5By team size: celebrations free up to 24 people, kudos from $50 a month for up to 24 people, billed yearlyFree, no seat limit
+Sources: HeyTaco pricing, how HeyTaco works, CultureBot pricing and the CultureBot Slack listing, checked December 22, 2026. The Morgenruf changelog describes its pulse.
+If tacos and a rewards shop are the whole plan, HeyTaco is the simpler of the two. If you want onboarding journeys and in-Slack games and are happy to pay by team size, look at CultureBot. Morgenruf covers kudos and celebrations for free, runs async standups and pairs people for coffee chats. It also runs an anonymous weekly pulse. It has no rewards or games, and no Microsoft Teams app.
 Where this is different
 Recognition is one of three things it does
 Standups, coffee chats and the Slack kudos bot in one app, one database, one deployment. Teams rarely want only one of the three, and three subscriptions is how most of them end up.
@@ -800,7 +811,7 @@ Add to Slack Self-host in about 20 minutes
 Add to Slack installs Morgenruf on the free hosted instance CloudDrove runs. Self-hosting is the same MIT code.
 Morgenruf is an open-source Slack standup bot under the MIT licence: one public repository, no open-core split and no paid tier. It asks standup questions by DM and posts one summary, and also runs coffee chats and kudos. Use the free hosted instance, or run the same code yourself.
 Last reviewed September 26, 2026
-MIT licence · latest release 1.9.44, 2026-12-16 · Helm chart · every release
+MIT licence · latest release 1.9.46, 2026-12-22 · Helm chart · every release
 git clone https://github.com/morgenruf/morgenruf.git cd morgenruf/app && cp .env.example .env # add your Slack app values docker compose up -d
 View on GitHub
 What the licence actually says
@@ -846,7 +857,7 @@ Add to Slack Self-host in about 20 minutes
 Add to Slack installs Morgenruf on the free hosted instance CloudDrove runs. Self-hosting is the same MIT code.
 Morgenruf is a self-hostable Slack standup bot: a backend, a small frontend and a Postgres database, deployed with Docker Compose or Helm, with every answer stored in a database you control. It is MIT licensed and free, and the same code also runs as a free hosted instance for teams that would rather not run it.
 Last reviewed September 26, 2026
-MIT licence · latest release 1.9.44, 2026-12-16 · Helm chart · every release
+MIT licence · latest release 1.9.46, 2026-12-22 · Helm chart · every release
 git clone https://github.com/morgenruf/morgenruf.git cd morgenruf/app && cp .env.example .env # add your Slack app values docker compose up -d
 View on GitHub
 Why teams self-host a standup bot
