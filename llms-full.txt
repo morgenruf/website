@@ -1,6 +1,6 @@
 # Morgenruf: the full text of the main pages
 
-Generated from the site on each build. Current version 1.9.48, released 2026-12-22. Built by Anmol Nagpal, sponsored by CloudDrove. Summary and index: https://morgenruf.dev/llms.txt
+Generated from the site on each build. Current version 1.9.49, released 2026-12-24. Built by Anmol Nagpal, sponsored by CloudDrove. Summary and index: https://morgenruf.dev/llms.txt
 
 ## Async standups in Slack, free or self-hosted
 https://morgenruf.dev/standups/
@@ -888,7 +888,7 @@ Add to Slack Self-host in about 20 minutes
 Add to Slack installs Morgenruf on the free hosted instance CloudDrove runs. Self-hosting is the same MIT code.
 Morgenruf is an open-source Slack standup bot under the MIT licence: one public repository, no open-core split and no paid tier. It asks standup questions by DM and posts one summary, and also runs coffee chats and kudos. Use the free hosted instance, or run the same code yourself.
 Last reviewed September 26, 2026
-MIT licence · latest release 1.9.48, 2026-12-22 · Helm chart · every release
+MIT licence · latest release 1.9.49, 2026-12-24 · Helm chart · every release
 git clone https://github.com/morgenruf/morgenruf.git cd morgenruf/app && cp .env.example .env # add your Slack app values docker compose up -d
 View on GitHub
 What the licence actually says
@@ -934,7 +934,7 @@ Add to Slack Self-host in about 20 minutes
 Add to Slack installs Morgenruf on the free hosted instance CloudDrove runs. Self-hosting is the same MIT code.
 Morgenruf is a self-hostable Slack standup bot: a backend, a small frontend and a Postgres database, deployed with Docker Compose or Helm, with every answer stored in a database you control. It is MIT licensed and free, and the same code also runs as a free hosted instance for teams that would rather not run it.
 Last reviewed September 26, 2026
-MIT licence · latest release 1.9.48, 2026-12-22 · Helm chart · every release
+MIT licence · latest release 1.9.49, 2026-12-24 · Helm chart · every release
 git clone https://github.com/morgenruf/morgenruf.git cd morgenruf/app && cp .env.example .env # add your Slack app values docker compose up -d
 View on GitHub
 Why teams self-host a standup bot
@@ -991,7 +991,7 @@ An App Home tab with your standups, your streak, your remaining kudos, and butto
 Group introductions for coffee chats, with the time vote in the message.
 The post on automated Slack standup summaries covers how to lay out the daily channel post for a fast read and what should happen once someone reports a blocker.
 The scopes it asks for
-Standups need to read channel membership, write messages, and open DMs. Coffee chats add three scopes for group DMs and timezones. Kudos needs emoji read access to use your own token. There is no scope for reading channel history, because it never does. Every scope, with the reason.
+Standups need to read channel membership, write messages, and open DMs. Coffee chats add three scopes for group DMs and timezones. Kudos needs emoji read access to use your own token. To count a kudos typed or reacted in a channel, it receives messages and reactions in channels you invite it to, and discards everything that is not a kudos. Every scope, with the reason.
 The settings page previews the Slack message it will produce, as you edit it.
 What it is not
 Not a meeting recorder or a transcript bot.
@@ -1158,9 +1158,12 @@ users:read.email: the address a digest email is sent to.
 users.profile:read: working hours, for suggesting a coffee chat time both people can make.
 mpim:write, mpim:history: the group DM a coffee chat introduction happens in, and following it so a pair who are already talking is not nudged. Only coffee chats use them.
 emoji:read: so kudos can use a custom token from your workspace.
-reactions:write: the 🎉 under each celebration post. A workspace that has not granted it still gets the posts, without the reaction.
+reactions:write: the 🎉 under each celebration post, and the check mark on a channel message that gave a kudos. A workspace that has not granted it still gets the posts and the kudos, without the reaction.
+reactions:read: so reacting to a message with the kudos emoji gives its author a kudos.
+channels:history, groups:history: so a kudos typed in a channel the bot is in counts. Nothing else in the channel is stored.
+mpim:read: Slack requires it to tell the app when someone joins a channel the bot is in.
 commands: the slash commands.
-There is no scope for reading channel history, because the app never does.
+The two history scopes deliver messages only from channels the bot has been invited to. A message that is not a kudos is discarded and never stored.
 If you installed before coffee chats existed, your workspace will not have granted the three mpim scopes. Coffee chats stay dark until you reinstall, rather than failing at runtime, and the dashboard tells you which scopes are missing.
 5. Install and invite
 Open your app URL, authorise, and you are the first admin. Then invite the bot to the channel the summary posts in, and to any channel you want coffee chats to pair from. The bot has to be in the channel before a standup can post there:
@@ -1184,6 +1187,6 @@ mpim:write and mpim:history, to open and follow the group DM an introduction liv
 Can I restrict it to one channel?
 Yes. The bot only acts in channels it has been invited to, and each standup names its own channel. Nothing happens anywhere it has not been asked.
 Does it read our messages?
-No. It reads replies to its own DMs and the membership of channels you point it at. It has no scope to read channel history.
+Only in channels you invite it to, and only to spot a kudos: a message that mentions a teammate and carries your kudos emoji, or that emoji as a reaction. Anything else in the channel is discarded and never stored. It also reads replies to its own DMs, which is how standup answers arrive.
 Who becomes the admin?
 Whoever installs the app. That person can promote others, hand out per-feature grants, and always counts as an admin even if their member row is removed, so a workspace cannot lock itself out.

@@ -6,7 +6,7 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/async-standups-slack-free/</loc>
@@ -61,12 +61,20 @@
     <lastmod>2026-12-08</lastmod>
   </url>
   <url>
+    <loc>https://morgenruf.dev/blog/manager-guide-asynchronous-reporting/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
     <loc>https://morgenruf.dev/blog/page/2/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/page/3/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://morgenruf.dev/blog/page/4/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/blog/random-coffee-chat-pairing/</loc>
@@ -130,7 +138,7 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/changelog/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/coffee-chats/</loc>
@@ -170,15 +178,15 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/open-source-standup-bot/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/privacy/</loc>
-    <lastmod>2026-11-24</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/self-hosted-standup-bot/</loc>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/setup/</loc>
@@ -194,11 +202,11 @@
   </url>
   <url>
     <loc>https://morgenruf.dev/setup/slack-app/</loc>
-    <lastmod>2026-10-11</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/slack-standup-bot/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://morgenruf.dev/standup-prosper-alternative/</loc>
