@@ -61,7 +61,7 @@
   <h1>Privacy</h1>
   <p class="lede">This covers the free hosted instance and this website. If you self-host Morgenruf, you are the data controller and this policy does not apply to your deployment.</p>
 </div></header>
-<section class="section"><div class="wrap"><div class="prose"><p>Effective date: April 5, 2026 · Last updated: November 24, 2026</p>
+<section class="section"><div class="wrap"><div class="prose"><p>Effective date: April 5, 2026 · Last updated: December 24, 2026</p>
 
   <p>The hosted Morgenruf Slack app and the website at morgenruf.dev are operated by Anmol Nagpal ("we", "our", "us"). This policy explains what personal data we collect, why, how we protect it, and your rights.</p>
 
@@ -80,7 +80,7 @@
       <tr><td>User timezones</td><td>Slack API</td><td>Schedule standups correctly</td></tr>
       <tr><td>Standup responses (text)</td><td>Users via bot DM</td><td>Core functionality</td></tr>
       <tr><td>Standup configuration</td><td>Admin via dashboard</td><td>Core functionality</td></tr>
-      <tr><td>Kudos messages</td><td>Users via Slack</td><td>Kudos/recognition feature</td></tr>
+      <tr><td>Kudos: who gave it, who received it, and the reason. The reason is the text of the kudos, or a link to the message when the kudos was given with an emoji reaction</td><td>Users via Slack: a command, the Give kudos form, a direct message, a channel message or an emoji reaction</td><td>Kudos/recognition feature</td></tr>
       <tr><td>Mood ratings (optional)</td><td>Users via bot DM</td><td>Mood analytics</td></tr>
       <tr><td>Polls: question, options, the channel and who started it; votes</td><td>Users via Slack</td><td>Polls feature</td></tr>
       <tr><td>Pulse check-in counts (how many people picked each value), and while a check-in is open, who has answered (not what)</td><td>Users via bot DM</td><td>Pulse feature, if a workspace admin turns it on</td></tr>
@@ -91,7 +91,7 @@
       <tr><td>Sign-in link identifiers</td><td>Dashboard sign-in</td><td>Making each sign-in link work only once. Deleted after an hour</td></tr>
     </tbody>
   </table>
-  <p>We do <strong>not</strong> read Slack channel messages. The only messages Morgenruf receives are direct messages sent to the Morgenruf bot, and the only other conversations it looks at are the coffee chat group messages it opens itself (see "Data we receive but do not use" below). We do <strong>not</strong> collect payment information.</p>
+  <p>Morgenruf receives direct messages sent to the bot, and messages and emoji reactions in channels it has been invited to. It looks at channel messages for one reason: to spot a kudos, meaning a message that mentions a teammate and carries your workspace's kudos emoji. That kudos is stored with its reason. Every other channel message is discarded as it arrives, and never stored or shared. Morgenruf does not receive messages from channels it has not been invited to, and does not read channel history. It also checks the coffee chat group messages it opens itself (see "Data we receive but do not use" below). We do <strong>not</strong> collect payment information.</p>
 
   <h3>Email addresses</h3>
   <p>Morgenruf asks Slack for the users:read.email permission, so Slack gives it the email address on each member's Slack profile, including the person who installed the app. These addresses are stored with the member record.</p>
@@ -106,7 +106,8 @@
   <p>Slack sends Morgenruf some data it has no use for. It is discarded, not stored:</p>
   <ul>
     <li><strong>Direct messages to the bot</strong> that are not a command (such as <code>help</code> or <code>kudos @name</code>) or an answer to a standup the bot asked are ignored and not stored. So are the events Slack sends for the bot's own messages and for edits and deletions.</li>
-    <li><strong>@-mentions of the bot</strong> in a channel: Slack delivers the message text, and Morgenruf replies with a fixed pointer to its help. The text is not read, used or stored.</li>
+    <li><strong>@-mentions of the bot</strong> in a channel: Slack delivers the message text, and Morgenruf replies with a fixed pointer to its help. Unless the message is also a kudos, the text is not used or stored.</li>
+    <li><strong>Other channel messages and reactions</strong> in channels the bot is in: each one is checked for the kudos emoji. If it is not a kudos, it is discarded and nothing is stored.</li>
     <li><strong>Coffee chat group messages</strong>: to avoid nudging a pair who are already talking, Morgenruf checks whether anybody has written in the group message it opened for them. It looks only at whether a message exists. What was said is not read or stored.</li>
     <li><strong>Slack profiles</strong>: when Slack returns a member's profile, Morgenruf keeps the name, display name, email address, timezone and profile photo link. The rest (such as phone number and status) is dropped. The one exception is the install notice described above, which includes the installer's job title.</li>
     <li><strong>Channel joins</strong>: when someone joins a channel the bot is in, Morgenruf records them as a member (name, email address and timezone, as above) and sends a welcome DM only if that channel runs a standup, a coffee chat or celebrations. Nothing else about the channel is kept.</li>
