@@ -421,8 +421,10 @@ SLACK_FAQ = [
      "Yes. The bot only acts in channels it has been invited to, and each standup names its own "
      "channel. Nothing happens anywhere it has not been asked."),
     ("Does it read our messages?",
-     "No. It reads replies to its own DMs and the membership of channels you point it at. It has no "
-     "scope to read channel history."),
+     "Only in channels you invite it to, and only to spot a kudos: a message that mentions a "
+     "teammate and carries your kudos emoji, or that emoji as a reaction. Anything else in the "
+     "channel is discarded and never stored. It also reads replies to its own DMs, which is how "
+     "standup answers arrive."),
     ("Who becomes the admin?",
      "Whoever installs the app. That person can promote others, hand out per-feature grants, and "
      "always counts as an admin even if their member row is removed, so a workspace cannot lock "
@@ -472,10 +474,18 @@ it every event is rejected.</p>
   <li><code>emoji:read</code>: so <a href="/kudos/">kudos</a> can use a custom token from your
   workspace.</li>
   <li><code>reactions:write</code>: the 🎉 under each <a href="/celebrations/">celebration</a>
-  post. A workspace that has not granted it still gets the posts, without the reaction.</li>
+  post, and the check mark on a channel message that gave a kudos. A workspace that has not granted it
+  still gets the posts and the kudos, without the reaction.</li>
+  <li><code>reactions:read</code>: so reacting to a message with the kudos emoji gives its author a
+  <a href="/kudos/">kudos</a>.</li>
+  <li><code>channels:history</code>, <code>groups:history</code>: so a kudos typed in a channel the
+  bot is in counts. Nothing else in the channel is stored.</li>
+  <li><code>mpim:read</code>: Slack requires it to tell the app when someone joins a channel the bot
+  is in.</li>
   <li><code>commands</code>: the slash commands.</li>
 </ul>
-<p>There is no scope for reading channel history, because the app never does.</p>
+<p>The two history scopes deliver messages only from channels the bot has been invited to. A message
+that is not a kudos is discarded and never stored.</p>
 
 <div class="note"><p><strong>If you installed before coffee chats existed</strong>, your workspace
 will not have granted the three mpim scopes. Coffee chats stay dark until you reinstall, rather than

@@ -637,8 +637,9 @@ covers how to lay out the daily channel post for a fast read and what should hap
 
 <h2 id="the-scopes-it-asks-for">The scopes it asks for</h2>
 <p>Standups need to read channel membership, write messages, and open DMs. Coffee chats add three
-scopes for group DMs and timezones. Kudos needs emoji read access to use your own token. There is no
-scope for reading channel history, because it never does.
+scopes for group DMs and timezones. Kudos needs emoji read access to use your own token. To count
+a kudos typed or reacted in a channel, it receives messages and reactions in channels you invite it
+to, and discards everything that is not a kudos.
 <a href="/setup/slack-app/">Every scope, with the reason</a>.</p>
 
 {shot("/screenshots/coffee-chat-intro.jpg", "The coffee chat introduction in Slack: who was matched, a starter question, and hours that suit both timezones", "The settings page previews the Slack message it will produce, as you edit it.")}
