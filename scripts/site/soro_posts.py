@@ -192,6 +192,8 @@ CTA = {
         "Morgenruf runs written standups in Slack and calls out blockers in the channel summary, free and open source:",
     "self-hosted-vs-saas":
         "You can use Morgenruf on the free hosted instance or self-host it with Docker Compose or Helm and keep the data in your own Postgres:",
+    "build-asynchronous-update-habit":
+        "Morgenruf sends standup questions by Slack DM at each person's local time and posts one channel summary with blockers called out, free and open source:",
 }
 
 
@@ -200,6 +202,32 @@ CTA = {
 # the post's modified date (None keeps it, for link-only edits). An old string the body no longer has is skipped
 # with a warning.
 EDITS = {
+    "build-asynchronous-update-habit": ("2026-12-27", [
+        ("saying what changed. That is not coordination. It is a calendar tax. To build asynchronous update habit that lasts, replace",
+         "saying what changed. Each of them gives up a meeting slot to share less than a minute of news. To make the change stick, replace"),
+        ("The goal is not to make everyone write more. It is to give the team a dependable signal:",
+         "Written updates give the team a dependable signal without asking anyone to write more than they need to:"),
+        ("The distinction matters because blockers need an owner, a response, or a decision.",
+         "A blocker needs an owner who answers it or makes the decision."),
+        ("The quickest way to kill an asynchronous update habit is",
+         "The quickest way to kill the routine is"),
+        ("Look for patterns, not just individual problems.",
+         "Look past single problems for the ones that repeat."),
+        ("Written updates are coordination data, not a surveillance project.",
+         "Written updates exist to coordinate work, and using them to watch people teaches the team to hide bad news."),
+        ("The first week measures setup friction, not value.",
+         "The first week mostly shows setup friction, so judge the value later."),
+        ("A status ritual earns participation through usefulness, not policy language.",
+         "People keep answering a status ritual when it helps them get work done."),
+        ("That separation matters. A team should be able to adopt",
+         "So a team can adopt"),
+        ("Start with the open decision or unresolved blocker, not a round of verbal status reports. End with the decision, owner, and next step, then let",
+         "Start with the open decision or unresolved blocker and skip the round of verbal status reports. End by recording the decision and who owns the next step, then let"),
+        ("That boundary is what makes the habit durable. Without it, teams add written reporting on top of the same meeting load. With it,",
+         "Without a limit on meetings, teams add written reporting on top of the same meeting load. With one,"),
+        ("A useful asynchronous update habit should feel almost boring: the prompt arrives, people answer honestly, blockers get attention, and the summary prevents a meeting that nobody needed. Boring is good. It means the team has made coordination routine enough to spend its live time on work that requires actual conversation.",
+         "Once the routine settles, the prompt arrives, people answer honestly, blockers get attention, and the summary replaces a meeting nobody needed. The team's live time then goes to work that needs a real conversation."),
+    ]),
     "slack-standup-bots": ("2026-12-16", [
         ("Teams still need planning, design reviews, retrospectives, and hard conversations.",
          "Teams still need planning sessions and retrospectives, and some hard conversations belong on a call."),
@@ -307,6 +335,13 @@ EDITS = {
 }
 
 
+# Excerpt rewrites (the excerpt is the lede and the meta description).
+EXCERPTS = {
+    "build-asynchronous-update-habit":
+        "Build an asynchronous update habit with no extra meeting: clear prompts, visible blockers and a cadence your team can keep across time zones.",
+}
+
+
 def edited(post):
     """The post with its wording edits applied and its modified date moved
     to the edit date."""
@@ -318,7 +353,8 @@ def edited(post):
         else:
             print(f"{'soro edit skipped':38s} {post['slug']}: {old[:40]}")
     modified = max(post["modified"], date) if date else post["modified"]
-    return {**post, "body": body, "modified": modified}
+    excerpt = EXCERPTS.get(post["slug"], post["excerpt"])
+    return {**post, "body": body, "excerpt": excerpt, "modified": modified}
 
 
 def cta(slug):

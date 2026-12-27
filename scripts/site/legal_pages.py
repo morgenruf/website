@@ -173,7 +173,7 @@ def _all_posts():
                       "date": post["datePublished"][:10], "author": post["author"]["name"]})
     author = soro_posts._people()[0]["name"]
     for p in soro_posts.load():
-        posts.append({"href": f"/blog/{p['slug']}/", "title": p["title"], "blurb": p["excerpt"],
+        posts.append({"href": f"/blog/{p['slug']}/", "title": p["title"], "blurb": soro_posts.EXCERPTS.get(p["slug"], p["excerpt"]),
                       "image": p["image"], "date": p["published"], "author": author})
     # Stable sort: posts sharing a day keep the order they are listed in.
     return sorted(posts, key=lambda p: p["date"], reverse=True)
