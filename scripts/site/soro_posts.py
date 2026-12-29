@@ -254,7 +254,7 @@ EDITS = {
          "<p>Before you build anything, ask which recurring messages and meetings still earn their place, and which exist because nobody has rebuilt them. Aim for a few dependable routines that collect the right signal, reach the right people, and stop demanding everyone be online at once.</p>"),
         ("<h2>Build async status updates people will answer</h2>",
          "<h2>How to build a workflow in Slack</h2>\n"
-         "<p>Slack's help center describes a workflow in four parts: a trigger that starts it, steps that do the work, variables that carry information from one step to the next, and buttons that pause the workflow until someone clicks. To build one from scratch:</p>\n"
+         "<p>Slack's help center describes a workflow in five parts: a trigger that starts it, steps that do the work, variables that carry information from one step to the next, buttons that pause the workflow until someone clicks, and a workflow manager, a member with permission to edit, unpublish, and delete the workflow. To build one from scratch:</p>\n"
          "<ol>\n"
          "<li>Open Workflow Builder. On desktop, click Agents &amp; tools in the sidebar, then New under Workflows, then Build Workflow. Some workspaces show a Tools or Automations tab instead.</li>\n"
          "<li>Choose the event that starts the workflow (the table below lists them).</li>\n"
@@ -268,7 +268,7 @@ EDITS = {
          "<tr><td>From a webhook</td><td>An event in an external service, such as a new incident.</td></tr>\n"
          "<tr><td>On a schedule</td><td>A recurring reminder or a weekly report prompt.</td></tr>\n"
          "<tr><td>When a list item is updated</td><td>A handoff when the status field of a list item changes.</td></tr>\n"
-         "<tr><td>When a message is posted</td><td>A message in a channel that contains a keyword you specify.</td></tr>\n"
+         "<tr><td>When a message is posted</td><td>A message that contains a keyword you specify.</td></tr>\n"
          "<tr><td>When a person joins a channel</td><td>A welcome note with links for new channel members.</td></tr>\n"
          "<tr><td>When an emoji reaction is used</td><td>Triage: a chosen emoji on a message in a chosen channel starts the follow-up.</td></tr>\n"
          "</tbody>\n</table>\n"
@@ -279,7 +279,7 @@ EDITS = {
         ("It is deliberately narrow: employees respond where they already work, and teams can see completion and blocker trends without requiring another dashboard.",
          "It is deliberately narrow: people answer where they already work, blockers show up in the summary, and people on leave do not count against the completion figure."),
         ("The right choice depends on how urgent the work is and whether the receiving group can act from Slack.</p>",
-         "The right choice depends on how urgent the work is and whether the receiving group can act from Slack. In Workflow Builder, a When a message is posted trigger can watch a channel for a keyword such as “blocked” and post a note to a triage channel. Our <a href=\"/blog/best-blocker-tracking-tools/\">comparison of blocker tracking tools</a> covers the options beyond Slack.</p>"),
+         "The right choice depends on how urgent the work is and whether the receiving group can act from Slack. In Workflow Builder, a When a message is posted trigger can start a workflow when a message contains a keyword such as “blocked”, and a step can post a note to a triage channel. Our <a href=\"/blog/best-blocker-tracking-tools/\">comparison of blocker tracking tools</a> covers the options beyond Slack.</p>"),
         ("<h2>Start with the workflow, not the tool</h2>",
          "<h2>Start with the workflow before the tool</h2>"),
         ("Managers need a scan of progress, plans, and risks, not a transcript of every answer.",
