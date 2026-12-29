@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Slack Integration Review: What Actually Matters</title>
+<meta name="description" content="A practical Slack integration review for teams that want useful automation, clear permissions, controlled data, and fewer recurring status meetings."/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://morgenruf.dev/blog/slack-integration-review/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://morgenruf.dev/blog/slack-integration-review/"/>
+<meta property="og:title" content="Slack Integration Review: What Actually Matters"/>
+<meta property="og:description" content="A practical Slack integration review for teams that want useful automation, clear permissions, controlled data, and fewer recurring status meetings."/>
+<meta property="og:image" content="https://morgenruf.dev/assets/blog/slack-integration-review.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Slack Integration Review: What Actually Matters"/>
+<meta name="twitter:description" content="A practical Slack integration review for teams that want useful automation, clear permissions, controlled data, and fewer recurring status meetings."/>
+<meta name="twitter:image" content="https://morgenruf.dev/assets/blog/slack-integration-review.webp"/>
+<meta name="theme-color" content="#12131f"/>
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<link rel="apple-touch-icon" href="/icon-512.png"/>
+<link rel="preload" href="/assets/fonts/geist-1.9.2.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/assets/site.css?v=7edca3f2b7"/>
+<script src="/assets/analytics.js" defer></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+  try { if (localStorage.getItem('mr-consent') === 'accept') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-QM8RKPLDF4');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QM8RKPLDF4"></script>
+<script>
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zixuihjr17");
+  var mrOk = false; try { mrOk = localStorage.getItem('mr-consent') === 'accept'; } catch (e) {}
+  clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: mrOk ? 'granted' : 'denied' });
+</script>
+<script src="/assets/signup-click.js?v=0ef32bcdc2" defer></script>
+<script src="/assets/nav.js?v=ce849de985" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Slack Integration Review: What Actually Matters","description":"A practical Slack integration review for teams that want useful automation, clear permissions, controlled data, and fewer recurring status meetings.","url":"https://morgenruf.dev/blog/slack-integration-review/","mainEntityOfPage":"https://morgenruf.dev/blog/slack-integration-review/","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@type":"Person","@id":"https://morgenruf.dev/#anmol-nagpal","name":"Anmol Nagpal","url":"https://morgenruf.dev/blog/why-i-built-morgenruf/","jobTitle":"Creator and maintainer","sameAs":["https://github.com/anmolnagpal","https://www.linkedin.com/in/anmolnagpal/"]},"publisher":{"@type":"Organization","@id":"https://morgenruf.dev/#organization","name":"Morgenruf","url":"https://morgenruf.dev/","logo":{"@type":"ImageObject","url":"https://morgenruf.dev/icon-512.png","width":512,"height":512},"founder":{"@id":"https://morgenruf.dev/#anmol-nagpal"},"sponsor":{"@type":"Organization","@id":"https://clouddrove.com/#organization","name":"CloudDrove","url":"https://clouddrove.com"}},"inLanguage":"en","image":"https://morgenruf.dev/assets/blog/slack-integration-review.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://morgenruf.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://morgenruf.dev/blog/"},{"@type":"ListItem","position":3,"name":"Slack Integration Review: What Actually Matters"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img class="mark" src="/logo-mark-68.png" width="34" height="34" alt="Morgenruf"/> morgenruf</a>
+    <div class="nav-links"><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/setup/">Set up</a><a href="/compare/">Compare</a><a href="https://docs.morgenruf.dev">Docs</a></div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/morgenruf/morgenruf">GitHub</a>
+      <a class="btn btn-sun btn-sm" href="https://app.morgenruf.dev/install"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:0 0 17px"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>Add to Slack</a>
+    </div>
+    <details class="nav-menu">
+      <summary aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
+      <div class="nav-menu-panel"><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/setup/">Set up</a><a href="/compare/">Compare</a><a href="https://docs.morgenruf.dev">Docs</a><a href="https://github.com/morgenruf/morgenruf">GitHub</a></div>
+    </details>
+  </div>
+</nav>
+<div class="crumbs wrap"><a href="/">Home</a><span aria-hidden="true">›</span> <a href="/blog/">Blog</a><span aria-hidden="true">›</span> <span>Slack Integration Review: What Actually Matters</span></div><main>
+<header class="page-head"><div class="wrap">
+  <h1>Slack Integration Review: What Actually Matters</h1>
+  <p class="lede">A practical Slack integration review for teams that want useful automation, clear permissions, controlled data, and fewer recurring status meetings.</p>
+</div></header>
+<section class="section"><div class="wrap"><div class="prose"><p class="byline">By <strong>Anmol Nagpal</strong>, creator of Morgenruf &middot; <time datetime="2026-12-28">December 28, 2026</time></p>
+<p><img src="/assets/blog/slack-integration-review.webp" alt="" width="1536" height="1024" style="width:100%;height:auto;border-radius:12px"/></p>
+<p>A Slack integration review should begin where most teams feel the cost: a channel filling with automated messages nobody reads, another admin asking for broad permissions, and a workflow that still ends in a status meeting. An app is not useful because it can post to Slack. It is useful when it removes a repeatable piece of coordination without creating a new place to manage.</p>
+<p>For distributed teams, that means reviewing the integration as part of the operating system for work. Look at what people receive in direct messages, what gets posted publicly, who controls the settings, where the data lives, and what happens when the app is no longer wanted. Those details matter more than a long feature grid.</p>
+<h2>What a Slack integration should replace</h2>
+<p>Start with the job, not the app category. Teams often install separate products for async standups, employee connection, and peer recognition because each is sold as its own problem. The result is more vendors, more permissions, more notifications, and more per-seat invoices for rituals that happen inside the same workspace.</p>
+<p>A good integration should make a clear trade. If it asks people for a short daily update in a direct message, it should reduce the need for a daily call. If it runs randomized coffee chats, it should handle pairing and scheduling without someone maintaining a spreadsheet. If it offers recognition, it should create a deliberate habit rather than turn appreciation into an unlimited stream of low-value reactions.</p>
+<p>The test is simple: after the integration is configured, what work disappears? If the answer is only “copying information into Slack,” the team is buying a notification layer. That can be fine for a narrow use case, but it is not operational improvement.</p>
+<h2>Slack integration review: inspect the daily experience</h2>
+<p>A review needs to follow a real employee through the workflow. Marketing screenshots tend to show the first interaction. The harder question is what the integration feels like on day 20, when people have deadlines, different schedules, and too many unread messages.</p>
+<p>For async standups, direct messages are usually the right collection point. A person can answer when their workday starts, rather than performing an update for a group in a fixed time zone. The channel should receive a <a href="/blog/automated-slack-standup-summaries/">concise summary</a>, not every response copied verbatim. A useful summary makes progress visible, exposes blockers, and gives leads enough context to intervene without turning the channel into a transcript.</p>
+<p>Check whether prompts and summaries are configurable by team. Engineering, support, and product may not need the same questions or cadence. Also check what happens when someone is out of office, joins late, or simply misses a day. A system that treats every missed response as a failure creates noise and resentment.</p>
+<p>Coffee-chat workflows deserve the same scrutiny. Random pairing is easy to promise. The operational details are harder: Can people opt out? Can an administrator set the schedule? Does the pairing system account for prior matches? Is <a href="/blog/zoom-coffee-chat-scheduling/">Zoom required</a>, or can a team use Google Meet, Microsoft Teams, or its existing meeting setup? The best answer depends on the organization, but a forced meeting provider is an unnecessary constraint for many teams.</p>
+<p>Recognition is where a friendly feature can become a bad incentive system. Unlimited kudos may look generous, but it often produces quantity over meaning. A token-based model introduces a useful constraint: people have a limited amount of appreciation to give, so recognition becomes a choice. Scarcity is the mechanic. Review whether the integration makes that rule visible and whether it lets an organization control the cadence and audience.</p>
+<h2>Permissions are product behavior, not legal fine print</h2>
+<p>Slack permissions tell you what an integration can see and do. They are not a checkbox to rush past during installation. Before approving an app, ask why each requested scope is necessary for the workflow it claims to provide.</p>
+<p>An async check-in tool may need to send direct messages, read basic workspace context, and post summaries to selected channels. That is different from a tool requesting broad access because it wants to build an external employee directory or analyze every conversation. The more data an app collects, the more questions a buyer should ask about retention, exports, deletion, and access by the vendor’s staff.</p>
+<p>The same applies to admin controls. “Admin” should not automatically mean one person can change every feature for every team. In a larger workspace, the person responsible for standups may not own recognition, and the person managing coffee chats may not be a Slack administrator. Granular, <a href="/blog/granular-admin-permissions/">per-feature administration</a> is less glamorous than a single control panel, but it maps better to how organizations actually operate.</p>
+<p>During your review, find the off switch before turning anything on. Can a feature be disabled without removing the whole app? Can a team pause prompts during a planning week? Can the organization remove its data and revoke access cleanly? A tool that only works as an all-or-nothing bundle creates avoidable governance problems.</p>
+<h2>Hosted convenience versus data control</h2>
+<p>The hosting model changes the nature of a Slack integration. A hosted service is faster to try, and that may be the right choice for a small team that does not want to run infrastructure. But hosted convenience should not require giving up the ability to understand where employee data is stored or what happens as the organization grows.</p>
+<p>For technical teams, source availability and self-hosting are practical questions. Can security or infrastructure staff audit the code? Can the application run with the organization’s own Postgres database? Is there a supported deployment path using tools the team already trusts, such as Docker or Helm? Is self-hosting a real option, or a sales conversation that begins after the free trial?</p>
+<p>Morgenruf takes the ownership-oriented route: its MIT-licensed codebase can be self-hosted with customer-controlled Postgres data, while the hosted option remains permanently free and does not charge per employee. That model will not matter equally to every buyer. A small team may choose hosted deployment for speed. A regulated company, a company with internal infrastructure standards, or a team tired of seat-based costs may value the alternative much more.</p>
+<p>Open source is not automatically better software, and self-hosting is not free work. It requires someone to own deployment, updates, backups, and access controls. The point is not that every organization should run its own instance. The point is that the option should exist when ownership matters.</p>
+<h2>Measure notification cost before calling it automation</h2>
+<p>Slack is already a high-interruption environment. Every integration competes with real conversations, incident alerts, customer requests, and the quiet concentration people need to finish work. A feature that saves a manager ten minutes while creating hundreds of unnecessary pings is a bad bargain.</p>
+<p>Review notification behavior at three levels. First, what does an individual receive? Direct prompts should be predictable and limited. Second, what reaches a channel? Public summaries should be compact enough to scan and specific enough to act on. Third, who gets alerts for exceptions, such as a blocker or an unanswered check-in? Not every missed update needs an escalation.</p>
+<p>Timing also matters across time zones. A prompt scheduled for one office’s morning can arrive after another employee’s workday. Good async design respects local schedules and avoids using response speed as a proxy for engagement. The goal is a written record of work and obstacles, not a new attendance test.</p>
+<h2>Decide whether the workflow can stay narrow</h2>
+<p>Many workplace platforms expand toward dashboards, engagement scores, people analytics, and broad HR suites. There are cases where that is useful. But a Slack-native team ritual does not need to become a second destination just to justify a larger contract.</p>
+<p>A narrow integration has a clear advantage: employees stay where they already coordinate. They answer a prompt, see a summary, get paired, or send recognition without being asked to adopt another daily dashboard. The limitation is equally clear. Teams that need deep reporting, performance management, or formal HR records will need separate systems. That is not a defect if the integration is honest about its scope.</p>
+<p>When comparing options, resist feature-count thinking. A smaller tool that handles check-ins, cross-team conversations, and intentional recognition with clear controls may be more useful than three specialized apps with overlapping notifications and billing models.</p>
+<h2>A practical decision standard</h2>
+<p>Approve a Slack integration when you can describe its behavior in one sentence: who receives what, when they receive it, what gets shared with the team, and who controls it. If that explanation requires a maze of exceptions, the tool is probably too broad for the problem.</p>
+<p>Then run a limited rollout with one team and a defined review date. Watch whether status meetings get shorter or disappear, whether blockers surface earlier, whether people actually accept coffee-chat pairings, and whether recognition feels more considered. Ask employees about interruption and clarity, not just whether the administrator can see activity.</p>
+<p>The useful integration is rarely the loudest one. It earns its place by making a recurring team habit easier to run, easier to govern, and easier to stop when it no longer serves the people doing the work.</p>
+<p><a href="/blog/">More posts on the Morgenruf blog</a></p></div></div></section>
+</main><footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:12px"><img class="mark" src="/logo-mark-68.png" width="34" height="34" alt="Morgenruf"/> morgenruf</a>
+        <p style="max-width:34ch;font-size:15.5px">One open-source Slack app for standups, coffee
+        chats and recognition. Free on the hosted instance, or self-host it and keep your own
+        data.</p>
+        <p style="font-size:14.5px;color:var(--dim)">Built over a weekend at a Tim Hortons in
+        Kitchener, Ontario 🇨🇦</p>
+      </div>
+      <div><h3>Product</h3><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/insights/">Insights</a><a href="/#roadmap">Roadmap</a><a href="/changelog/">Changelog</a></div><div><h3>Set up</h3><a href="/setup/">All the ways</a><a href="/setup/docker/">Docker Compose</a><a href="/setup/kubernetes/">Kubernetes and Helm</a><a href="/setup/slack-app/">The Slack app</a><a href="https://docs.morgenruf.dev">Documentation</a></div><div><h3>Compare</h3><a href="/compare/">All comparisons</a><a href="/compare/standup-bots/">Standup bots compared</a><a href="/geekbot-alternative/">vs Geekbot</a><a href="/donut-alternative/">vs Donut</a><a href="/heytaco-alternative/">vs HeyTaco</a><a href="/standup-prosper-alternative/">vs Standup &amp; Prosper</a><a href="/dailybot-alternative/">vs DailyBot</a><a href="/standuply-alternative/">vs Standuply</a><a href="/open-source-standup-bot/">Open-source standup bot</a><a href="/self-hosted-standup-bot/">Self-hosted standup bot</a><a href="/slack-standup-bot/">Slack standup bot</a></div><div><h3>Project</h3><a href="https://github.com/morgenruf/morgenruf">GitHub</a><a href="https://charts.morgenruf.dev">Helm charts</a><a href="https://status.morgenruf.dev">Status</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://www.linkedin.com/company/morgenruf">LinkedIn</a><a href="https://x.com/morgenruf_dev">X</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>MIT licensed. Built by Anmol Nagpal, sponsored by <a style="color:var(--sun); text-decoration:underline" href="https://clouddrove.com">CloudDrove</a>.</span>
+      <span class="foot-legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#analytics-cookies" data-consent-open>Cookie settings</a></span>
+    </div>
+  </div>
+</footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>We use Google Analytics and Microsoft Clarity cookies to see which pages help people. Accept to allow them, or decline and we count visits without cookies. <a href="/privacy/#analytics-cookies">Privacy policy</a></p>
+  <div class="consent-actions"><button type="button" class="btn btn-sun btn-sm" data-consent="accept">Accept</button><button type="button" class="btn btn-ghost btn-sm" data-consent="decline">Decline</button></div>
+</div>
+</body>
+</html>
