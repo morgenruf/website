@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>How to Create a Blocker Escalation Workflow</title>
+<meta name="description" content="Learn how to create blocker escalation workflow rules that surface risk early, protect focus, and route decisions to the people who can act with clarity."/>
+<meta name="robots" content="index, follow"/>
+<link rel="canonical" href="https://morgenruf.dev/blog/create-blocker-escalation-workflow/"/>
+<meta property="og:type" content="article"/>
+<meta property="og:url" content="https://morgenruf.dev/blog/create-blocker-escalation-workflow/"/>
+<meta property="og:title" content="How to Create a Blocker Escalation Workflow"/>
+<meta property="og:description" content="Learn how to create blocker escalation workflow rules that surface risk early, protect focus, and route decisions to the people who can act with clarity."/>
+<meta property="og:image" content="https://morgenruf.dev/assets/blog/create-blocker-escalation-workflow.webp"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="How to Create a Blocker Escalation Workflow"/>
+<meta name="twitter:description" content="Learn how to create blocker escalation workflow rules that surface risk early, protect focus, and route decisions to the people who can act with clarity."/>
+<meta name="twitter:image" content="https://morgenruf.dev/assets/blog/create-blocker-escalation-workflow.webp"/>
+<meta name="theme-color" content="#12131f"/>
+<link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png"/>
+<link rel="icon" type="image/x-icon" href="/favicon.ico"/>
+<link rel="apple-touch-icon" href="/icon-512.png"/>
+<link rel="preload" href="/assets/fonts/geist-1.9.2.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="/assets/site.css?v=7edca3f2b7"/>
+<script src="/assets/analytics.js" defer></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', wait_for_update: 500 });
+  try { if (localStorage.getItem('mr-consent') === 'accept') gtag('consent', 'update', { analytics_storage: 'granted' }); } catch (e) {}
+  gtag('js', new Date());
+  gtag('config', 'G-QM8RKPLDF4');
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-QM8RKPLDF4"></script>
+<script>
+  (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","zixuihjr17");
+  var mrOk = false; try { mrOk = localStorage.getItem('mr-consent') === 'accept'; } catch (e) {}
+  clarity('consentv2', { ad_Storage: 'denied', analytics_Storage: mrOk ? 'granted' : 'denied' });
+</script>
+<script src="/assets/signup-click.js?v=0ef32bcdc2" defer></script>
+<script src="/assets/nav.js?v=ce849de985" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"How to Create a Blocker Escalation Workflow","description":"Learn how to create blocker escalation workflow rules that surface risk early, protect focus, and route decisions to the people who can act with clarity.","url":"https://morgenruf.dev/blog/create-blocker-escalation-workflow/","mainEntityOfPage":"https://morgenruf.dev/blog/create-blocker-escalation-workflow/","datePublished":"2027-01-01","dateModified":"2027-01-01","author":{"@type":"Person","@id":"https://morgenruf.dev/#anmol-nagpal","name":"Anmol Nagpal","url":"https://morgenruf.dev/blog/why-i-built-morgenruf/","jobTitle":"Creator and maintainer","sameAs":["https://github.com/anmolnagpal","https://www.linkedin.com/in/anmolnagpal/"]},"publisher":{"@type":"Organization","@id":"https://morgenruf.dev/#organization","name":"Morgenruf","url":"https://morgenruf.dev/","logo":{"@type":"ImageObject","url":"https://morgenruf.dev/icon-512.png","width":512,"height":512},"founder":{"@id":"https://morgenruf.dev/#anmol-nagpal"},"sponsor":{"@type":"Organization","@id":"https://clouddrove.com/#organization","name":"CloudDrove","url":"https://clouddrove.com"}},"inLanguage":"en","image":"https://morgenruf.dev/assets/blog/create-blocker-escalation-workflow.webp"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://morgenruf.dev/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://morgenruf.dev/blog/"},{"@type":"ListItem","position":3,"name":"How to Create a Blocker Escalation Workflow"}]}</script>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="/"><img class="mark" src="/logo-mark-68.png" width="34" height="34" alt="Morgenruf"/> morgenruf</a>
+    <div class="nav-links"><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/setup/">Set up</a><a href="/compare/">Compare</a><a href="https://docs.morgenruf.dev">Docs</a></div>
+    <div class="nav-cta">
+      <a class="btn btn-ghost btn-sm" href="https://github.com/morgenruf/morgenruf">GitHub</a>
+      <a class="btn btn-sun btn-sm" href="https://app.morgenruf.dev/install"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" style="flex:0 0 17px"><path fill="#E01E5A" d="M5.042 15.165a2.528 2.528 0 0 1-2.52 2.523A2.528 2.528 0 0 1 0 15.165a2.527 2.527 0 0 1 2.522-2.52h2.52v2.52zM6.313 15.165a2.527 2.527 0 0 1 2.521-2.52 2.527 2.527 0 0 1 2.521 2.52v6.313A2.528 2.528 0 0 1 8.834 24a2.528 2.528 0 0 1-2.521-2.522v-6.313z"/><path fill="#36C5F0" d="M8.834 5.042a2.528 2.528 0 0 1-2.521-2.52A2.528 2.528 0 0 1 8.834 0a2.528 2.528 0 0 1 2.521 2.522v2.52H8.834zM8.834 6.313a2.528 2.528 0 0 1 2.521 2.521 2.528 2.528 0 0 1-2.521 2.521H2.522A2.528 2.528 0 0 1 0 8.834a2.528 2.528 0 0 1 2.522-2.521h6.312z"/><path fill="#2EB67D" d="M18.956 8.834a2.528 2.528 0 0 1 2.522-2.521A2.528 2.528 0 0 1 24 8.834a2.528 2.528 0 0 1-2.522 2.521h-2.522V8.834zM17.688 8.834a2.528 2.528 0 0 1-2.523 2.521 2.527 2.527 0 0 1-2.52-2.521V2.522A2.527 2.527 0 0 1 15.165 0a2.528 2.528 0 0 1 2.523 2.522v6.312z"/><path fill="#ECB22E" d="M15.165 18.956a2.528 2.528 0 0 1 2.523 2.522A2.528 2.528 0 0 1 15.165 24a2.527 2.527 0 0 1-2.52-2.522v-2.522h2.52zM15.165 17.688a2.527 2.527 0 0 1-2.52-2.523 2.526 2.526 0 0 1 2.52-2.52h6.313A2.527 2.527 0 0 1 24 15.165a2.528 2.528 0 0 1-2.522 2.523h-6.313z"/></svg>Add to Slack</a>
+    </div>
+    <details class="nav-menu">
+      <summary aria-label="Menu"><span class="burger" aria-hidden="true"></span></summary>
+      <div class="nav-menu-panel"><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/setup/">Set up</a><a href="/compare/">Compare</a><a href="https://docs.morgenruf.dev">Docs</a><a href="https://github.com/morgenruf/morgenruf">GitHub</a></div>
+    </details>
+  </div>
+</nav>
+<div class="crumbs wrap"><a href="/">Home</a><span aria-hidden="true">›</span> <a href="/blog/">Blog</a><span aria-hidden="true">›</span> <span>How to Create a Blocker Escalation Workflow</span></div><main>
+<header class="page-head"><div class="wrap">
+  <h1>How to Create a Blocker Escalation Workflow</h1>
+  <p class="lede">Learn how to create blocker escalation workflow rules that surface risk early, protect focus, and route decisions to the people who can act with clarity.</p>
+</div></header>
+<section class="section"><div class="wrap"><div class="prose"><p class="byline">By <strong>Anmol Nagpal</strong>, creator of Morgenruf &middot; <time datetime="2027-01-01">January 1, 2027</time></p>
+<p><img src="/assets/blog/create-blocker-escalation-workflow.webp" alt="" width="1536" height="1024" style="width:100%;height:auto;border-radius:12px"/></p>
+<p>A blocker is not a failed status update. It is a request for a decision, access, information, or priority change that someone cannot resolve alone. When you create a blocker escalation workflow, the goal is not to make every problem visible to more people. It is to get the right problem to the right owner early enough to preserve delivery.</p>
+<p>Many teams get this wrong in predictable ways. They treat a daily standup as the escalation mechanism, rely on a manager to notice a vague complaint, or add another meeting when a project starts slipping. That creates noise without creating accountability. A useful workflow separates routine progress reporting from an explicit path for exceptions.</p>
+<h2>Start with a usable definition of a blocker</h2>
+<p>A blocker needs a practical definition that team members can apply without a debate. “I am waiting on something” is too broad. Waiting can be normal. A blocker is a dependency or decision that prevents a person from completing planned work within an agreed window, and that person cannot reasonably remove it themselves.</p>
+<p>That definition covers common cases: a missing production permission, an unanswered product decision, a dependency owned by another team, a customer approval that changes implementation, or a conflict between two stated priorities. It does not need to cover every inconvenience. If every question is escalated, people learn to ignore escalations.</p>
+<p>Give contributors a short way to describe the problem. A strong blocker report answers three things: what is blocked, what is needed, and when the delay becomes costly. For example: “Checkout instrumentation is blocked by analytics access. I need workspace permission from Data. If it is not granted by Wednesday, the release validation moves by one day.”</p>
+<p>The deadline matters because it changes a request from background context into an operational decision. It also prevents the recipient from guessing whether the issue is urgent or merely annoying.</p>
+<h2>Create a blocker escalation workflow with clear stages</h2>
+<p>The best workflows are deliberately small. They provide a route for action, not a miniature ticketing system inside chat. Use three stages: surface, assign, and escalate.</p>
+<h3>1. Surface the blocker in the normal work rhythm</h3>
+<p>People should not have to remember a separate form when they hit a problem. Ask about blockers where they already report progress. In an <a href="/blog/standup-questions/">asynchronous standup</a>, a direct question such as “What is blocking you?” makes the signal routine rather than socially awkward.</p>
+<p>Morgenruf collects daily check-ins in Slack direct messages and publishes <a href="/blog/automated-slack-standup-summaries/">concise channel summaries</a>, including blockers. That is useful because the team can see the issue without turning a status meeting into a ritual. The summary is the shared record; the escalation path is what happens next.</p>
+<p>Do not require people to write a long explanation. A short, specific report is more likely to arrive while the problem is still solvable. If a blocker needs a detailed technical investigation, link the work to the existing engineering process after it has been surfaced. The initial signal should remain readable in a channel.</p>
+<h3>2. Assign one person to move it forward</h3>
+<p>Visibility is not ownership. If a blocker appears in a summary and everyone assumes someone else will handle it, the workflow has failed at its first handoff.</p>
+<p>Assign a named resolver, not a group. The resolver may not be the person who can grant access or make the final call. Their job is to acknowledge the issue, identify the decision maker, and keep the blocked person informed. This distinction matters in cross-functional work, where the manager of the blocked contributor may have no authority over the dependency.</p>
+<p>Set an acknowledgment expectation that matches the team’s operating hours. For a same-day delivery issue, a few business hours may be appropriate. For a noncritical dependency, next business day may be enough. Teams spread across time zones should measure this in working hours rather than calendar hours. Otherwise, an escalation sent late Friday in one location can look neglected before anyone has had a fair chance to act.</p>
+<p>Acknowledge the blocker in writing. “I own the follow-up with Data and will update you by 2 p.m. Eastern” is enough. “Looking into it” is not. The first statement establishes both owner and next checkpoint.</p>
+<h3>3. Escalate the decision, not the frustration</h3>
+<p>If the resolver cannot clear the issue within the agreed window, escalate to the person who can decide. That may be an engineering lead, product owner, security administrator, or executive sponsor. The escalation should include the options and consequence of waiting.</p>
+<p>For example: “We need a decision on whether to support legacy export formatting. Option A keeps the date but delays beta by two days. Option B removes it from beta and keeps the current date. Product decision needed by noon tomorrow.”</p>
+<p>This is much more effective than forwarding a thread with ten messages. Senior people can make decisions quickly when the trade-off is explicit. They cannot act on a vague report that a team is ‘stuck.’</p>
+<h2>Define escalation levels before a deadline is at risk</h2>
+<p>A workflow needs thresholds, but they should reflect consequences rather than an arbitrary number of hours. A sensible model has three levels.</p>
+<p>At the team level, the contributor raises the blocker in the daily update and the designated resolver takes ownership. At the cross-team level, the resolver brings in the dependency owner when the issue affects a shared commitment. At the leadership level, the team escalates only when priorities, scope, budget, customer commitments, or risk acceptance require a decision above the working group.</p>
+<p>The trade-off is straightforward. Escalate too early and leaders become a routing layer for ordinary work. Escalate too late and the only available choices are expensive. The answer depends on the cost of delay and reversibility of the decision. A production security issue should move immediately. A copy review for a feature scheduled next month should not.</p>
+<p>Write down a few exceptions. If the blocked work affects an incident, a legal requirement, customer data, or a committed launch, bypass the normal waiting period. Clarity here is fairer than asking people to use judgment under pressure with no stated policy.</p>
+<h2>Keep the channel signal readable</h2>
+<p>Blocker workflows often decay because the channel becomes a stream of partial updates. Keep the initial report structured, then move detailed troubleshooting into the relevant thread, ticket, or technical channel. Post only meaningful changes back to the shared record: acknowledged, decision needed, resolved, or deadline changed.</p>
+<p>This gives managers and project leads an honest view of risk without forcing everyone to read every diagnostic detail. It also makes patterns easier to spot. If the <a href="/insights/">same type of blocker</a> appears repeatedly, the problem is usually not individual follow-through. It may be access provisioning, unclear ownership, an overloaded review queue, or a dependency that was never planned.</p>
+<p>Treat recurring blockers as process defects. If engineers repeatedly wait for environments, fix the provisioning path. If product decisions regularly arrive after implementation starts, change the planning checkpoint. An escalation workflow is not a substitute for better operations. It is a way to reveal where operations are already failing.</p>
+<h2>Close the loop and record the lesson</h2>
+<p>Every blocker should have a visible end state: resolved, deprioritized, replaced by another approach, or accepted as a schedule change. Closing the loop matters for the person who raised it. People stop reporting problems when reports disappear into management conversations.</p>
+<p>For significant blockers, add one sentence about the cause and one action that prevents recurrence. Keep it proportionate. A ten-minute access delay does not need a retrospective. A dependency that delayed a release for a week probably does.</p>
+<p>Avoid measuring people by how many blockers they raise. That creates the worst incentive: hiding risk to look self-sufficient. Measure whether blockers are acknowledged promptly, whether decisions arrive before deadlines, and whether the same failure mode keeps returning.</p>
+<p>A blocker escalation workflow earns trust when it makes raising a problem cheaper than working around it in silence. Build that path into the team’s normal async rhythm, give each handoff a real owner, and reserve leadership attention for decisions only leadership can make.</p>
+<p><a href="/blog/">More posts on the Morgenruf blog</a></p></div></div></section>
+</main><footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="/" style="margin-bottom:12px"><img class="mark" src="/logo-mark-68.png" width="34" height="34" alt="Morgenruf"/> morgenruf</a>
+        <p style="max-width:34ch;font-size:15.5px">One open-source Slack app for standups, coffee
+        chats and recognition. Free on the hosted instance, or self-host it and keep your own
+        data.</p>
+        <p style="font-size:14.5px;color:var(--dim)">Built over a weekend at a Tim Hortons in
+        Kitchener, Ontario 🇨🇦</p>
+      </div>
+      <div><h3>Product</h3><a href="/standups/">Standups</a><a href="/coffee-chats/">Coffee chats</a><a href="/kudos/">Kudos</a><a href="/celebrations/">Celebrations</a><a href="/insights/">Insights</a><a href="/#roadmap">Roadmap</a><a href="/changelog/">Changelog</a></div><div><h3>Set up</h3><a href="/setup/">All the ways</a><a href="/setup/docker/">Docker Compose</a><a href="/setup/kubernetes/">Kubernetes and Helm</a><a href="/setup/slack-app/">The Slack app</a><a href="https://docs.morgenruf.dev">Documentation</a></div><div><h3>Compare</h3><a href="/compare/">All comparisons</a><a href="/compare/standup-bots/">Standup bots compared</a><a href="/geekbot-alternative/">vs Geekbot</a><a href="/donut-alternative/">vs Donut</a><a href="/heytaco-alternative/">vs HeyTaco</a><a href="/standup-prosper-alternative/">vs Standup &amp; Prosper</a><a href="/dailybot-alternative/">vs DailyBot</a><a href="/standuply-alternative/">vs Standuply</a><a href="/open-source-standup-bot/">Open-source standup bot</a><a href="/self-hosted-standup-bot/">Self-hosted standup bot</a><a href="/slack-standup-bot/">Slack standup bot</a></div><div><h3>Project</h3><a href="https://github.com/morgenruf/morgenruf">GitHub</a><a href="https://charts.morgenruf.dev">Helm charts</a><a href="https://status.morgenruf.dev">Status</a><a href="/blog/">Blog</a><a href="/support/">Support</a><a href="https://www.linkedin.com/company/morgenruf">LinkedIn</a><a href="https://x.com/morgenruf_dev">X</a></div>
+    </div>
+    <div class="foot-bottom">
+      <span>MIT licensed. Built by Anmol Nagpal, sponsored by <a style="color:var(--sun); text-decoration:underline" href="https://clouddrove.com">CloudDrove</a>.</span>
+      <span class="foot-legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/privacy/#analytics-cookies" data-consent-open>Cookie settings</a></span>
+    </div>
+  </div>
+</footer>
+<div class="consent" id="consent" role="region" aria-label="Cookie choice" hidden>
+  <p>We use Google Analytics and Microsoft Clarity cookies to see which pages help people. Accept to allow them, or decline and we count visits without cookies. <a href="/privacy/#analytics-cookies">Privacy policy</a></p>
+  <div class="consent-actions"><button type="button" class="btn btn-sun btn-sm" data-consent="accept">Accept</button><button type="button" class="btn btn-ghost btn-sm" data-consent="decline">Decline</button></div>
+</div>
+</body>
+</html>
